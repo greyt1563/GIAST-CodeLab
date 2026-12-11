@@ -18,7 +18,7 @@ import {
   type DuplicateReport,
 } from '../tools/localFiles';
 import { downloadBlob, downloadText } from '../utils/download';
-import { ActivityShell, Feedback, useReportStatus } from './common';
+import { ActivityShell, Feedback, ReasonButton, useReportStatus } from './common';
 import type {
   ActivityProps,
   BinaryActivity,
@@ -120,10 +120,8 @@ export function EscapeRoom({ activity, storageKey, onStatusChange }: ActivityPro
               </label>
             ))}
           </div>
-          <button
-            type="button"
-            className="btn primary"
-            disabled={pick === null}
+          <ReasonButton
+            reason={pick === null && 'Choose an answer first.'}
             onClick={() => {
               if (pick === stage.answer) {
                 setSolved(solved + 1);
@@ -133,7 +131,7 @@ export function EscapeRoom({ activity, storageKey, onStatusChange }: ActivityPro
             }}
           >
             Try the key
-          </button>
+          </ReasonButton>
           {wrong && <Feedback kind="bad">Not this one. Read the code again line by line.</Feedback>}
         </div>
       ) : (
@@ -276,25 +274,23 @@ export function GitSim({ activity, storageKey, onStatusChange }: ActivityProps<G
           </label>
           <textarea id={`${storageKey}-file`} className="code-input" rows={10} spellCheck={false} value={g.working} onChange={(e) => setG({ ...g, working: e.target.value })} />
           <div className="git-cmds">
-            <button
-              type="button"
+            <ReasonButton
               className="btn small"
-              disabled={!changed}
+              reason={!changed && 'Change the file first.'}
               onClick={() => {
                 setG({ ...g, staged: g.working });
                 setNote(`$ git add ${activity.fileName}  → the change is staged (ready to save).`);
               }}
             >
               git add
-            </button>
+            </ReasonButton>
             <label className="git-msg">
               <span className="sr-only">Commit message</span>
               <input type="text" placeholder="Commit message, e.g. Add calculator project" value={msg} maxLength={72} onChange={(e) => setMsg(e.target.value)} />
             </label>
-            <button
-              type="button"
+            <ReasonButton
               className="btn small primary"
-              disabled={g.staged === null || msg.trim().length < 5}
+              reason={g.staged === null ? 'Use git add first.' : msg.trim().length < 5 ? 'Write a commit message of at least 5 letters.' : null}
               onClick={() => {
                 const c: Commit = { id: shortHash(`${g.staged}${msg}${g.commits.length}`), message: msg.trim(), content: g.staged ?? '', time: Date.now() };
                 setG({ ...g, staged: null, commits: [...g.commits, c] });
@@ -303,18 +299,17 @@ export function GitSim({ activity, storageKey, onStatusChange }: ActivityProps<G
               }}
             >
               git commit
-            </button>
-            <button
-              type="button"
+            </ReasonButton>
+            <ReasonButton
               className="btn small"
-              disabled={g.pushed === g.commits.length}
+              reason={g.pushed === g.commits.length && (g.commits.length ? 'Everything is already pushed.' : 'Make a commit first.')}
               onClick={() => {
                 setG({ ...g, pushed: g.commits.length });
                 setNote(`$ git push  → ${g.commits.length - g.pushed} commit(s) copied to the pretend class remote.`);
               }}
             >
               git push
-            </button>
+            </ReasonButton>
           </div>
           {g.staged === null && changed && <p className="hint">Changed but not staged: press git add first.</p>}
           {g.staged !== null && msg.trim().length < 5 && <p className="hint">Write a short message that says what changed (at least 5 letters).</p>}

@@ -1,7 +1,7 @@
 /** AI literacy activities: a transparent nearest-neighbour classifier and a rule builder. */
 import { useCallback, useMemo, useState } from 'react';
 import { usePersistentState } from '../hooks/usePersistentState';
-import { ActivityShell, Feedback, useReportStatus } from './common';
+import { ActivityShell, Feedback, ReasonButton, useReportStatus } from './common';
 import { DATASETS, accuracyByGroup, predict, type Example } from './datasets';
 import { MultipleChoice } from './logic';
 import type { ActivityProps, ActivityStatus, ClassifierActivity, RuleBuilderActivity } from './types';
@@ -91,9 +91,9 @@ export function Classifier({ activity, storageKey, onStatusChange }: ActivityPro
             ))}
           </fieldset>
         )}
-        <button type="button" className="btn primary" onClick={train} disabled={!trainingSet.length || !st.features.length}>
+        <ReasonButton onClick={train} reason={!trainingSet.length ? 'Add some training examples first.' : !st.features.length ? 'Tick at least one feature first.' : null}>
           🧠 Train
-        </button>
+        </ReasonButton>
         {counts.some((c) => c === 0) && trainingSet.length > 0 && <Feedback kind="info">Some labels have no examples. The computer can never guess a label it has not seen!</Feedback>}
       </section>
       {model && (

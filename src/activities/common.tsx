@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
 import type { ActivityStatus } from './types';
 
 /** Deterministic pseudo-random generator so shuffles are stable for a given key. */
@@ -81,4 +81,44 @@ export function CodeLines({ lines, highlight, asCode = true }: { lines: string[]
       ))}
     </ol>
   );
+}
+
+/**
+ * A button that says why it is disabled. `reason` is computed by the activity
+ * from its current state (e.g. "Answer 2 more questions first."); when it is
+ * set the button is disabled and the reason is shown next to it and linked
+ * with aria-describedby, so every learner knows what to do next.
+ */
+export function ReasonButton({
+  reason,
+  children,
+  className = 'btn primary',
+  onClick,
+  testId,
+}: {
+  reason: string | null | false | undefined;
+  children: ReactNode;
+  className?: string;
+  onClick: () => void;
+  testId?: string;
+}) {
+  const id = useId();
+  return (
+    <>
+      <button type="button" className={className} onClick={onClick} disabled={!!reason} aria-describedby={reason ? id : undefined} data-testid={testId}>
+        {children}
+      </button>
+      {reason && (
+        <span id={id} className="disabled-reason">
+          {reason}
+        </span>
+      )}
+    </>
+  );
+}
+
+/** "Answer 3 more questions first." */
+export function remainingReason(left: number, singular: string, plural: string, verb = 'Answer'): string | null {
+  if (left <= 0) return null;
+  return `${verb} ${left === 1 ? `1 more ${singular}` : `${left} more ${plural}`} first.`;
 }

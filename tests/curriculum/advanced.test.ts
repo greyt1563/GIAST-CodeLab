@@ -24,7 +24,7 @@ const py = lessons.filter((l) => l.environment?.kind === 'python');
 
 describe('Advanced Program structure', () => {
   it('has 4 modules, 24 months and 96 weekly sessions', () => {
-    expect(course.name).toMatch(/Advanced Program/);
+    expect(course.name).toBe('NextGen Coders Lab');
     expect(course.age).toMatch(/13.14/);
     expect(course.durationWeeks).toBe(96);
     expect(course.modules.map((m) => m.slug)).toEqual([

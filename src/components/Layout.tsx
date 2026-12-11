@@ -1,10 +1,35 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { BrandLogo, ORG_NAME } from './BrandLogo';
 
 export function Layout() {
   const { pathname } = useLocation();
   const firstRender = useRef(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  // Close the mobile menu after navigating, and with Escape.
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        document.getElementById('menu-button')?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+  // Publish the header height so sticky bars (the lesson's "On this page") sit below it, not under it.
+  useEffect(() => {
+    const el = headerRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const set = () => document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`);
+    set();
+    const ro = new ResizeObserver(set);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   useEffect(() => {
     window.scrollTo?.(0, 0);
     // Move focus to the main region after in-app navigation, for screen-reader and keyboard users.
@@ -20,21 +45,31 @@ export function Layout() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="site-header">
+      <header className={`site-header${menuOpen ? ' menu-open' : ''}`} ref={headerRef}>
         <Link to="/" className="brand" aria-label="GIAST CodeLab home">
           <BrandLogo height={40} />
           <span className="brand-product">
             <strong>CodeLab</strong>
           </span>
         </Link>
-        <nav aria-label="Main">
+        <button
+          type="button"
+          id="menu-button"
+          className="menu-button"
+          aria-expanded={menuOpen}
+          aria-controls="main-nav"
+          onClick={() => setMenuOpen((o) => !o)}
+        >
+          <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span> Menu
+        </button>
+        <nav aria-label="Main" id="main-nav" className={menuOpen ? 'open' : ''}>
           <NavLink to="/courses/logic-bloom">Logic Bloom</NavLink>
           <NavLink to="/courses/young-innovators">Young Innovators</NavLink>
           <NavLink to="/courses/foundation">Foundation</NavLink>
-          <NavLink to="/courses/advanced">Advanced</NavLink>
+          <NavLink to="/courses/advanced">NextGen Coders Lab</NavLink>
           <NavLink to="/python-lab">Python Lab</NavLink>
           <NavLink to="/web-lab">Web Lab</NavLink>
-          <NavLink to="/my-work">My work</NavLink>
+          <NavLink to="/my-work">My Work</NavLink>
           <NavLink to="/about">About</NavLink>
         </nav>
       </header>
@@ -47,7 +82,7 @@ export function Layout() {
           <span>GIAST CodeLab · {ORG_NAME}</span>
         </p>
         <p>
-          GIAST CodeLab: coding practice for the GIAST Logic Bloom, Young Innovators and Foundation Program courses. No login, no tracking: your work stays in this browser.
+          GIAST CodeLab: coding practice for the GIAST Logic Bloom, Young Innovators, Foundation Program and NextGen Coders Lab courses. No login, no tracking: your work stays in this browser.
         </p>
         <p>
           <Link to="/privacy">Privacy</Link> · <Link to="/source">Source code (AGPL-3.0)</Link> · <Link to="/about">About &amp; licences</Link>

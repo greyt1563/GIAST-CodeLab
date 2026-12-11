@@ -4,7 +4,7 @@
  */
 import { useEffect, useRef, useState } from 'react';
 import { usePersistentState } from '../hooks/usePersistentState';
-import { ActivityShell, Feedback, useReportStatus } from './common';
+import { ActivityShell, Feedback, ReasonButton, useReportStatus } from './common';
 import type { ActivityProps, GridCommand, GridProgramActivity, GridWorld, TraceActivity } from './types';
 
 export const ARROWS: Record<GridCommand, string> = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
@@ -247,9 +247,9 @@ export function GridProgram({ activity, storageKey, onStatusChange }: ActivityPr
             </ol>
           </div>
           <div className="activity-actions">
-            <button type="button" className="btn primary" onClick={run} disabled={running || saved.program.length === 0}>
+            <ReasonButton onClick={run} reason={running ? 'The rover is moving…' : saved.program.length === 0 ? 'Add at least one arrow to your program first.' : null}>
               ▶ Run
-            </button>
+            </ReasonButton>
             <button type="button" className="btn" onClick={reset} disabled={running}>
               ↺ Reset rover
             </button>
@@ -309,9 +309,9 @@ export function Trace({ activity, storageKey, onStatusChange }: ActivityProps<Tr
       prompt={activity.prompt}
       actions={
         <>
-          <button type="button" className="btn primary" disabled={!picked} onClick={() => setChecked(true)}>
+          <ReasonButton reason={!picked && 'Click the square where you think the rover stops first.'} onClick={() => setChecked(true)}>
             Check
-          </button>
+          </ReasonButton>
           <button type="button" className="btn" onClick={() => { setPicked(null); setChecked(false); }}>
             Clear
           </button>

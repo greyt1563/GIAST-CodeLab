@@ -3,9 +3,9 @@
  * matching, categorise, find the error, fill the missing step, logic grid.
  * All are keyboard-accessible (buttons and selects, no drag-only interactions).
  */
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { usePersistentState } from '../hooks/usePersistentState';
-import { ActivityShell, CodeLines, Feedback, shuffledIndices, useReportStatus } from './common';
+import { ActivityShell, CodeLines, Feedback, ReasonButton, remainingReason, shuffledIndices, useReportStatus } from './common';
 import type {
   ActivityProps,
   ActivityStatus,
@@ -41,9 +41,9 @@ export function MultipleChoice({ activity, storageKey, onStatusChange }: Activit
       prompt={activity.prompt}
       actions={
         <>
-          <button type="button" className="btn primary" onClick={() => setChecked(true)} disabled={answers.some((a) => a === null)}>
+          <ReasonButton onClick={() => setChecked(true)} reason={remainingReason(answers.filter((a) => a === null).length, 'question', 'questions')}>
             Check answers
-          </button>
+          </ReasonButton>
           <button type="button" className="btn" onClick={() => { setAnswers(activity.questions.map(() => null)); setChecked(false); }}>
             Try again
           </button>
@@ -107,9 +107,9 @@ export function TrueFalse({ activity, storageKey, onStatusChange }: ActivityProp
       prompt={activity.prompt}
       actions={
         <>
-          <button type="button" className="btn primary" onClick={() => setChecked(true)} disabled={answers.some((a) => a === null)}>
+          <ReasonButton onClick={() => setChecked(true)} reason={remainingReason(answers.filter((a) => a === null).length, 'statement', 'statements', 'Choose True or False for')}>
             Check answers
-          </button>
+          </ReasonButton>
           <button type="button" className="btn" onClick={() => { setAnswers(activity.statements.map(() => null)); setChecked(false); }}>
             Try again
           </button>
@@ -166,9 +166,19 @@ export function Ordering({ activity, storageKey, onStatusChange }: ActivityProps
   const [moved, setMoved] = useState(false);
   const correct = order.every((v, i) => v === i);
   useReportStatus(statusFrom(moved || checked, checked && correct), onStatusChange);
+  const [announce, setAnnounce] = useState('');
+  const listRef = useRef<HTMLOListElement>(null);
   const move = (pos: number, dir: -1 | 1) => {
     const to = pos + dir;
     if (to < 0 || to >= order.length) return;
+    const item = order[pos];
+    setAnnounce(`“${activity.items[item]}” is now number ${to + 1} of ${order.length}.`);
+    // Keep keyboard focus on the item that moved (on the same arrow, or the other one at the ends).
+    requestAnimationFrame(() => {
+      const li = listRef.current?.querySelector<HTMLLIElement>(`li[data-item="${item}"]`);
+      const want = li?.querySelector<HTMLButtonElement>(dir < 0 ? 'button.move-up' : 'button.move-down');
+      (want && !want.disabled ? want : li?.querySelector<HTMLButtonElement>('button:not(:disabled)'))?.focus();
+    });
     setMoved(true);
     setChecked(false);
     setOrder((prev) => {
@@ -188,17 +198,26 @@ export function Ordering({ activity, storageKey, onStatusChange }: ActivityProps
         </>
       }
     >
-      <ol className="ordering">
+      <p className="hint">Use ▲ Up and ▼ Down to move each step into the right place.</p>
+      <ol className="ordering" ref={listRef}>
         {order.map((itemIndex, pos) => (
-          <li key={itemIndex} className={checked ? (itemIndex === pos ? 'right' : 'wrong') : ''}>
+          <li key={itemIndex} data-item={itemIndex} className={checked ? (itemIndex === pos ? 'right' : 'wrong') : ''}>
+            <span className="ordering-pos" aria-hidden="true">{pos + 1}</span>
             <span className="ordering-text">{activity.items[itemIndex]}</span>
             <span className="ordering-buttons">
-              <button type="button" className="btn small icon" aria-label={`Move "${activity.items[itemIndex]}" up`} onClick={() => move(pos, -1)} disabled={pos === 0}>▲</button>
-              <button type="button" className="btn small icon" aria-label={`Move "${activity.items[itemIndex]}" down`} onClick={() => move(pos, 1)} disabled={pos === order.length - 1}>▼</button>
+              <button type="button" className="btn move-btn move-up" aria-label={`Move "${activity.items[itemIndex]}" up`} onClick={() => move(pos, -1)} disabled={pos === 0}>
+                <span aria-hidden="true">▲</span> Up
+              </button>
+              <button type="button" className="btn move-btn move-down" aria-label={`Move "${activity.items[itemIndex]}" down`} onClick={() => move(pos, 1)} disabled={pos === order.length - 1}>
+                <span aria-hidden="true">▼</span> Down
+              </button>
             </span>
           </li>
         ))}
       </ol>
+      <p className="sr-only" aria-live="polite">
+        {announce}
+      </p>
       {checked && (
         <Feedback kind={correct ? 'good' : 'bad'}>
           {correct ? 'Perfect order!' : `${order.filter((v, i) => v === i).length} of ${order.length} are in the right place. Keep going!`}
@@ -267,7 +286,7 @@ export function Matching({ activity, storageKey, onStatusChange }: ActivityProps
       prompt={activity.prompt}
       actions={
         <>
-          <button type="button" className="btn primary" onClick={() => setChecked(true)} disabled={picks.some((p) => p === null)}>Check matches</button>
+          <ReasonButton onClick={() => setChecked(true)} reason={remainingReason(picks.filter((p) => p === null).length, 'item', 'items', 'Choose a match for')}>Check matches</ReasonButton>
           <button type="button" className="btn" onClick={() => { setPicks(activity.pairs.map(() => null)); setChecked(false); }}>Clear</button>
         </>
       }
@@ -327,7 +346,7 @@ export function Categorize({ activity, storageKey, onStatusChange }: ActivityPro
       prompt={activity.prompt}
       actions={
         <>
-          <button type="button" className="btn primary" onClick={() => setChecked(true)} disabled={picks.some((p) => p === null)}>Check sorting</button>
+          <ReasonButton onClick={() => setChecked(true)} reason={remainingReason(picks.filter((p) => p === null).length, 'item', 'items', 'Sort')}>Check sorting</ReasonButton>
           <button type="button" className="btn" onClick={() => { setPicks(activity.items.map(() => null)); setChecked(false); }}>Clear</button>
         </>
       }
@@ -437,7 +456,7 @@ export function FillMissing({ activity, storageKey, onStatusChange }: ActivityPr
       prompt={activity.prompt}
       actions={
         <>
-          <button type="button" className="btn primary" onClick={() => setChecked(true)} disabled={fills.some((f) => !f)}>Check</button>
+          <ReasonButton onClick={() => setChecked(true)} reason={remainingReason(fills.filter((f) => !f).length, 'gap', 'gaps', 'Fill')}>Check</ReasonButton>
           <button type="button" className="btn" onClick={() => { setFills(blanks.map(() => null)); setChecked(false); }}>Clear</button>
         </>
       }

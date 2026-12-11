@@ -2,9 +2,14 @@ import { Link } from 'react-router-dom';
 import { COURSES, coursePath } from '../courses';
 import { BrandLogo } from '../components/BrandLogo';
 import { useTitle } from '../hooks/useTitle';
+import { ContinueButton, ContinueLearningList, courseLessonIds, ProgressBar } from '../progress/CourseProgress';
+import { RewardSummary } from '../progress/RewardSummary';
+import { useLearner } from '../progress/store';
 
 export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
   useTitle(coursesOnly ? 'Courses' : '');
+  const { state } = useLearner();
+  const anyProgress = Object.keys(state.completions).length > 0 || Object.keys(state.lastLesson).length > 0 || Object.keys(state.ledger).length > 0;
   return (
     <div className="page home">
       <section className="hero">
@@ -16,6 +21,13 @@ export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
             : 'Practise coding, logic and creative computing, week by week, with your GIAST course. No login needed: just pick your course and start.'}
         </p>
       </section>
+      {!coursesOnly && anyProgress && (
+        <>
+          <ContinueLearningList courses={COURSES} />
+          <RewardSummary />
+        </>
+      )}
+      {!coursesOnly && <h2 className="cards-title">Choose your course</h2>}
       <div className="course-cards">
         {COURSES.map((c) => (
           <article key={c.id} className={`course-card theme-${c.colour}`}>
@@ -34,9 +46,24 @@ export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
             )}
             <p className="tagline">“{c.tagline}”</p>
             <p>{c.description}</p>
-            <Link className="btn primary" to={coursePath(c.id)}>
-              Open {c.name}
-            </Link>
+            {c.pickThis && c.pickThis.length > 0 && (
+              <div className="pick-this">
+                <h3>Pick this if…</h3>
+                <ul>
+                  {c.pickThis.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {c.difference && <p className="difference">{c.difference}</p>}
+            {courseLessonIds(c).some((id) => state.completions[id]) && <ProgressBar ids={courseLessonIds(c)} label={c.name} state={state} />}
+            <div className="card-actions">
+              <ContinueButton course={c} className="btn primary" />
+              <Link className="text-link" to={coursePath(c.id)}>
+                See all {(c.unitLabel ?? 'Module').toLowerCase()}s and lessons
+              </Link>
+            </div>
           </article>
         ))}
       </div>

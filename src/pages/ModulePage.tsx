@@ -3,6 +3,8 @@ import { Breadcrumbs } from '../components/Breadcrumbs';
 import { StatusBadge } from '../components/StatusBadge';
 import { coursePath, getCourse, getModule, lessonPath } from '../courses';
 import { useProgressSummary } from '../hooks/useProgress';
+import { ContinueButton, moduleStatus, ProgressBar } from '../progress/CourseProgress';
+import { useLearner } from '../progress/store';
 import { useTitle } from '../hooks/useTitle';
 import { PLATFORM_LABEL } from '../lessons/labels';
 import { SESSION_TYPE_LABEL } from '../lessons/SessionPlan';
@@ -16,6 +18,7 @@ export function ModulePage() {
   const mod = getModule(courseId, moduleSlug);
   useTitle(mod ? `${mod.name} · ${course?.name}` : 'Not found');
   const progress = useProgressSummary(mod ? mod.lessons.map((l) => l.id) : []);
+  const { state } = useLearner();
   if (!course || !mod) return <NotFoundPage />;
   const idx = course.modules.findIndex((m) => m.slug === mod.slug);
   const prev = course.modules[idx - 1];
@@ -34,6 +37,12 @@ export function ModulePage() {
         <h1>{mod.name}</h1>
         <p className="theme-line">“{mod.theme}”</p>
         <p className="lead">{mod.description}</p>
+        {mod.pdfName && mod.pdfName !== mod.name && <p className="small">In the curriculum documents this {unit.toLowerCase()} is called “{mod.pdfName}”.</p>}
+        <div className="course-progress">
+          <ProgressBar ids={mod.lessons.map((l) => l.id)} label={`${unit} ${mod.number} progress`} state={state} />
+          <p className={`module-status ${moduleStatus(mod, state)}`}>{moduleStatus(mod, state) === 'complete' ? `🏆 You finished this ${unit.toLowerCase()}!` : ''}</p>
+          <ContinueButton course={course} ids={mod.lessons.map((l) => l.id)} />
+        </div>
       </header>
       <div className="two-col">
         <section>
@@ -62,7 +71,7 @@ export function ModulePage() {
                     <span className="week">Week {l.week}</span>
                     <span className="title">{l.title}</span>
                     <span className="platform">{l.session ? SESSION_TYPE_LABEL[l.session.type] : l.advanced ? `${ADVANCED_SESSION_LABEL[l.advanced.type]} · ${PLATFORM_LABEL[l.platform]}` : PLATFORM_LABEL[l.platform]}</span>
-                    <StatusBadge status={progress[l.id]} />
+                    <StatusBadge status={progress[l.id]} stars={state.stars[l.id]} />
                   </Link>
                 </li>
               ))}
