@@ -1,0 +1,4 @@
+# Reviewed false positives for Gitleaks (https://github.com/gitleaks/gitleaks).
+# content/advanced/module-4b.ts:365 is a deliberate fake key inside a
+# "find the security problem" lesson exercise; it is not a credential.
+content/advanced/module-4b.ts:generic-api-key:365

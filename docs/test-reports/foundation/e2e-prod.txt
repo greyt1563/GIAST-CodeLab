@@ -1,0 +1,117 @@
+
+Running 50 tests using 2 workers
+
+[1/50] tests\e2e\activities.spec.ts:4:1 › grid rover (LB Week 2): solve the puzzle and see progress saved after reload
+[2/50] tests\e2e\foundation.spec.ts:27:1 › there are 64 Foundation lesson routes
+[3/50] tests\e2e\foundation.spec.ts:33:3 › all 64 Foundation lessons render with a session plan, deep link and refresh (part 1/2)
+[4/50] tests\e2e\activities.spec.ts:17:1 › multiple choice check saves the answer across reloads
+[5/50] tests\e2e\activities.spec.ts:26:1 › simulation draws on the canvas and responds to Start
+[6/50] tests\e2e\activities.spec.ts:39:1 › Python lessons still offer the optional Colab notebook download
+[7/50] tests\e2e\activities.spec.ts:46:1 › keyboard: skip link moves focus to main content
+[8/50] tests\e2e\activities.spec.ts:55:1 › no requests leave the site (no analytics, fonts or CDNs) on main pages
+[9/50] tests\e2e\foundation.spec.ts:33:3 › all 64 Foundation lessons render with a session plan, deep link and refresh (part 2/2)
+[10/50] tests\e2e\foundation.spec.ts:53:1 › course → grade → month → lesson navigation
+[11/50] tests\e2e\foundation.spec.ts:68:1 › Week 6: input() asks questions and the answers reach the program
+[12/50] tests\e2e\perf.spec.ts:5:1 › Python Lab first-load and restart time
+[13/50] tests\e2e\foundation.spec.ts:84:1 › input() also works in replay mode (no SharedArrayBuffer)
+tests\e2e\perf.spec.ts:5:1 › Python Lab first-load and restart time
+{"coldMs":11711,"restartMs":5083,"total":15479504}
+
+[14/50] tests\e2e\python.spec.ts:35:3 › Python Lab › runs real Python and draws with turtle; no student code leaves the browser
+[15/50] tests\e2e\python.spec.ts:55:3 › Python Lab › shows tracebacks with line numbers and child-friendly help
+[16/50] tests\e2e\python.spec.ts:73:3 › Python Lab › timeout stops an infinite loop, then a fresh Python works (recovery)
+  1) tests\e2e\foundation.spec.ts:84:1 › input() also works in replay mode (no SharedArrayBuffer) ──
+
+    Error: page.goto: net::ERR_CONNECTION_RESET at https://giast-codelab.vercel.app/python-lab
+    Call log:
+      - navigating to "https://giast-codelab.vercel.app/python-lab", waiting until "load"
+
+
+      83 |
+      84 | test('input() also works in replay mode (no SharedArrayBuffer)', async ({ page }) => {
+    > 85 |   await page.goto('/python-lab');
+         |              ^
+      86 |   await page.evaluate(() => localStorage.setItem('giast:python-input', 'replay'));
+      87 |   await page.reload();
+      88 |   await waitReady(page);
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\foundation.spec.ts:85:14
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\foundation-input-also-work-48ca2--mode-no-SharedArrayBuffer-\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\foundation-input-also-work-48ca2--mode-no-SharedArrayBuffer-\error-context.md
+
+
+[17/50] tests\e2e\foundation.spec.ts:102:1 › the page is cross-origin isolated so input() can use the fast shared mode
+[18/50] tests\e2e\python.spec.ts:87:3 › Python Lab › Stop ends a running program immediately; output floods are cut
+[19/50] tests\e2e\foundation.spec.ts:107:1 › CodeLab Browser GUI: a Tkinter-style form works and unsupported options give a clear error
+[20/50] tests\e2e\foundation.spec.ts:131:1 › Week 53: Snake is playable with the keyboard, pauses, ends at the wall and restarts
+[21/50] tests\e2e\python.spec.ts:103:3 › Python Lab › autosaves, restores after reload, resets to starter, exports and imports .py
+[22/50] tests\e2e\foundation.spec.ts:186:1 › Week 62: JPG → PNG converts locally with no upload
+[23/50] tests\e2e\foundation.spec.ts:205:1 › Week 63: the cartoonifier makes a PNG on this device
+[24/50] tests\e2e\foundation.spec.ts:214:1 › Week 64: the duplicate finder reports duplicates and never deletes
+[25/50] tests\e2e\foundation.spec.ts:233:1 › Week 61: the internet check only asks this same website, and practice mode is labelled as simulated
+[26/50] tests\e2e\foundation.spec.ts:248:1 › Week 35: the Git simulation commits and pushes locally
+[27/50] tests\e2e\responsive.spec.ts:11:5 › phone viewport › home shows the GIAST logo and fits the screen
+[28/50] tests\e2e\responsive.spec.ts:21:5 › phone viewport › Python Lab runs and draws
+[29/50] tests\e2e\responsive.spec.ts:11:5 › tablet viewport › home shows the GIAST logo and fits the screen
+[30/50] tests\e2e\responsive.spec.ts:21:5 › tablet viewport › Python Lab runs and draws
+[31/50] tests\e2e\python.spec.ts:145:3 › Python Lab › Ctrl+Enter runs only from inside the editor; Tab indents inside the editor
+[32/50] tests\e2e\routes.spec.ts:4:1 › there are 172 lesson URLs (39 Logic Bloom + 69 Young Innovators + 64 Foundation)
+[33/50] tests\e2e\routes.spec.ts:11:1 › every lesson URL returns 200 on a direct request (deep link)
+[34/50] tests\e2e\routes.spec.ts:19:1 › static pages and an unknown URL
+[35/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 1/4)
+[36/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 58 loads its own starter, runs it and draws
+[37/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 59 loads its own starter, runs it and draws
+[38/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 60 loads its own starter, runs it and draws
+[39/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 2/4)
+[40/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 61 loads its own starter, runs it and draws
+[41/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 62 loads its own starter, runs it and draws
+[42/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 3/4)
+[43/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 63 loads its own starter, runs it and draws
+[44/50] tests\e2e\python.spec.ts:184:3 › Python lessons (Young Innovators Weeks 58-63) › Scratch-only lessons do not load the Python runtime
+[45/50] tests\e2e\scratch.spec.ts:25:1 › Scratch workflow: starter, run/stop, autosave, restore, export, import, delete
+[46/50] tests\e2e\scratch.spec.ts:114:1 › every starter project loads in the real Scratch VM, runs and re-exports
+  2) tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 3/4) ──
+
+    Test timeout of 120000ms exceeded.
+
+    Error: /courses/foundation/modules/grade-4-python-builder/week-63 #objectives
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator: locator('#objectives')
+    Expected: 1
+    Error: Test timeout of 120000ms exceeded.
+
+    Call log:
+      - /courses/foundation/modules/grade-4-python-builder/week-63 #objectives locator('#objectives') with timeout 20000ms
+      - waiting for locator('#objectives')
+      - Test timeout of 120000ms exceeded.
+
+
+      33 |       await expect(page.locator('[data-activity-type]').first()).toBeVisible();
+      34 |       for (const id of ['hook', 'objectives', 'hands-on', 'challenge', 'debug', 'check', 'expected']) {
+    > 35 |         await expect(page.locator(`#${id}`), `${l.path} #${id}`).toHaveCount(1);
+         |                                                                  ^
+      36 |       }
+      37 |     }
+      38 |     expect(errors).toEqual([]);
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\routes.spec.ts:35:66
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\routes-all-lessons-render--1c785-tle-and-no-errors-part-3-4-\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\routes-all-lessons-render--1c785-tle-and-no-errors-part-3-4-\error-context.md
+
+
+[47/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 4/4)
+[48/50] tests\e2e\routes.spec.ts:42:1 › in-app navigation: course → module → lesson → next → back to module
+[49/50] tests\e2e\routes.spec.ts:54:1 › notebook downloads are served for Weeks 58-63
+[50/50] tests\e2e\routes.spec.ts:65:1 › licence files and the AGPL source archive are served
+  2 failed
+    tests\e2e\foundation.spec.ts:84:1 › input() also works in replay mode (no SharedArrayBuffer) ───
+    tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 3/4) ───
+  48 passed (6.5m)

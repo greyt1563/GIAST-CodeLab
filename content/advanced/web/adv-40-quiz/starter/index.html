@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="quiz">
+    <section id="start">
+      <h1>Web Quiz</h1>
+      <p>5 questions about HTML, CSS and JavaScript.</p>
+      <p id="best"></p>
+      <button type="button" id="start-btn">Start</button>
+    </section>
+
+    <section id="question" hidden>
+      <p class="progress" id="progress"></p>
+      <h2 id="q-text"></h2>
+      <div class="choices" id="choices"></div>
+      <p id="feedback" role="status"></p>
+      <button type="button" id="next-btn" disabled>Next</button>
+    </section>
+
+    <section id="results" hidden>
+      <h2>Results</h2>
+      <p id="score"></p>
+      <button type="button" id="again-btn">Play again</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

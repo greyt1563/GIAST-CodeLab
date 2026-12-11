@@ -1,0 +1,12 @@
+
+Running 6 tests using 2 workers
+
+  ok 1 tests\e2e\foundation.spec.ts:33:3 › all 64 Foundation lessons render with a session plan, deep link and refresh (part 1/2) (41.5s)
+  ok 2 tests\e2e\routes.spec.ts:28:3 › all lessons render with their title and no errors (part 1/4) (1.1m)
+  ok 3 tests\e2e\foundation.spec.ts:33:3 › all 64 Foundation lessons render with a session plan, deep link and refresh (part 2/2) (30.7s)
+  ok 4 tests\e2e\routes.spec.ts:28:3 › all lessons render with their title and no errors (part 2/4) (35.0s)
+  ok 5 tests\e2e\routes.spec.ts:28:3 › all lessons render with their title and no errors (part 3/4) (31.2s)
+  ok 6 tests\e2e\routes.spec.ts:28:3 › all lessons render with their title and no errors (part 4/4) (34.7s)
+
+  6 passed (2.8m)
+playwright exit 0

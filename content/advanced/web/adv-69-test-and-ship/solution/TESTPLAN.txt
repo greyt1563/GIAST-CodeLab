@@ -1,0 +1,33 @@
+TEST PLAN: Coding club sign-up   (first run → after fixes)
+
+#   Scenario                                   Expected                          First run                       After fixes
+1   Dana, 13                                   Dana (13) added, count 4          PASS                            PASS
+2   Empty name, 12                             "Enter a first name."             PASS                            PASS
+3   Eli, age empty                             Error, nobody added               PASS (message unclear: "must be 11 to 16") PASS, clearer message
+4   Fay, 10                                    "Members must be 11 to 16."       PASS                            PASS
+5   Gus, 17                                    "Members must be 11 to 16."       PASS                            PASS
+6   "ana" when Ana exists                      "ana has already joined."         FAIL: second Ana added          PASS
+7   "   " (spaces), 12                         "Enter a first name."             PASS                            PASS
+8   Hal 11, sort by Age                        11, 12, 13, 14                    FAIL: 14, 13, 12, 11 (oldest first) PASS
+9   Sort by Name                               Alphabetical                      PASS                            PASS
+10  📱 375, 60-letter name                       Wraps, no sideways scroll         FAIL: page scrolls sideways     PASS
+11  Keyboard only                              All controls reachable            PASS                            PASS
+12  Errors announced                           role="alert" reads them           PASS                            PASS
+
+BUG 1  Title: Duplicate check ignores capital letters
+Steps: 1. Type ana  2. Age 13  3. Join
+Expected: "ana has already joined."  Actual: a second Ana        Severity: minor
+
+BUG 2  Title: "Age (youngest first)" shows the oldest first
+Steps: 1. Add Hal, 11  2. Choose "Age (youngest first)"
+Expected: Hal (11) first             Actual: Chen (14) first      Severity: major
+
+BUG 3  Title: Long names break the phone layout
+Steps: 1. 📱 375  2. Add a 60-letter name
+Expected: name wraps                 Actual: horizontal scrolling             Severity: minor
+
+IMPROVEMENT (not a bug): an empty age said "Members must be 11 to 16"; it now says "Enter your age as a whole number."
+Ages are now stored as numbers (the input gives text).
+
+DEPLOYMENT CHECKLIST: README written ✔ · no secrets or keys in the code ✔ · test plan passed ✔ ·
+all links checked ✔ · licence chosen ✔ · published front-end link tested on a phone ✔

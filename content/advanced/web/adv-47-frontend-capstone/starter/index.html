@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Country Explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Country Explorer</h1>
+    <button type="button" id="theme" aria-pressed="false">🌙</button>
+  </header>
+  <main>
+    <form id="search" class="controls">
+      <label for="name">Country name</label>
+      <input id="name" placeholder="e.g. ken">
+      <label for="region">Region</label>
+      <select id="region">
+        <option value="">All</option>
+        <option>Africa</option><option>Americas</option><option>Asia</option><option>Europe</option><option>Oceania</option>
+      </select>
+      <button type="submit">Search</button>
+    </form>
+    <p id="state" aria-live="polite"></p>
+    <div id="results" class="grid"></div>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Tracker: state and render</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Today’s habits</h1></header>
+  <main>
+    <form id="add" class="row card">
+      <label>New habit <input id="habit-name" maxlength="40"></label>
+      <button type="submit">Add</button>
+    </form>
+    <div class="card">
+      <p id="progress-text" role="status"></p>
+      <div class="bar" aria-hidden="true"><span id="progress-bar" style="width: 0%"></span></div>
+    </div>
+    <div id="filters" class="row"></div>
+    <ul id="habit-list" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1694 @@
+{
+ "source": "Foundation_Program_Presentation.pdf",
+ "pages": 91,
+ "speakerNotes": null,
+ "grades": [
+  {
+   "grade": 1,
+   "sourcePage": 8,
+   "text": "WEEKLY TEACHING PLAN • GRADE 1 Digital Explorer + Math Thinking 1 Month 1 – 4 • Weeks 1 – 16 Your child learns how computers actually work and writes their very first lines of Python — building confidence before any hard coding begins. Foundation Program —Grade 1 8"
+  },
+  {
+   "grade": 2,
+   "sourcePage": 25,
+   "text": "WEEKLY TEACHING PLAN • GRADE 2 Logic Builder + Applied Math 2 Month 5 – 8 • Weeks 17 – 32 Students turn coding basics into real, working apps — strengthening problem-solving and building projects they can proudly show off. Foundation Program —Grade 2 25"
+  },
+  {
+   "grade": 3,
+   "sourcePage": 42,
+   "text": "WEEKLY TEACHING PLAN • GRADE 3 Python Beginner + Math Logic 3 Month 9 – 12 • Weeks 33 – 48 Students step up to real developer tools and object-oriented thinking — the foundation professional programmers use every day. Foundation Program —Grade 3 42"
+  },
+  {
+   "grade": 4,
+   "sourcePage": 59,
+   "text": "WEEKLY TEACHING PLAN • GRADE 4 Python Builder + Creative Coding 4 Month 13 – 16 • Weeks 49 – 64 The grand finale — students create graphics, games and useful tools with buttons and windows, ending the program as confident young builders. Foundation Program —Grade 4 59"
+  }
+ ],
+ "weeks": [
+  {
+   "grade": 1,
+   "month": 1,
+   "week": 1,
+   "sourcePage": 9,
+   "title": "What is a Computer? Hardware vs Software",
+   "introLabel": "Objective",
+   "intro": "Explain what a computer is and identify the difference between hardware and software.",
+   "concepts": [
+    "Computer = a machine that follows instructions",
+    "Hardware: physical parts (CPU, monitor, keyboard, mouse)",
+    "Software: programs and instructions that run on hardware",
+    "Input → Process → Output — the basic computer cycle"
+   ],
+   "guidedPractice": [
+    "Sort mixed items into 'Hardware' or 'Software' as a class game",
+    "Draw the Input → Process → Output cycle for opening a video game",
+    "Think-Pair-Share: 'Is the internet hardware or software?'"
+   ],
+   "liveCoding": {
+    "problem": "As a class, list 5 hardware parts and 5 software examples, then the instructor demonstrates a calculator app to show input→process→output live.",
+    "steps": [
+     "Open a calculator app together",
+     "Type an input (e.g. 12+8)",
+     "Observe the processed output on screen"
+    ],
+    "expectedOutput": "20 — students see input, process and output happen live on screen."
+   },
+   "assignment": "List 5 hardware and 5 software items found at home and label each with I/P/O where relevant.",
+   "learningOutcome": "Students can classify computer components as hardware or software and describe the input-process-output cycle."
+  },
+  {
+   "grade": 1,
+   "month": 1,
+   "week": 2,
+   "sourcePage": 10,
+   "title": "Binary, Bits & Bytes",
+   "introLabel": "Objective",
+   "intro": "Understand how computers store information using only 0s and 1s.",
+   "concepts": [
+    "A bit is the smallest unit of data: 0 or 1",
+    "A byte = 8 bits",
+    "Computers use binary because circuits are either ON or OFF",
+    "Letters and numbers can be represented in binary code"
+   ],
+   "guidedPractice": [
+    "Each student writes the first letter of their name in binary",
+    "Pair up and decode each other's binary letters",
+    "Count in binary from 0 to 8 as a class chant"
+   ],
+   "liveCoding": {
+    "problem": "Instructor-led: convert a student's initials into binary using a lookup chart, writing it on the board.",
+    "steps": [
+     "Pick short initials, e.g. 'AI'",
+     "Look up each letter's binary code on the chart",
+     "Write the full binary string"
+    ],
+    "expectedOutput": "'AI' becomes 01000001 01001001 — students see their initials 'in computer language'."
+   },
+   "assignment": "Write your full first name in binary using the provided chart and bring it to next class.",
+   "learningOutcome": "Students can explain what a bit and byte are and convert simple letters to binary using a reference chart."
+  },
+  {
+   "grade": 1,
+   "month": 1,
+   "week": 3,
+   "sourcePage": 11,
+   "title": "What is a Programming Language & Why So Many Exist",
+   "introLabel": "Objective",
+   "intro": "Understand what a programming language is and why different languages exist for different purposes.",
+   "concepts": [
+    "A programming language is how humans give instructions to computers",
+    "Languages translate human logic into machine-understandable code",
+    "Different languages exist for different purposes (web, apps, games, data)",
+    "Python is the language this program will use throughout"
+   ],
+   "guidedPractice": [
+    "Match language logos (Python, Java, HTML) to what they're commonly used for",
+    "Discuss why a game might need a different language than a website",
+    "Brainstorm apps/games used daily and guess what powers them"
+   ],
+   "liveCoding": {
+    "problem": "Instructor compares 3 short code snippets (Python, block-based, pseudocode) that all print 'Hello World'.",
+    "steps": [
+     "Display print('Hello World') in Python",
+     "Display an equivalent block-coding version",
+     "Ask students to spot the similarities"
+    ],
+    "expectedOutput": "All three approaches display the words Hello World despite looking different."
+   },
+   "assignment": "Research and note the names of 3 programming languages and one thing each is used for.",
+   "learningOutcome": "Students understand programming languages are tools for communicating with computers, and Python is our chosen language."
+  },
+  {
+   "grade": 1,
+   "month": 1,
+   "week": 4,
+   "sourcePage": 12,
+   "title": "The Full Journey: From Code to Output",
+   "introLabel": "Objective",
+   "intro": "Trace the complete journey of a line of code from being written to producing output on screen.",
+   "concepts": [
+    "Code is written by a programmer (source code)",
+    "The computer 'translates' the code (interpreter)",
+    "The processor executes the translated instructions",
+    "The result appears as output on the screen"
+   ],
+   "guidedPractice": [
+    "Sequence journey-stage cards (Write, Translate, Execute, Output) in order",
+    "Role-play: one student is 'programmer', one 'computer', one 'screen'",
+    "Quick recap quiz on hardware, binary and languages from Weeks 1–3"
+   ],
+   "liveCoding": {
+    "problem": "Instructor writes print('Welcome to coding!') and narrates each journey stage before running it live.",
+    "steps": [
+     "Write the code on screen",
+     "Explain each stage aloud (write",
+     "translate",
+     "execute",
+     "output)",
+     "Run the code and reveal the output"
+    ],
+    "expectedOutput": "Welcome to coding! appears on screen, connecting the whole journey to a real result."
+   },
+   "assignment": "Draw a simple 4-step diagram (Write → Translate → Execute → Output) of what happens when code runs.",
+   "learningOutcome": "Students describe the full journey a line of code takes and are ready for real Python coding next month."
+  },
+  {
+   "grade": 1,
+   "month": 2,
+   "week": 5,
+   "sourcePage": 13,
+   "title": "Why We Learn Python + Getting Started with Google Colab",
+   "introLabel": "Objective",
+   "intro": "Understand why Python is used and successfully write and run a first line of code in Google Colab.",
+   "concepts": [
+    "Python is beginner-friendly, widely used and readable",
+    "Google Colab is a free, browser-based place to write Python live",
+    "A 'cell' is where you type and run code in Colab",
+    "Running code shows results immediately below the cell"
+   ],
+   "guidedPractice": [
+    "Change the message inside print() to your own name",
+    "Try running two print() statements in the same cell",
+    "Intentionally remove a quotation mark and observe the error"
+   ],
+   "liveCoding": {
+    "problem": "Instructor guides the whole class to open Google Colab and type their first Python command together.",
+    "steps": [
+     "Open colab.research.google.com together",
+     "Type print(\"Hello, I am a coder!\")",
+     "Press Run (Shift+Enter) and watch the output appear"
+    ],
+    "expectedOutput": "Hello, I am a coder! appears directly below the code cell."
+   },
+   "assignment": "Write 3 print() statements introducing yourself — name, age, and favorite hobby.",
+   "learningOutcome": "Students can open Google Colab, write a print() statement, and successfully run their first Python code."
+  },
+  {
+   "grade": 1,
+   "month": 2,
+   "week": 6,
+   "sourcePage": 14,
+   "title": "Print, Variables, Input & Output",
+   "introLabel": "Objective",
+   "intro": "Use variables to store information and use input() to make programs interactive.",
+   "concepts": [
+    "A variable stores a value with a name, e.g. name = 'Ana'",
+    "print() displays output; input() collects information from the user",
+    "Variables can hold text, numbers, or other data",
+    "Variable names should be clear and descriptive"
+   ],
+   "guidedPractice": [
+    "Personalize the program with a favorite-color question",
+    "Predict a partner's code output before running it (code prediction)",
+    "Debug a broken version missing a variable name"
+   ],
+   "liveCoding": {
+    "problem": "Build a greeting program that asks for the user's name and age and greets them personally.",
+    "steps": [
+     "name = input('What is your name? ')",
+     "age = input('How old are you? ')",
+     "print('Hello ' + name + '! You are ' + age + ' years old.')"
+    ],
+    "expectedOutput": "Hello Ana! You are 11 years old. (example)"
+   },
+   "assignment": "Create a 3-question 'About Me' program using input() and variables (name, favorite food, favorite game).",
+   "learningOutcome": "Students can store data in variables and build a simple interactive program using input() and print()."
+  },
+  {
+   "grade": 1,
+   "month": 2,
+   "week": 7,
+   "sourcePage": 15,
+   "title": "Data Types, Keywords & Identifiers",
+   "introLabel": "Objective",
+   "intro": "Identify Python's basic data types and understand the rules for naming variables (identifiers).",
+   "concepts": [
+    "Data types: int (whole numbers), float (decimals), str (text), bool (True/False)",
+    "Keywords are reserved words Python already uses (e.g. print, if, for)",
+    "Identifiers are the names we choose for variables",
+    "Identifier rules: no spaces, cannot start with a number, case-sensitive"
+   ],
+   "guidedPractice": [
+    "Sort sample values into their correct data type as a group",
+    "Spot the invalid identifier in a set of variable name examples",
+    "Coding game: 'Guess the Data Type' with flashcards"
+   ],
+   "liveCoding": {
+    "problem": "Use type() to investigate the data type of several different variables live.",
+    "steps": [
+     "age = 11",
+     "print(type(age))",
+     "price = 9.99",
+     "print(type(price))",
+     "is_fun = True",
+     "print(type(is_fun))"
+    ],
+    "expectedOutput": "<class 'int'>, <class 'float'>, <class 'bool'> — Python labels each data type."
+   },
+   "assignment": "Create 4 variables (int, float, str, bool) describing your pet or favorite animal, printing each with its type().",
+   "learningOutcome": "Students can identify Python's four core data types and correctly name variables using valid identifiers."
+  },
+  {
+   "grade": 1,
+   "month": 2,
+   "week": 8,
+   "sourcePage": 16,
+   "title": "Comments & How Python Works in Memory",
+   "introLabel": "Objective",
+   "intro": "Use comments to document code and describe, at a basic level, how Python stores variables in memory.",
+   "concepts": [
+    "Comments (#) are notes for humans; Python ignores them when running",
+    "Comments explain what code does, useful for teamwork and memory",
+    "Variables are stored in memory with a name pointing to a value",
+    "Good commenting is a habit of professional programmers"
+   ],
+   "guidedPractice": [
+    "Add at least 3 comments to a previous week's program",
+    "Draw memory 'boxes' with labels and values for 3 variables",
+    "Remove all comments from a sample program and discuss the impact on readability"
+   ],
+   "liveCoding": {
+    "problem": "Take last week's 'About Me' program, add clear comments, and trace how memory stores each variable.",
+    "steps": [
+     "# Ask the user for their name",
+     "name = input('Name: ')",
+     "# Store the age as a number",
+     "age = int(input('Age: '))"
+    ],
+    "expectedOutput": "The value prints normally; comments remain invisible in the output, only visible in the code."
+   },
+   "assignment": "Comment your Week 6 'About Me' program fully, explaining every line in your own words.",
+   "learningOutcome": "Students can write clear comments in their code and describe how variables live in computer memory."
+  },
+  {
+   "grade": 1,
+   "month": 3,
+   "week": 9,
+   "sourcePage": 17,
+   "title": "Lists, Tuples, Sets & Dictionaries",
+   "introLabel": "Objective",
+   "intro": "Differentiate between Python's four core collection types and create a simple example of each.",
+   "concepts": [
+    "List: ordered, changeable — fruits = ['apple','banana']",
+    "Tuple: ordered, unchangeable — coordinates = (4,5)",
+    "Set: unordered, no duplicates — colors = {'red','blue'}",
+    "Dictionary: key-value pairs — student = {'name':'Ana','age':11}"
+   ],
+   "guidedPractice": [
+    "Create a list of 5 favorite games as a class",
+    "Convert the list into a set and discuss duplicates being removed",
+    "Build a dictionary describing yourself (name, age, hobby)"
+   ],
+   "liveCoding": {
+    "problem": "Build a small 'class roster' using a list of names and a dictionary of one student's details.",
+    "steps": [
+     "students = ['Ana','Ravi','Lee']",
+     "print(students[0])",
+     "info = {'name':'Ana','age':11}",
+     "print(info['age'])"
+    ],
+    "expectedOutput": "Ana, then 11 — showing list indexing and dictionary key access."
+   },
+   "assignment": "Create one list, one tuple, one set, and one dictionary about your favorite books/movies/games, and print each.",
+   "learningOutcome": "Students can create and distinguish between lists, tuples, sets and dictionaries in Python."
+  },
+  {
+   "grade": 1,
+   "month": 3,
+   "week": 10,
+   "sourcePage": 18,
+   "title": "Arrays vs Lists",
+   "introLabel": "Objective",
+   "intro": "Explain the difference between arrays and lists and know when each might be used.",
+   "concepts": [
+    "A Python list can hold mixed data types together",
+    "An array (via the array module) typically holds only one data type",
+    "Arrays are more memory-efficient for large sets of the same type",
+    "Lists are more common and flexible for beginner projects"
+   ],
+   "guidedPractice": [
+    "Try adding a text value into an integer array and observe the error",
+    "Sort data examples into 'better as list' or 'better as array'",
+    "Discuss real-world scenarios: temperatures (array) vs. a mixed shopping list (list)"
+   ],
+   "liveCoding": {
+    "problem": "Compare creating a mixed list vs. a same-type array side by side.",
+    "steps": [
+     "mixed_list = [1, 'two', 3.0, True]",
+     "print(mixed_list)",
+     "import array; nums = array.array('i',[1,2,3])",
+     "print(nums)"
+    ],
+    "expectedOutput": "[1, 'two', 3.0, True] then array('i', [1, 2, 3]) — showing the flexibility difference."
+   },
+   "assignment": "Write 3-4 sentences explaining the difference between a list and an array, with one example each.",
+   "learningOutcome": "Students understand the key difference between lists and arrays and can choose the right one for a scenario."
+  },
+  {
+   "grade": 1,
+   "month": 3,
+   "week": 11,
+   "sourcePage": 19,
+   "title": "Math Operators (+, −, ×, ÷, %, power)",
+   "introLabel": "Objective",
+   "intro": "Use Python's arithmetic operators correctly to perform calculations.",
+   "concepts": [
+    "+ addition, − subtraction, * multiplication, / division",
+    "% modulus (remainder), ** exponent (power)",
+    "Division (/) always returns a decimal in Python",
+    "Operators can be combined in a single expression"
+   ],
+   "guidedPractice": [
+    "Predict a % 4 for various values of a",
+    "Build a rectangle-area calculator using *",
+    "Coding relay: each student adds one operator to a running board expression"
+   ],
+   "liveCoding": {
+    "problem": "Build a mini 'Math Magic' calculator that performs all 6 operators on two numbers.",
+    "steps": [
+     "a, b = 10, 3",
+     "print(a + b, a -b, a * b)",
+     "print(a / b, a % b, a ** b)"
+    ],
+    "expectedOutput": "13 7 30 then 3.333... 1 1000 — all six operator results."
+   },
+   "assignment": "Write a program that takes two numbers from the user and prints the result of all six operators.",
+   "learningOutcome": "Students can correctly apply Python's six core arithmetic operators to solve numeric problems."
+  },
+  {
+   "grade": 1,
+   "month": 3,
+   "week": 12,
+   "sourcePage": 20,
+   "title": "Operator Precedence — What Happens First",
+   "introLabel": "Objective",
+   "intro": "Apply the correct order of operations (BODMAS/PEMDAS) when writing Python expressions.",
+   "concepts": [
+    "Python follows a strict order: Parentheses, Power, Multiply/Divide, Add/Subtract",
+    "Parentheses () can force a different order",
+    "Operators of the same level run left to right",
+    "Miscalculating order is a common source of bugs"
+   ],
+   "guidedPractice": [
+    "Predict-before-run: 5 mystery expressions on the board",
+    "Fix a 'broken' formula by adding parentheses correctly",
+    "Mini competition: fastest correct mental-math + Python check"
+   ],
+   "liveCoding": {
+    "problem": "Compare two nearly identical expressions that give different results due to precedence.",
+    "steps": [
+     "print(2 + 3 * 4)",
+     "print((2 + 3) * 4)",
+     "Discuss why the two answers differ"
+    ],
+    "expectedOutput": "14 then 20 — proving parentheses change the outcome."
+   },
+   "assignment": "Write 3 expressions that give WRONG results without parentheses, then show the corrected version.",
+   "learningOutcome": "Students can correctly predict and control the order in which Python evaluates an expression."
+  },
+  {
+   "grade": 1,
+   "month": 4,
+   "week": 13,
+   "sourcePage": 21,
+   "title": "Errors & Type Conversion",
+   "introLabel": "Objective",
+   "intro": "Recognize common Python errors and convert between data types using int(), float(), str().",
+   "concepts": [
+    "Type errors happen when mixing incompatible data types",
+    "int(), float(), str() convert values between types",
+    "Syntax errors come from incorrect code structure",
+    "Reading error messages helps identify what went wrong"
+   ],
+   "guidedPractice": [
+    "Read 3 sample error messages and identify the error type",
+    "Fix 3 small broken code snippets as a group",
+    "Convert values between int, float, and str as a speed drill"
+   ],
+   "liveCoding": {
+    "problem": "Fix a broken program that crashes when combining input() (text) with a number.",
+    "steps": [
+     "age = input('Age: ') # this is text",
+     "print('Next year:', age + 1) # causes an error",
+     "age = int(input('Age: ')) # fixed with conversion"
+    ],
+    "expectedOutput": "Next year you will be 12 — the corrected version runs successfully."
+   },
+   "assignment": "Find and fix 3 intentionally broken lines of code, explaining the error in your own words.",
+   "learningOutcome": "Students can identify common error types and correctly convert data between int, float, and str."
+  },
+  {
+   "grade": 1,
+   "month": 4,
+   "week": 14,
+   "sourcePage": 22,
+   "title": "Comparison, Logical & Ternary Operators",
+   "introLabel": "Objective",
+   "intro": "Use comparison operators (==, !=, >, <) and logical operators (and, or, not) to build conditions.",
+   "concepts": [
+    "Comparison operators return True or False (==, !=, >, <, >=, <=)",
+    "Logical operators combine conditions: and, or, not",
+    "A ternary operator writes a simple if/else in one line",
+    "Conditions are the foundation of decision-making in code"
+   ],
+   "guidedPractice": [
+    "Test the checker with values that should return False",
+    "Combine 2 conditions with or instead of and and compare results",
+    "Write one ternary expression: status = 'Pass' if score >= 40 else 'Fail'"
+   ],
+   "liveCoding": {
+    "problem": "Build a 'Can I ride the rollercoaster?' checker using height and age conditions.",
+    "steps": [
+     "height, age = 140, 11",
+     "can_ride = height >= 120 and age >= 8",
+     "print(can_ride)"
+    ],
+    "expectedOutput": "True — because both conditions are satisfied."
+   },
+   "assignment": "Create a program checking Reading Club eligibility (age >= 9 and books_read >= 5), printing True or False.",
+   "learningOutcome": "Students can write and combine comparison and logical operators to test real- world conditions."
+  },
+  {
+   "grade": 1,
+   "month": 4,
+   "week": 15,
+   "sourcePage": 23,
+   "title": "if / else / match — Making Decisions",
+   "introLabel": "Objective",
+   "intro": "Write branching programs using if, elif, else, and a simple match statement.",
+   "concepts": [
+    "if runs a block only when a condition is True",
+    "elif checks another condition if the first was False",
+    "else runs when none of the conditions are True",
+    "match compares a value against multiple possible cases"
+   ],
+   "guidedPractice": [
+    "Test the grading program with 3 different score values",
+    "Add a new elif grade band as a group",
+    "Convert the grading logic into a match statement for extra challenge"
+   ],
+   "liveCoding": {
+    "problem": "Build a grading program that prints a letter grade based on a numeric score.",
+    "steps": [
+     "score = 85",
+     "if score >= 90: print('A')",
+     "elif score >= 75: print('B')",
+     "else: print('C or below')"
+    ],
+    "expectedOutput": "B — because 85 falls into the elif condition."
+   },
+   "assignment": "Write a 'Weather Outfit Picker': if sunny print one suggestion, if rainy another, else a default suggestion.",
+   "learningOutcome": "Students can write multi-branch decision logic using if / elif / else to control program flow."
+  },
+  {
+   "grade": 1,
+   "month": 4,
+   "week": 16,
+   "sourcePage": 24,
+   "title": "Mini Project: Math Problem Solver",
+   "introLabel": "Project Goal",
+   "intro": "Combine loops and decisions learned this month into a first mini-project that solves a real math problem chosen by the student.",
+   "buildSteps": [
+    "Choose a simple math problem to solve (even/odd checker, multiplication table generator, or number guessing helper)",
+    "Plan the logic on paper first: what inputs are needed, what decisions/loops are required",
+    "Write the Python program step by step in Google Colab, testing after each small addition"
+   ],
+   "testDebug": "Run the program with at least 3 different test inputs, including one edge case (like 0 or a negative number), and fix any errors found.",
+   "presentReview": "Each student demonstrates their Math Problem Solver to a partner, explaining what it does and one challenge overcome. Partners give one compliment and one suggestion (peer review).",
+   "assignment": "Polish your Math Problem Solver at home and add one extra feature (a welcome message, or a loop that lets the user try again).",
+   "learningOutcome": "Students independently apply loops, conditionals and operators from Grade 1 to build and present a small working Python program."
+  },
+  {
+   "grade": 2,
+   "month": 5,
+   "week": 17,
+   "sourcePage": 26,
+   "title": "Recap: Grade 1 Core Concepts",
+   "introLabel": "Session Focus",
+   "intro": "Review and reinforce Grade 1 concepts — computer basics, Python syntax, variables and data types — before moving into Grade 2.",
+   "revisionTopics": [
+    "Hardware vs software & the input-process-output cycle",
+    "Variables, print(), input() and data types",
+    "Lists, tuples, sets & dictionaries",
+    "Math operators and operator precedence"
+   ],
+   "codingChallenges": [
+    "Fix 3 short broken programs covering Weeks 5–12",
+    "Speed-round: identify the data type of 5 rapid-fire values",
+    "Rebuild a simple 'About Me' program from memory, unaided"
+   ],
+   "practiceProblems": [
+    "Write a program using at least 2 data types and 1 list",
+    "Calculate 3 operator-precedence expressions by hand, then verify in Colab",
+    "Explain in one sentence what a variable is, to a partner"
+   ],
+   "mockReview": "Informal recap only — no grades recorded. Use thumbs-up/thumbs-down checks to gauge whole-class confidence before continuing.",
+   "learningOutcome": "Students demonstrate confident recall of Grade 1 fundamentals, ready to build on them with new string and loop content."
+  },
+  {
+   "grade": 2,
+   "month": 5,
+   "week": 18,
+   "sourcePage": 27,
+   "title": "Deep Loop Practice — for & while Loops",
+   "introLabel": "Session Focus",
+   "intro": "Build strong, confident fluency with for and while loops through focused, repeated practice before starting string operations.",
+   "revisionTopics": [
+    "for loops: repeating an action a set number of times",
+    "while loops: repeating until a condition becomes False",
+    "break, continue and pass inside loops",
+    "Common loop mistakes: infinite loops and off-by-one errors"
+   ],
+   "codingChallenges": [
+    "Print numbers 1–20 with a for loop, then again with a while loop",
+    "Print only even numbers 1–20 using continue",
+    "Build a countdown timer from 10 to 'Liftoff!' with a while loop"
+   ],
+   "practiceProblems": [
+    "Print a multiplication table for a chosen number using a for loop",
+    "Build a 'Guess the secret number' loop using while",
+    "Trace a loop by hand and predict how many times it runs"
+   ],
+   "mockReview": "Quick verbal mock-check: instructor reads a loop aloud and students predict the output before it's run — informal, no grading pressure.",
+   "learningOutcome": "Students can confidently write and trace both for and while loops, correcting common loop errors independently."
+  },
+  {
+   "grade": 2,
+   "month": 5,
+   "week": 19,
+   "sourcePage": 28,
+   "title": "String Operations & Slicing + Built-in Tools",
+   "introLabel": "Objective",
+   "intro": "Manipulate text using string slicing and Python's built-in string methods (split, join, replace, strip).",
+   "concepts": [
+    "Strings are sequences of characters that can be indexed and sliced",
+    "Slicing syntax: word[start:end] extracts part of a string",
+    "split() breaks a string into a list; join() does the reverse",
+    "replace() and strip() clean and modify text"
+   ],
+   "guidedPractice": [
+    "Slice out the first 3 letters of each student's own name",
+    "Use split() to break a sentence into individual words",
+    "Use strip() to clean up a messy string with extra spaces"
+   ],
+   "liveCoding": {
+    "problem": "Build a 'Name Slicer' that extracts and rearranges parts of a full name.",
+    "steps": [
+     "full_name = 'Ana Maria Lopez'",
+     "first = full_name.split()[0]",
+     "print(full_name[0:3])",
+     "print(full_name.replace('Maria','M.'))"
+    ],
+    "expectedOutput": "Ana, then Ana, then Ana M. Lopez — slicing, splitting and replacing in action."
+   },
+   "assignment": "Write a program that takes a sentence and prints: the word count, the sentence in reverse word order, and the sentence with spaces removed.",
+   "learningOutcome": "Students can slice strings and apply split, join, replace and strip to manipulate text confidently."
+  },
+  {
+   "grade": 2,
+   "month": 5,
+   "week": 20,
+   "sourcePage": 29,
+   "title": "Case Conversion, find, len, format & ASCII Comparison",
+   "introLabel": "Objective",
+   "intro": "Use case-conversion and search methods on strings, and understand how Python compares text using ASCII values.",
+   "concepts": [
+    "upper() and lower() change text case; len() measures string length",
+    "find() locates a substring's position; format() builds custom messages",
+    "Every character has a numeric ASCII value behind the scenes",
+    "Python compares strings character-by-character using these ASCII values"
+   ],
+   "guidedPractice": [
+    "Use upper()/lower() to standardize a list of messy-cased names",
+    "Use find() to check if a word appears inside a sentence",
+    "Compare two letters with < and > and observe ASCII ordering"
+   ],
+   "liveCoding": {
+    "problem": "Build a 'Password Strength Hint' tool that checks length and reports formatted feedback.",
+    "steps": [
+     "password = input('Enter a password: ')",
+     "length = len(password)",
+     "print('Your password has {} characters'.format(length))"
+    ],
+    "expectedOutput": "Your password has 8 characters (example) — using format() to build the message."
+   },
+   "assignment": "Build a 'Text Toolkit': ask for a sentence, print it in UPPERCASE, lowercase, its length, and whether it contains 'python' (case-insensitive).",
+   "learningOutcome": "Students can apply case-conversion and search string methods and explain, at a basic level, how ASCII enables text comparison."
+  },
+  {
+   "grade": 2,
+   "month": 6,
+   "week": 21,
+   "sourcePage": 30,
+   "title": "What is a Function & Why It Matters",
+   "introLabel": "Objective",
+   "intro": "Understand what a function is and why breaking code into reusable functions is powerful.",
+   "concepts": [
+    "A function is a named, reusable block of code",
+    "def keyword defines a function; it only runs when called",
+    "Functions help avoid repeating the same code",
+    "Good function names describe what the function does"
+   ],
+   "guidedPractice": [
+    "Write a function that prints your favorite quote, then call it 3 times",
+    "Spot repeated code in a sample program and rewrite it using a function",
+    "Discuss what other things in life work like 'functions' (a recipe, a routine)"
+   ],
+   "liveCoding": {
+    "problem": "Turn a repeated greeting print statement into a reusable greet() function.",
+    "steps": [
+     "def greet():",
+     "print('Welcome to Python class!')",
+     "greet()",
+     "greet() # call it again"
+    ],
+    "expectedOutput": "Welcome to Python class! printed twice — from two separate calls to the same function."
+   },
+   "assignment": "Write 2 simple functions (name, hobby) and call each of them twice.",
+   "learningOutcome": "Students understand what a function is and can define and call a simple function with no arguments."
+  },
+  {
+   "grade": 2,
+   "month": 6,
+   "week": 22,
+   "sourcePage": 31,
+   "title": "Calling Functions & Using Built-ins",
+   "introLabel": "Objective",
+   "intro": "Confidently call custom and Python's built-in functions, understanding how each provides useful results.",
+   "concepts": [
+    "Calling a function means using its name followed by ()",
+    "Python has many built-in functions: len(), print(), input(), type(), round()",
+    "Built-in functions save time and are already tested by Python",
+    "Functions can be called multiple times, in any order needed"
+   ],
+   "guidedPractice": [
+    "List 5 built-in functions used so far and what each does",
+    "Use round() to round a decimal to the nearest whole number",
+    "Combine 3 built-in functions in a single mini program"
+   ],
+   "liveCoding": {
+    "problem": "Build a program combining several built-in functions to analyze a sentence.",
+    "steps": [
+     "sentence = input('Type a sentence: ')",
+     "print('Length:', len(sentence))",
+     "print('Type:', type(sentence))"
+    ],
+    "expectedOutput": "Length: 24 then Type: <class 'str'> (example) — built-ins working together."
+   },
+   "assignment": "Write a program using at least 4 different built-in functions to analyze user- provided information.",
+   "learningOutcome": "Students can confidently call both their own and Python's built-in functions to build useful mini-programs."
+  },
+  {
+   "grade": 2,
+   "month": 6,
+   "week": 23,
+   "sourcePage": 32,
+   "title": "Arguments and Their Types",
+   "introLabel": "Objective",
+   "intro": "Write functions that accept arguments/parameters to make them flexible and reusable.",
+   "concepts": [
+    "Arguments (parameters) let you pass information into a function",
+    "A function can accept multiple arguments, separated by commas",
+    "Default arguments provide a fallback value if none is given",
+    "Arguments make functions flexible instead of fixed"
+   ],
+   "guidedPractice": [
+    "Add a second argument (age) to the greet function",
+    "Give the age argument a default value and test calling without it",
+    "Predict the output of a function call before running it"
+   ],
+   "liveCoding": {
+    "problem": "Upgrade last week's greet() function to greet any name passed to it.",
+    "steps": [
+     "def greet(name):",
+     "print('Welcome, ' + name + '!')",
+     "greet('Ana')",
+     "greet('Ravi')"
+    ],
+    "expectedOutput": "Welcome, Ana! then Welcome, Ravi! — same function, different results based on the argument."
+   },
+   "assignment": "Write calculate_area(length, width) that returns and prints the area, then call it with 3 different values.",
+   "learningOutcome": "Students can write and call functions that accept one or more arguments to produce flexible, reusable results."
+  },
+  {
+   "grade": 2,
+   "month": 6,
+   "week": 24,
+   "sourcePage": 33,
+   "title": "How Functions Work at the Memory Level",
+   "introLabel": "Objective",
+   "intro": "Understand at a basic level how function calls, local variables and return values work in memory.",
+   "concepts": [
+    "Calling a function creates its own temporary memory space",
+    "Variables inside a function are 'local' — they don't exist outside it",
+    "return sends a value back out of the function to be used elsewhere",
+    "Functions can return AND print, or just do one of the two"
+   ],
+   "guidedPractice": [
+    "Trace a function call step-by-step, drawing its 'local memory box' on paper",
+    "Convert a print-only function into a return-based one",
+    "Predict whether a variable inside a function can be used outside it (test to confirm)"
+   ],
+   "liveCoding": {
+    "problem": "Compare a function that only prints vs. one that returns a value that can be reused.",
+    "steps": [
+     "def add_print(a,b): print(a+b)",
+     "def add_return(a,b): return a+b",
+     "add_print(2,3)",
+     "result = add_return(2,3); print(result*10)"
+    ],
+    "expectedOutput": "5 then 50 — only the returned value can be reused in further calculations."
+   },
+   "assignment": "Rewrite your Week 23 calculate_area function to use return, then reuse the result in a new calculation.",
+   "learningOutcome": "Students understand the difference between print and return in functions and why local variables stay contained."
+  },
+  {
+   "grade": 2,
+   "month": 7,
+   "week": 25,
+   "sourcePage": 34,
+   "title": "Revision: Grade 1 Concepts",
+   "introLabel": "Session Focus",
+   "intro": "Consolidate and reinforce every core Grade 1 concept — computer basics, Python fundamentals, data types and decision-making — before assessment.",
+   "revisionTopics": [
+    "Computers, binary and the code-to-output journey",
+    "Variables, data types, and type conversion",
+    "Lists, tuples, sets, dictionaries and operators",
+    "if/elif/else decision-making and loops"
+   ],
+   "codingChallenges": [
+    "Solve 5 mixed mini-challenges spanning Weeks 1–16",
+    "Debug 3 broken programs pulled from earlier weeks",
+    "Rebuild the Week 16 Math Problem Solver from memory with a new twist"
+   ],
+   "practiceProblems": [
+    "Complete a Grade 1 concept-matching worksheet",
+    "Write one small program combining a loop, a condition, and a list",
+    "Explain to a partner how a for loop and a while loop differ"
+   ],
+   "mockReview": "Informal recap session — celebrate progress. Use a KWL-style check-in (Knew, Learned) rather than formal grading.",
+   "learningOutcome": "Students demonstrate solid, independent recall and application of all Grade 1 concepts, ready for Week 27's mock assessment."
+  },
+  {
+   "grade": 2,
+   "month": 7,
+   "week": 26,
+   "sourcePage": 35,
+   "title": "Revision: Grade 2 Concepts (Strings & Functions)",
+   "introLabel": "Session Focus",
+   "intro": "Consolidate and reinforce Grade 2 concepts covered so far — string operations and functions — with extra guided practice.",
+   "revisionTopics": [
+    "String slicing, split/join/replace/strip and case conversion",
+    "ASCII-based string comparison",
+    "Defining and calling functions with arguments",
+    "return vs print inside functions"
+   ],
+   "codingChallenges": [
+    "Build a 'String Toolkit' combining 4 different string methods in one program",
+    "Debug a function that incorrectly uses print instead of return",
+    "Speed round: predict outputs of 5 string-slicing expressions"
+   ],
+   "practiceProblems": [
+    "Write a function that takes a sentence and returns its word count",
+    "Practice slicing exercises using classmates' names",
+    "Trace a function call including its local variables, on paper"
+   ],
+   "mockReview": "Extra support time — instructor circulates for 1:1 help with any student still struggling before the mock assessment.",
+   "learningOutcome": "Students confidently apply string methods and function concepts, arriving well- prepared for the Week 27 mock assessment."
+  },
+  {
+   "grade": 2,
+   "month": 7,
+   "week": 27,
+   "sourcePage": 36,
+   "title": "Mock Assessment: Grades 1–2 Checkpoint",
+   "introLabel": "Assessment Focus",
+   "intro": "Evaluate student understanding of all Grade 1–2 concepts through a low-stakes mock assessment covering theory and practical coding.",
+   "theoryReview": [
+    "Hardware/software, binary, and the code-to-output journey",
+    "Data types, operators and precedence",
+    "Strings and their built-in methods",
+    "Functions, arguments and return values"
+   ],
+   "practicalTest": "Students individually complete a 5-part coding worksheet: (1) variables of each data type, (2) an if/elif/else program, (3) a loop-based pattern, (4) string slicing/manipulation, (5) a function with an argument and return value.",
+   "liveChallenge": "Whole-class live challenge: instructor calls out a mini task (e.g. 'a one-line function that doubles a number') and students race to solve it correctly.",
+   "quizQuestions": [
+    "What is the difference between a list and a tuple?",
+    "What does the modulus operator (%) return?",
+    "What keyword sends a value back out of a function?",
+    "True or False: while loops always run a fixed number of times."
+   ],
+   "rubric": "Score /20: Concepts understanding (5), Working code / no major errors (8), Correct use of functions (4), Clarity & comments (3). 16+ Excellent, 12-15 Good, <12 revisit 1:1."
+  },
+  {
+   "grade": 2,
+   "month": 7,
+   "week": 28,
+   "sourcePage": 37,
+   "title": "Confidence-Building Challenges & Open Q&A",
+   "introLabel": "Session Focus",
+   "intro": "Build student confidence through fun, achievable challenges and address remaining questions before Grade 2 project work begins.",
+   "revisionTopics": [
+    "Recap of topics flagged as tricky from the Week 27 assessment",
+    "Quick refresher on function syntax and string methods, as needed",
+    "Preview of Month 8's upcoming mini-projects"
+   ],
+   "codingChallenges": [
+    "'Escape Room' style challenge: solve 4 progressive mini-puzzles to 'unlock' a final message",
+    "Team relay: each member fixes one bug in a shared broken program",
+    "Creative challenge: write the silliest possible working program using 2 functions"
+   ],
+   "practiceProblems": [
+    "Individually revisit and correct your own Week 27 answers with instructor guidance",
+    "Practice 3 self-selected 'tricky topic' problems from a menu",
+    "Reflect in writing: 'One thing I'm proud of from Grade 1-2 so far is...'"
+   ],
+   "mockReview": "Open Q&A format — no new material. Instructor addresses common questions to the whole group.",
+   "learningOutcome": "Students leave Month 7 feeling confident and supported, ready to start building full projects in Month 8."
+  },
+  {
+   "grade": 2,
+   "month": 8,
+   "week": 29,
+   "sourcePage": 38,
+   "title": "Mini Project: Calculator (Scientific Optional)",
+   "introLabel": "Project Goal",
+   "intro": "Design and build a working calculator program that performs basic operations, with an optional scientific stretchgoal.",
+   "buildSteps": [
+    "Plan the calculator's menu: which operations to support (+, −, ×, ÷, and optionally power/square root)",
+    "Write a function for each operation (e.g. def add(a,b): return a+b)",
+    "Use input() and if/elif to let the user choose an operation, then call the matching function"
+   ],
+   "testDebug": "Test with whole numbers, decimals, and a divide-by-zero edge case — add a friendly error message using if.",
+   "presentReview": "Students demonstrate their calculator in small groups, showing at least 3 operations working. Peers ask one question and give one piece of feedback each.",
+   "assignment": "Add one scientific operation (square root or power) as a stretch challenge, and clean up your code with comments.",
+   "learningOutcome": "Students independently combine functions, conditionals and user input to build and present a complete calculator program."
+  },
+  {
+   "grade": 2,
+   "month": 8,
+   "week": 30,
+   "sourcePage": 39,
+   "title": "Mini Project: Movie Ticket Booking with Discounts",
+   "introLabel": "Project Goal",
+   "intro": "Build a movie ticket booking program that calculates the total price, applying discount rules based on age or ticket count.",
+   "buildSteps": [
+    "Plan discount rules (e.g. children under 12 get 50% off; groups of 4+ get 10% off)",
+    "Collect inputs: number of tickets and customer age(s) using input()",
+    "Use if/elif/else and functions to calculate and print the final price with discounts applied"
+   ],
+   "testDebug": "Test with a single adult ticket, a child ticket, and a group booking — confirm each discount rule applies correctly.",
+   "presentReview": "Students present to a partner, 'selling' a ticket live by walking through inputs and showing the correctly discounted total (role-play).",
+   "assignment": "Add a new discount rule of your own choosing (senior citizen, weekday discount) and update tests accordingly.",
+   "learningOutcome": "Students apply conditional logic and functions to solve a realistic, rule-based pricing problem and can explain their logic clearly."
+  },
+  {
+   "grade": 2,
+   "month": 8,
+   "week": 31,
+   "sourcePage": 40,
+   "title": "Mini Project: Weather Planner",
+   "introLabel": "Project Goal",
+   "intro": "Build a program that suggests an activity or outfit based on user-entered weather conditions.",
+   "buildSteps": [
+    "Plan at least 4 weather categories (sunny, rainy, snowy, windy) and a suggestion for each",
+    "Use input() to ask the user for today's weather and temperature",
+    "Use if/elif/else to match the input to the correct suggestion and print a recommendation"
+   ],
+   "testDebug": "Test with all planned categories plus one unexpected input, adding a default else message for unrecognized input.",
+   "presentReview": "Students pair up and 'present the weather' like a mini reporter, running their partner's program live and reacting to the suggestion given.",
+   "assignment": "Extend the planner to also consider temperature (e.g. 'sunny'+'hot' vs 'sunny'+'cool') using combined conditions.",
+   "learningOutcome": "Students confidently combine multiple input values and conditional logic to build a personalized recommendation program."
+  },
+  {
+   "grade": 2,
+   "month": 8,
+   "week": 32,
+   "sourcePage": 41,
+   "title": "Mini Project: To-Do List App",
+   "introLabel": "Project Goal",
+   "intro": "Build an interactive to-do list program using a list and a loop that lets users add, view and remove tasks.",
+   "buildSteps": [
+    "Plan the app's menu options: Add Task, View Tasks, Remove Task, Exit",
+    "Create an empty list: tasks = []",
+    "Use a while loop with if/elif to show the menu and respond, using .append() and .remove()"
+   ],
+   "testDebug": "Test by adding 3 tasks, viewing, removing one, and confirming the list updates; also test removing a task that doesn't exist.",
+   "presentReview": "Students demonstrate live, adding and removing at least 2 tasks in front of a partner, explaining how the loop keeps the menu running.",
+   "assignment": "Add a 'Mark Task as Done' feature (move completed tasks to a separate 'done' list) and test it thoroughly.",
+   "learningOutcome": "Students build a complete, loop-driven, menu-based application — combining lists, loops and conditionals from Grade 1-2 into one project."
+  },
+  {
+   "grade": 3,
+   "month": 9,
+   "week": 33,
+   "sourcePage": 43,
+   "title": "Installing & Using VS Code",
+   "introLabel": "Objective",
+   "intro": "Install VS Code on their own computer and write/run a first Python file outside of Google Colab.",
+   "concepts": [
+    "VS Code is a professional code editor used by real developers",
+    "Files are saved with a .py extension for Python programs",
+    "The integrated terminal lets you run a Python file directly",
+    "A local coding setup differs from a browser-based tool like Colab"
+   ],
+   "guidedPractice": [
+    "Create and run 2 more small .py files with different print statements",
+    "Explore the VS Code interface: file explorer, editor, terminal",
+    "Compare running the same code in Colab vs. VS Code"
+   ],
+   "liveCoding": {
+    "problem": "Guide students through installing VS Code and running their first local Python file.",
+    "steps": [
+     "Install VS Code and the Python extension (with adult help if at home)",
+     "Create a file named first_program.py",
+     "Write print('Hello from VS Code!') and run it in the terminal"
+    ],
+    "expectedOutput": "Hello from VS Code! appears in the VS Code terminal panel."
+   },
+   "assignment": "Confirm VS Code works by creating my_name.py that prints your full name and a fun fact about yourself.",
+   "learningOutcome": "Students can set up and use VS Code to write, save and run a basic Python program locally."
+  },
+  {
+   "grade": 3,
+   "month": 9,
+   "week": 34,
+   "sourcePage": 44,
+   "title": "Modules and pip",
+   "introLabel": "Objective",
+   "intro": "Understand what modules are, and how pip is used to add new capabilities to Python.",
+   "concepts": [
+    "A module is a file of pre-written Python code you reuse via import",
+    "Python has built-in modules like math and random",
+    "pip is a tool for installing extra modules not built into Python",
+    "import gives access to functions from a module using module.function()"
+   ],
+   "guidedPractice": [
+    "Use the math module to calculate a square root with math.sqrt()",
+    "Generate a random number between 1 and 100 with random.randint()",
+    "Explore what happens if you forget the import statement"
+   ],
+   "liveCoding": {
+    "problem": "Use the built-in random module to build a simple 'Magic 8-Ball' style program.",
+    "steps": [
+     "import random",
+     "answers = ['Yes','No','Maybe','Ask again']",
+     "print(random.choice(answers))"
+    ],
+    "expectedOutput": "Maybe (example) — a different random answer each run."
+   },
+   "assignment": "Build a dice-rolling game using random.randint(1,6) that lets the user 'roll' repeatedly using a loop.",
+   "learningOutcome": "Students can import and use built-in modules and understand, conceptually, how pip installs extra ones."
+  },
+  {
+   "grade": 3,
+   "month": 9,
+   "week": 35,
+   "sourcePage": 45,
+   "title": "Git & GitHub — Saving and Sharing Code",
+   "introLabel": "Objective",
+   "intro": "Understand the basic purpose of Git and GitHub, and save a first project to a GitHub repository.",
+   "concepts": [
+    "Git tracks changes to code over time (version control)",
+    "GitHub is an online platform to store and share Git projects",
+    "A 'repository' (repo) is a project's saved folder online",
+    "commit saves a snapshot of code with a short descriptive message"
+   ],
+   "guidedPractice": [
+    "Make a small change to the pushed file and commit again, viewing the change history",
+    "Explore a classmate's repository and leave a comment (if shared class organization)",
+    "Discuss why real companies need to track every change to their code"
+   ],
+   "liveCoding": {
+    "problem": "Create a GitHub account (or use a class account) and push a simple project to a new repository.",
+    "steps": [
+     "Create a repository named my-first-project",
+     "Add the calculator project file from Week 29",
+     "Write a commit message like 'Add calculator project' and push it"
+    ],
+    "expectedOutput": "The calculator.py file appears live on the student's GitHub repository page."
+   },
+   "assignment": "Push one more Month 8 mini-project to your GitHub repository with a clear commit message.",
+   "learningOutcome": "Students understand the purpose of version control and can save and update a project on GitHub."
+  },
+  {
+   "grade": 3,
+   "month": 9,
+   "week": 36,
+   "sourcePage": 46,
+   "title": "Introduction to Object-Oriented Programming (OOP)",
+   "introLabel": "Objective",
+   "intro": "Understand, at an introductory level, what a class and an object are in Python.",
+   "concepts": [
+    "A class is a blueprint for creating objects",
+    "An object is a specific 'instance' created from a class",
+    "Classes can have attributes (data) and methods (functions)",
+    "OOP helps organize related data and behavior together"
+   ],
+   "guidedPractice": [
+    "Create a second Pet object (e.g. a cat) using the same class",
+    "Add a new attribute (age) to the Pet class",
+    "Discuss other real-world things that could be modeled as a class (Car, Student, Book)"
+   ],
+   "liveCoding": {
+    "problem": "Build a simple Pet class and create two different pet objects from it.",
+    "steps": [
+     "class Pet: def __init__(self, name, sound): self.name = name; self.sound = sound",
+     "def make_sound(self): print(self.name + ' says ' + self.sound)",
+     "dog = Pet('Rex','Woof'); dog.make_sound()"
+    ],
+    "expectedOutput": "Rex says Woof — an object created from the Pet class in action."
+   },
+   "assignment": "Create your own simple class (Book or Student) with at least one attribute and one method, then create 2 objects.",
+   "learningOutcome": "Students understand the basic idea of a class as a blueprint and can create simple objects with attributes and a method."
+  },
+  {
+   "grade": 3,
+   "month": 10,
+   "week": 37,
+   "sourcePage": 47,
+   "title": "The Benefits of OOP, Explained Simply",
+   "introLabel": "Objective",
+   "intro": "Explain why object-oriented programming is useful, using simple real-world comparisons.",
+   "concepts": [
+    "OOP groups related data and actions together, making code easier to manage",
+    "Objects can be reused without rewriting the same logic",
+    "OOP models real-world things naturally (a Student, a Car, a Game Character)",
+    "Bigger real-world software relies heavily on OOP"
+   ],
+   "guidedPractice": [
+    "List 3 advantages of the OOP version compared to the messy version",
+    "Add a 4th student object to the list and confirm the loop still works",
+    "Think-Pair-Share: what everyday system could be modeled with classes and objects?"
+   ],
+   "liveCoding": {
+    "problem": "Compare a 'non-OOP' approach (separate variables) with an OOP approach (one class) for tracking 3 students' grades.",
+    "steps": [
+     "Show the messy version: name1, grade1, name2, grade2...",
+     "Show the OOP version: a Student class, then 3 Student objects in a list",
+     "Loop through the objects and print each student's info cleanly"
+    ],
+    "expectedOutput": "A clean, looped printout of all 3 students' info — visibly simpler than the messy variable version."
+   },
+   "assignment": "Write 4-5 sentences explaining why OOP is useful, using your own example (not one from class).",
+   "learningOutcome": "Students can articulate, in their own words, at least two real benefits of using OOP over separate variables."
+  },
+  {
+   "grade": 3,
+   "month": 10,
+   "week": 38,
+   "sourcePage": 48,
+   "title": "Quiz Project — Planning & Building with OOP",
+   "introLabel": "Project Goal",
+   "intro": "Design and begin building a multiple-choice Quiz Project using a class to represent each question.",
+   "buildSteps": [
+    "Plan the quiz: choose a topic, write 5 questions each with options and a correct answer",
+    "Design a Question class with attributes: text, options, and correct_answer",
+    "Write the core quiz loop: display each question, collect the answer, check it using the class"
+   ],
+   "testDebug": "Run the quiz with a partner as the test player, working through all 5 questions, and fix any answer-checking bugs.",
+   "presentReview": "Not yet — presentation happens in Week 39, after testing and scoring are complete. This week ends with a working (but not fully polished) quiz.",
+   "assignment": "Write 5 more quiz questions on a topic of your choice, ready to add next class.",
+   "learningOutcome": "Students apply class-based (OOP) thinking to design and begin building a functioning multi-question quiz program."
+  },
+  {
+   "grade": 3,
+   "month": 10,
+   "week": 39,
+   "sourcePage": 49,
+   "title": "Quiz Project — Scoring, Testing, Debugging & Presentation",
+   "introLabel": "Project Goal",
+   "intro": "Complete the Quiz Project by adding a scoring system, thoroughly testing it, and presenting it to peers.",
+   "buildSteps": [
+    "Add a score variable that increases by 1 for each correct answer",
+    "Loop through all Question objects, tracking the score",
+    "Print a final score message (e.g. 'You scored 7 out of 10!')"
+   ],
+   "testDebug": "Test the full quiz twice: once answering all correctly, once with a mix of right/wrong answers, confirming the score is always accurate.",
+   "presentReview": "Each student runs their finished Quiz Project live for a partner or small group. Peer reviewers note one thing they liked and one suggestion.",
+   "assignment": "Polish your Quiz Project with a welcome message and a closing message that changes based on the final score.",
+   "learningOutcome": "Students independently complete, test and present a full OOP-based Quiz Project with automatic scoring — a significant Grade 3 milestone."
+  },
+  {
+   "grade": 3,
+   "month": 10,
+   "week": 40,
+   "sourcePage": 50,
+   "title": "Organising Code the Professional Way",
+   "introLabel": "Objective",
+   "intro": "Apply professional code-organisation habits — clear structure, naming and comments — to make programs easier to read and maintain.",
+   "concepts": [
+    "Group related functions/classes together logically in a file",
+    "Consistent, descriptive naming makes code self-explanatory",
+    "Comments and docstrings explain the 'why', not just the 'what'",
+    "Professional programmers organize code so others (and future-them) can understand it quickly"
+   ],
+   "guidedPractice": [
+    "Rename 5 poorly-named variables in a sample program to clearer names",
+    "Reorganize the Week 38-39 Quiz Project's code into clearly grouped sections",
+    "Peer-review a classmate's code for readability and suggest one improvement"
+   ],
+   "liveCoding": {
+    "problem": "Reorganize a messy, unstructured sample program into clean, logically grouped, well-commented code.",
+    "steps": [
+     "Review the messy version together (poor names, no structure, no comments)",
+     "Group related functions/classes together and rename variables clearly",
+     "Add comments explaining the purpose of each section"
+    ],
+    "expectedOutput": "The same working program, now clearly readable and logically structured."
+   },
+   "assignment": "Reorganize and clean up your completed Quiz Project: clear names, logical grouping, and helpful comments throughout.",
+   "learningOutcome": "Students apply professional code-organisation habits, producing genuinely readable, maintainable Grade 3 project code."
+  },
+  {
+   "grade": 3,
+   "month": 11,
+   "week": 41,
+   "sourcePage": 51,
+   "title": "Turning Math Formulas into Working Code",
+   "introLabel": "Objective",
+   "intro": "Translate familiar math formulas into working Python expressions and functions.",
+   "concepts": [
+    "Any math formula can be rewritten using Python operators",
+    "Functions are ideal for reusable formula calculations",
+    "Order of operations (from Grade 1) still applies when coding formulas",
+    "Clear variable names make formulas easier to read in code"
+   ],
+   "guidedPractice": [
+    "Turn Celsius-to-Fahrenheit (F = C * 9/5 + 32) into a function",
+    "Turn the perimeter-of-a-rectangle formula into a function",
+    "Predict the output of a formula-based function before running it"
+   ],
+   "liveCoding": {
+    "problem": "Turn the formula for the area of a circle (πr²) into a Python function.",
+    "steps": [
+     "import math",
+     "def circle_area(radius): return math.pi * radius ** 2",
+     "print(circle_area(5))"
+    ],
+    "expectedOutput": "78.53981633974483 — the calculated area of a circle with radius 5."
+   },
+   "assignment": "Write functions for 2 more math formulas from school (e.g. triangle area, simple interest) and test each with 2 value sets.",
+   "learningOutcome": "Students can confidently convert a written math formula into a working, reusable Python function."
+  },
+  {
+   "grade": 3,
+   "month": 11,
+   "week": 42,
+   "sourcePage": 52,
+   "title": "Mini Project: Polygon Area Calculator",
+   "introLabel": "Project Goal",
+   "intro": "Build a calculator that computes the area of multiple polygon shapes based on user choice.",
+   "buildSteps": [
+    "Plan which shapes to support and their formulas (square, rectangle, triangle, circle)",
+    "Write one function per shape, each using the correct formula",
+    "Use input() and if/elif to let the user choose a shape and enter measurements, then call the correct function"
+   ],
+   "testDebug": "Test with all supported shapes and confirm each returns a mathematically correct area, cross-checked by hand.",
+   "presentReview": "Students demonstrate their Polygon Area Calculator to a partner, calculating the area of a shape the partner suggests on the spot.",
+   "assignment": "Add one more shape (trapezoid or parallelogram) to your calculator, researching its formula if needed.",
+   "learningOutcome": "Students apply formula-based functions and conditional menus to build a genuinely useful multi-shape area calculator."
+  },
+  {
+   "grade": 3,
+   "month": 11,
+   "week": 43,
+   "sourcePage": 53,
+   "title": "Mini Project: Currency / Money Conversion Calculator",
+   "introLabel": "Project Goal",
+   "intro": "Build a currency conversion calculator that converts an amount from one currency to another using fixed exchange rates.",
+   "buildSteps": [
+    "Plan a small set of currencies and (fixed, teacher-provided) exchange rates to keep the project simple",
+    "Store exchange rates in a dictionary, e.g. rates = {'USD':1, 'EUR':0.92, 'INR':83.1}",
+    "Ask for an amount and two currencies, then calculate and print the converted amount using the dictionary"
+   ],
+   "testDebug": "Test with at least 3 different currency pairs and confirm accuracy by calculating one conversion by hand.",
+   "presentReview": "Students present their converter to a partner, converting a currency amount the partner requests live.",
+   "assignment": "Add a 4th currency to your exchange rate dictionary and test converting to and from it.",
+   "learningOutcome": "Students apply dictionaries and formula-based logic together to build a practical, real-world currency conversion tool."
+  },
+  {
+   "grade": 3,
+   "month": 11,
+   "week": 44,
+   "sourcePage": 54,
+   "title": "Showcase & Peer Review: Calculator Projects",
+   "introLabel": "Session Focus",
+   "intro": "Polish, present and receive peer feedback on the Polygon Area and Currency Conversion calculators built this month.",
+   "revisionTopics": [
+    "Recap of formula-to-function translation",
+    "Recap of dictionary-based data lookups",
+    "Code cleanliness: comments, variable names, and structure"
+   ],
+   "codingChallenges": [
+    "Add helpful comments to both calculator projects if not already done",
+    "Fix any remaining bugs identified during peer testing",
+    "Combine both calculators into a single menu-driven program as a bonus challenge"
+   ],
+   "practiceProblems": [
+    "Test a partner's Polygon Calculator with 3 shapes and note any issues",
+    "Test a partner's Currency Calculator with 2 currency pairs and note any issues",
+    "Rate your own project on clarity and completeness using a simple checklist"
+   ],
+   "mockReview": "Informal peer-review 'gallery walk' — students rotate between projects, testing classmates' calculators and leaving one compliment and one suggestion each.",
+   "learningOutcome": "Students give and receive constructive peer feedback and leave Month 11 with two polished, presentation-ready calculator projects."
+  },
+  {
+   "grade": 3,
+   "month": 12,
+   "week": 45,
+   "sourcePage": 55,
+   "title": "Mini Project: Age Calculator",
+   "introLabel": "Project Goal",
+   "intro": "Build a program that calculates a person's age in years (and optionally months/days) from their birth year.",
+   "buildSteps": [
+    "Plan the calculation: current_year − birth_year = age (keep it simple; exact date math is a stretch goal)",
+    "Ask for birth year using input() and int()",
+    "Calculate and print the age, plus a fun message (e.g. days of adventures)"
+   ],
+   "testDebug": "Test with the instructor's birth year, a classmate's, and an intentionally invalid input (text instead of a number).",
+   "presentReview": "Students calculate a partner's age live using their program and confirm the result is correct.",
+   "assignment": "Stretch goal: also ask for birth month and current month, and determine if the person has had their birthday yet this year.",
+   "learningOutcome": "Students apply variables, arithmetic and input handling to build a simple, genuinely useful real-world calculator."
+  },
+  {
+   "grade": 3,
+   "month": 12,
+   "week": 46,
+   "sourcePage": 56,
+   "title": "Mini Project: Decimal-to-Binary Converter",
+   "introLabel": "Project Goal",
+   "intro": "Build a program that converts a decimal number into binary, connecting back to Week 2's binary concepts.",
+   "buildSteps": [
+    "Recall Week 2's binary concept as a quick warm-up discussion",
+    "Use Python's built-in bin() function to convert a number, cleaning up its formatted output",
+    "Stretch goal: guide students through the manual divide-by-2 algorithm step-by- step"
+   ],
+   "testDebug": "Test with several numbers (including 0 and 255) and verify against the class's Week 2 binary reference chart.",
+   "presentReview": "Students convert a partner-chosen number to binary live and explain why the result makes sense.",
+   "assignment": "Convert 5 numbers using your program, and manually work out ONE by hand (divide-by-2 method) to double-check.",
+   "learningOutcome": "Students build and use a decimal-to-binary converter, reinforcing Month 1's binary understanding with real, working code."
+  },
+  {
+   "grade": 3,
+   "month": 12,
+   "week": 47,
+   "sourcePage": 57,
+   "title": "Refining the Currency Converter",
+   "introLabel": "Project Goal",
+   "intro": "Revisit and meaningfully improve the Month 11 Currency Conversion Calculator with new features and cleaner code.",
+   "buildSteps": [
+    "Review your Week 43 code and identify 2 areas to improve (more currencies, better formatting, input validation)",
+    "Add input validation for unsupported currency codes with a friendly message",
+    "Improve output formatting using round() or format() for clean decimal places"
+   ],
+   "testDebug": "Test with a valid conversion, an invalid currency code, and a decimal amount, confirming all three are handled gracefully.",
+   "presentReview": "Students demonstrate their 'before and after' improvements to a partner, explaining what changed and why it's better.",
+   "assignment": "Write 3-4 sentences: what did you improve, and what would you improve next with more time?",
+   "learningOutcome": "Students practice the professional skill of revisiting and refactoring earlier code to make it more robust and user-friendly."
+  },
+  {
+   "grade": 3,
+   "month": 12,
+   "week": 48,
+   "sourcePage": 58,
+   "title": "Polishing & Presenting Grade 3 Projects",
+   "introLabel": "Session Focus",
+   "intro": "Polish, finalize and formally present the best projects built across Grade 3 as a Grade 3 showcase.",
+   "revisionTopics": [
+    "Recap of all Grade 3 project work: VS Code, Git/GitHub, OOP, Quiz Project, formula-based calculators",
+    "Code quality checklist: comments, clear variable names, no leftover errors",
+    "Presentation skills: explaining a program clearly and confidently"
+   ],
+   "codingChallenges": [
+    "Choose your favorite Grade 3 project and add one final polish/feature",
+    "Push your chosen project to GitHub with a clear, final commit message",
+    "Practice presenting your project out loud to a partner before the real presentation"
+   ],
+   "practiceProblems": [
+    "Create a simple 1-page summary of your chosen project (what it does, how it works)",
+    "Peer-test 2 classmates' chosen projects and leave written feedback",
+    "Self-assess your project against the code-quality checklist"
+   ],
+   "mockReview": "Grade 3 Showcase Day — each student formally presents their favorite project to the class, followed by open Q&A and celebration.",
+   "learningOutcome": "Students confidently present a polished, working Grade 3 project, demonstrating cumulative mastery of professional tools, OOP and applied math programming."
+  },
+  {
+   "grade": 4,
+   "month": 13,
+   "week": 49,
+   "sourcePage": 60,
+   "title": "Introduction to Python Graphics",
+   "introLabel": "Objective",
+   "intro": "Understand the basic idea of graphical (visual) programs compared to text-based ones, as a foundation for GUI development.",
+   "concepts": [
+    "So far, programs have used text input/output in the terminal",
+    "A GUI (Graphical User Interface) uses windows, buttons and visuals instead",
+    "Python's Tkinter library is used to build GUIs",
+    "GUIs make programs easier and more fun for everyday users"
+   ],
+   "guidedPractice": [
+    "Change the window's title text to something personal",
+    "Resize the window using window.geometry('400x300')",
+    "Name 5 real apps/games using GUIs vs. text-only programs"
+   ],
+   "liveCoding": {
+    "problem": "Open a blank Tkinter window for the first time as a whole-class demo.",
+    "steps": [
+     "import tkinter as tk",
+     "window = tk.Tk(); window.title('My First Window')",
+     "window.mainloop()"
+    ],
+    "expectedOutput": "A real, empty application window titled 'My First Window' opens on screen."
+   },
+   "assignment": "Create your own blank Tkinter window with a custom title and size, and screenshot it for next class.",
+   "learningOutcome": "Students understand what a GUI is and can open and customize a basic Tkinter window."
+  },
+  {
+   "grade": 4,
+   "month": 13,
+   "week": 50,
+   "sourcePage": 61,
+   "title": "Building a GUI — Part 1: Windows & Widgets",
+   "introLabel": "Objective",
+   "intro": "Add basic widgets (labels, buttons, text entry boxes) to a Tkinter window.",
+   "concepts": [
+    "A widget is any GUI element: label, button, entry box, etc.",
+    "Label displays text; Entry lets users type input; Button triggers an action",
+    "Widgets need to be 'packed' or placed to appear in the window",
+    "Each widget can be customized with text, size and color options"
+   ],
+   "guidedPractice": [
+    "Add a second label and entry box for different information",
+    "Change widget colors and fonts using bg, fg and font options",
+    "Rearrange widget order and observe how .pack() stacking changes"
+   ],
+   "liveCoding": {
+    "problem": "Build a simple window with a label, a text entry box, and a button (not yet functional).",
+    "steps": [
+     "label = tk.Label(window, text='Enter your name:'); label.pack()",
+     "entry = tk.Entry(window); entry.pack()",
+     "button = tk.Button(window, text='Submit'); button.pack()"
+    ],
+    "expectedOutput": "A window appears showing a label, an empty text box, and a clickable-looking button, stacked vertically."
+   },
+   "assignment": "Design a simple 'sign-up form' window with 3 labeled entry boxes (name, age, hobby) and a submit button.",
+   "learningOutcome": "Students can add and customize multiple Tkinter widgets (labels, entries, buttons) inside a window."
+  },
+  {
+   "grade": 4,
+   "month": 13,
+   "week": 51,
+   "sourcePage": 62,
+   "title": "Building a GUI — Part 2: Buttons & Events (Tkinter)",
+   "introLabel": "Objective",
+   "intro": "Make Tkinter buttons interactive by connecting them to functions using events (command).",
+   "concepts": [
+    "command connects a button to a function that runs when clicked",
+    "Functions used this way are often called 'event handlers'",
+    "Widget values can be read using .get() at the moment of a click",
+    "Labels can be updated dynamically using .config()"
+   ],
+   "guidedPractice": [
+    "Add a second button that clears the entry box when clicked",
+    "Make a button that changes the window's background color when clicked",
+    "Debug a button whose command has parentheses incorrectly added, as a group"
+   ],
+   "liveCoding": {
+    "problem": "Make last week's sign-up form button functional — it reads the name entry and displays a welcome message.",
+    "steps": [
+     "def on_submit(): name = entry.get() result_label.config(text='Welcome, '+name+'!')",
+     "button = tk.Button(window, text='Submit', command=on_submit)"
+    ],
+    "expectedOutput": "Typing a name and clicking Submit updates the label live to say 'Welcome, [name]!'"
+   },
+   "assignment": "Finish your Week 50 sign-up form so Submit reads all 3 entries and shows a personalized welcome message.",
+   "learningOutcome": "Students can connect buttons to functions using command, creating genuinely interactive GUI programs."
+  },
+  {
+   "grade": 4,
+   "month": 13,
+   "week": 52,
+   "sourcePage": 63,
+   "title": "Mini Project: My First Tkinter App",
+   "introLabel": "Project Goal",
+   "intro": "Design, build and present an original, fully interactive Tkinter GUI application combining everything learned this month.",
+   "buildSteps": [
+    "Choose an app idea (a BMI calculator, mood tracker, mini quiz with buttons) and plan its widgets on paper first",
+    "Build the window and add all needed widgets: labels, entries, and at least one functional button",
+    "Connect the button(s) to a function that reads input and updates a label with a meaningful result"
+   ],
+   "testDebug": "Test with at least 3 different inputs, confirming the interface updates correctly each time, fixing any layout or logic issues.",
+   "presentReview": "Students demonstrate their finished GUI app live to the class or a small group, clicking through it and explaining each widget.",
+   "assignment": "Add one visual polish feature (custom colors, larger title font, or window resizing) and take a final screenshot.",
+   "learningOutcome": "Students independently design and build a complete, interactive graphical Python application — a major Grade 4 milestone."
+  },
+  {
+   "grade": 4,
+   "month": 14,
+   "week": 53,
+   "sourcePage": 64,
+   "title": "Project: Build a Snake Game",
+   "introLabel": "Project Goal",
+   "intro": "Build a simplified version of the classic Snake game using Tkinter's Canvas widget for graphics and movement.",
+   "buildSteps": [
+    "Set up a Canvas widget as the game board and draw the snake's starting position as a small square",
+    "Use keyboard event bindings (bind('<Up>'), etc.) to control the snake's direction",
+    "Write a game loop using after() that moves and redraws the snake repeatedly, creating animation"
+   ],
+   "testDebug": "Test all 4 arrow keys correctly change direction, and the snake moves smoothly and consistently across the canvas.",
+   "presentReview": "Students demo their Snake game to a partner, who tries playing it and gives feedback on how it feels to control.",
+   "assignment": "Add a simple 'food' square at a random canvas location, ready for further refinement at home if desired.",
+   "learningOutcome": "Students apply the Canvas widget, event binding and a game loop to build a real, playable, animated game."
+  },
+  {
+   "grade": 4,
+   "month": 14,
+   "week": 54,
+   "sourcePage": 65,
+   "title": "Project: Digital Clock & Countdown Timer",
+   "introLabel": "Project Goal",
+   "intro": "Build two small graphical time-based tools: a live-updating digital clock and a countdown timer.",
+   "buildSteps": [
+    "Build a digital clock: use datetime.now() inside a repeating after() loop to update a label every second",
+    "Build a countdown timer: take starting seconds from user input and count down, updating a label each second",
+    "Add a 'Time's up!' message when the countdown timer reaches zero"
+   ],
+   "testDebug": "Test the clock's accuracy against a real clock, and test the countdown timer with a short duration (e.g. 10 seconds).",
+   "presentReview": "Students demonstrate both tools to a partner, explaining how the after() loop keeps time updating.",
+   "assignment": "Combine both tools into a single window with a button to switch between 'Clock' and 'Timer' modes.",
+   "learningOutcome": "Students apply real-time updates using after() and datetime to build two practical, satisfying graphical tools."
+  },
+  {
+   "grade": 4,
+   "month": 14,
+   "week": 55,
+   "sourcePage": 66,
+   "title": "Creative Coding: ASCII Art",
+   "introLabel": "Project Goal",
+   "intro": "Use Python strings, loops and characters creatively to generate ASCII art designs and patterns.",
+   "buildSteps": [
+    "Learn the basics: ASCII art uses characters (*, #, @) arranged with print() and loops to form shapes",
+    "Build a simple triangle/pyramid pattern using nested for loops",
+    "Design an original ASCII art creation (a name banner, picture, or pattern) combining loops, strings and creativity"
+   ],
+   "testDebug": "Run your design and check it displays correctly and looks as intended; adjust spacing/characters as needed.",
+   "presentReview": "Students share their ASCII art creations with the class in a fun 'gallery walk', appreciating each other's creativity.",
+   "assignment": "Create one more original ASCII art design at home (initials, animal, or holiday- themed) and bring the code to share.",
+   "learningOutcome": "Students creatively apply loops and string formatting to produce original visual art purely through code."
+  },
+  {
+   "grade": 4,
+   "month": 14,
+   "week": 56,
+   "sourcePage": 67,
+   "title": "Bonus Math Projects with Graphics",
+   "introLabel": "Objective",
+   "intro": "Apply graphical programming skills to a fun, optional math-based mini challenge, reinforcing both GUI and math-in-code skills.",
+   "concepts": [
+    "Graphics can visually represent math concepts (shapes, patterns, simple charts)",
+    "Canvas can draw shapes (rectangles, ovals, lines) using coordinates",
+    "Combining loops with drawing commands can create repeating visual patterns",
+    "This connects back to Month 11's 'math meets code' theme, now with visuals"
+   ],
+   "guidedPractice": [
+    "Change the data values and colors, observing how the chart updates",
+    "Draw a shape pattern (a row of circles) using a loop and create_oval",
+    "Discuss what other class data could be turned into a simple visual chart"
+   ],
+   "liveCoding": {
+    "problem": "Use Tkinter's Canvas to draw a simple bar-style chart representing 3-4 numbers (e.g. favorite fruit vote counts).",
+    "steps": [
+     "canvas = tk.Canvas(window, width=300, height=200); canvas.pack()",
+     "for i, value in enumerate(data):",
+     "canvas.create_rectangle(i*60, 200-value, i*60+40, 200, fill='blue')"
+    ],
+    "expectedOutput": "A simple bar chart appears on the canvas, with bar heights reflecting each data value."
+   },
+   "assignment": "Create your own bar or shape chart representing any data you choose, using Canvas and a loop.",
+   "learningOutcome": "Students connect mathematical/data thinking with graphical programming, building a simple data-visual using loops and Canvas."
+  },
+  {
+   "grade": 4,
+   "month": 15,
+   "week": 57,
+   "sourcePage": 68,
+   "title": "Extended Project Work — Part 1: Planning & Building",
+   "introLabel": "Project Goal",
+   "intro": "Plan and begin building a larger, personally chosen project that combines multiple skills learned across the Foundation Program.",
+   "buildSteps": [
+    "Choose a project idea combining at least 2 skill areas (e.g. GUI + functions, or OOP + Tkinter)",
+    "Write a simple project plan: what it does, what widgets/functions/classes are needed, a rough build order",
+    "Begin building the core structure, focusing on getting the basic version working first"
+   ],
+   "testDebug": "Run the in-progress project after each major addition to catch errors early, rather than waiting until the end.",
+   "presentReview": "Not yet — this is a building week. Students briefly share their project plan with a partner for quick feedback before continuing.",
+   "assignment": "Continue building your extended project at home if time allows, focusing on core functionality first.",
+   "learningOutcome": "Students independently plan and begin constructing an original, larger-scale project across multiple curriculum areas."
+  },
+  {
+   "grade": 4,
+   "month": 15,
+   "week": 58,
+   "sourcePage": 69,
+   "title": "Extended Project Work — Part 2: Feature Building",
+   "introLabel": "Project Goal",
+   "intro": "Continue building the extended project from Week 57, adding key features and functionality.",
+   "buildSteps": [
+    "Review Week 57 progress and identify the next 2-3 features to add",
+    "Continue building, applying relevant skills (functions, OOP, loops, Tkinter widgets) as needed",
+    "Keep testing after each new feature is added to catch bugs immediately"
+   ],
+   "testDebug": "By the end of this session, the project should have its core functionality working, even if visual polish is incomplete.",
+   "presentReview": "Students do a brief 'progress check' demo with a partner, showing what's working and getting one piece of feedback.",
+   "assignment": "List any remaining bugs or features to finish, ready for Week 59's debugging session.",
+   "learningOutcome": "Students make significant, independent progress on a multi-feature project, combining skills from across the entire program."
+  },
+  {
+   "grade": 4,
+   "month": 15,
+   "week": 59,
+   "sourcePage": 70,
+   "title": "Debugging & Improving Code",
+   "introLabel": "Session Focus",
+   "intro": "Systematically debug and improve the extended project (and reinforce professional debugging habits) ahead of final showcase preparation.",
+   "revisionTopics": [
+    "Common bug types: syntax errors, logic errors, and runtime errors",
+    "How to read and interpret Python error messages",
+    "Using print() statements strategically to 'trace' what a program is doing",
+    "The value of testing small pieces of code in isolation"
+   ],
+   "codingChallenges": [
+    "Fix all bugs identified in your Week 58 list, one at a time",
+    "Pair up for 'rubber duck debugging' — explain your code line-by-line to a partner",
+    "Peer-test a classmate's project deliberately trying unusual inputs to find hidden bugs"
+   ],
+   "practiceProblems": [
+    "Add temporary print() statements to trace a tricky part of your project's logic",
+    "Review your code for leftover test/debug lines to clean up",
+    "Double-check all widget commands and function calls are correctly connected"
+   ],
+   "mockReview": "No formal assessment this week — a dedicated, supported debugging workshop with the instructor circulating for hands-on help.",
+   "learningOutcome": "Students apply systematic debugging strategies to identify and fix real issues in their own project."
+  },
+  {
+   "grade": 4,
+   "month": 15,
+   "week": 60,
+   "sourcePage": 71,
+   "title": "Preparing the Final Showcase",
+   "introLabel": "Session Focus",
+   "intro": "Finalize, polish and rehearse presenting the extended project ahead of the Month 16 capstone stretch.",
+   "revisionTopics": [
+    "Recap of what makes a project 'presentation-ready' (working core features, clean code, clear explanation)",
+    "Presentation structure: what it does → how it works → a live demo → one challenge overcome",
+    "Reviewing feedback from Weeks 57-59 and applying final improvements"
+   ],
+   "codingChallenges": [
+    "Apply any remaining polish based on Week 59 debugging notes",
+    "Prepare a short (1-2 minute) verbal walkthrough of your project",
+    "Do a full practice run of your presentation with a partner, timing it"
+   ],
+   "practiceProblems": [
+    "Write down 3 key talking points for your project presentation",
+    "Test your project one final time end-to-end without interruption",
+    "Prepare answers to 2 likely audience questions about your project"
+   ],
+   "mockReview": "Mock presentation run-throughs in small groups — instructor and peers give brief, supportive feedback ahead of Month 16.",
+   "learningOutcome": "Students arrive at Month 16 with a finished, tested, and confidently rehearsed project, ready for the capstone stretch."
+  },
+  {
+   "grade": 4,
+   "month": 16,
+   "week": 61,
+   "sourcePage": 72,
+   "title": "Capstone Week 1: Internet Connection Checker",
+   "introLabel": "Project Goal",
+   "intro": "Build a simple tool that checks whether the computer currently has an internet connection and reports the result clearly.",
+   "buildSteps": [
+    "Plan the approach: attempt to reach a reliable website (using the requests module) and check if it responds",
+    "Write a function is_connected() that returns True or False, handling any connection error gracefully",
+    "Display the result clearly, either in the terminal or with a simple Tkinter status indicator (green/red)"
+   ],
+   "testDebug": "Test with Wi-Fi/internet ON and (if possible) briefly OFF, to confirm both states are correctly reported.",
+   "presentReview": "Students demonstrate their Internet Connection Checker to a partner, showing what it reports under a real (or simulated) connected state.",
+   "assignment": "Add a 'Check Again' button (Tkinter) or a loop (terminal) that lets the user re-check without restarting the program.",
+   "learningOutcome": "Students build a genuinely useful diagnostic tool, applying error handling and external checks — the first capstone utility."
+  },
+  {
+   "grade": 4,
+   "month": 16,
+   "week": 62,
+   "sourcePage": 73,
+   "title": "Capstone Week 2: JPG-to-PNG Image Converter",
+   "introLabel": "Project Goal",
+   "intro": "Build a tool that converts an image file from JPG format to PNG format using Python.",
+   "buildSteps": [
+    "Plan the approach using the Pillow (PIL) image library, installed via pip",
+    "Write a function that opens a .jpg file and saves it as .png using Image.open() and .save()",
+    "Add simple input handling so the user can specify which image file to convert"
+   ],
+   "testDebug": "Test with at least 2 different sample JPG images, confirming each produces a correctly opening PNG file.",
+   "presentReview": "Students demonstrate their converter to a partner, converting a sample image and showing the before/after files.",
+   "assignment": "Extend your converter to handle a whole folder of images at once, converting every .jpg to .png with a loop.",
+   "learningOutcome": "Students apply file handling and an external library (Pillow) to build a genuinely practical file-conversion tool."
+  },
+  {
+   "grade": 4,
+   "month": 16,
+   "week": 63,
+   "sourcePage": 74,
+   "title": "Capstone Week 3: Photo 'Cartoonifier'",
+   "introLabel": "Project Goal",
+   "intro": "Build a fun tool that applies a simple cartoon-style visual effect to a photo using basic image processing.",
+   "buildSteps": [
+    "Plan the approach using Pillow's built-in filters (edge detection, smoothing) for a simplified cartoon effect",
+    "Load an image and apply 1-2 combined filters (e.g. ImageFilter.CONTOUR or SMOOTH) to transform its look",
+    "Save the transformed image as a new file so the original photo is preserved"
+   ],
+   "testDebug": "Test on 2 different sample photos and visually compare original vs. transformed results, adjusting filters as needed.",
+   "presentReview": "Students share their 'before and after' cartoonified photos with the class — a highly visual, fun capstone moment.",
+   "assignment": "Experiment with combining 2 different Pillow filters on the same image; write one sentence on your favorite combination.",
+   "learningOutcome": "Students apply external image-processing tools creatively, producing a fun and visually satisfying capstone project."
+  },
+  {
+   "grade": 4,
+   "month": 16,
+   "week": 64,
+   "sourcePage": 75,
+   "title": "Capstone Week 4: Duplicate File Remover + Final Showcase",
+   "introLabel": "Project Goal",
+   "intro": "Build a tool that scans a folder and identifies duplicate files, then formally present the completed capstone tools as the program's final showcase.",
+   "buildSteps": [
+    "Plan the approach: scan a folder's files and compare them (by hash or by name+size) to identify duplicates",
+    "Write a function that lists all duplicate files found, without deleting anything automatically (for safety)",
+    "Prepare final showcase materials: select 1-2 of your 4 capstone tools (Weeks 61- 64) to formally present"
+   ],
+   "testDebug": "Test the duplicate finder on a sample folder containing at least one intentional duplicate, confirming it's correctly identified.",
+   "presentReview": "FINAL SHOWCASE: each student formally presents their favorite capstone tool(s) to the class (or parents/school leaders), demonstrating a live run and explaining what they learned across all 16 months.",
+   "assignment": "No new homework — instead, a short written reflection: 'My proudest achievement across the Foundation Program was...'",
+   "learningOutcome": "Students complete and confidently present a genuinely useful real-world tool, closing the Foundation Program with a full portfolio of real Python projects.",
+   "finalSubmission": "Duplicate File Remover tool submitted + final capstone portfolio (4 tools) presented and reviewed."
+  }
+ ]
+}

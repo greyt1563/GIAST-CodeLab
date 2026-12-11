@@ -1,0 +1,20 @@
+STUDY PLANNER: USER FLOW AND WIREFRAMES
+
+Main user goal: "See what I must study next and add new tasks quickly."
+
+Flow: Home → (+ Add) → Add task form → [valid] → Home with the new task
+                                       → [invalid] → stay on form with a message
+      Home → tap a task → Detail → (Done / Back)
+
+HOME (wireframe)
++----------------------------------+
+| Study Planner              [+ Add]|
+| Next up                          |
+| [ Maths worksheet   due Fri  ]   |
+| [ Science notes     due Mon  ]   |
+| Subjects: Maths 2 · Science 1    |
++----------------------------------+
+States: EMPTY ("No tasks yet: add your first one"), FIRST-TIME (short tip), ERROR (saved data broken)
+
+YOUR TASK: wireframe the Add and Detail screens here, list 3 more edge cases,
+then code the HOME screen structure in index.html (no JavaScript needed yet).

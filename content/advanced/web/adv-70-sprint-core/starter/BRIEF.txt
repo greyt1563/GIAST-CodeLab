@@ -1,0 +1,18 @@
+PRODUCT SPRINT 1: BRIEF (fill in before coding)
+
+Product name:
+Problem statement (who, what, why):
+Target user:
+MVP features (4–5, ranked):
+  1.
+  2.
+  3.
+  4.
+Later (not this sprint):
+Screens and user flow:
+Data model (one record as JSON):
+Architecture: state → render(); storage.js-style save/load; validation before every change
+Test plan (10 scenarios):
+  1.
+Commit plan (one commit per feature):
+Peer feedback (after the first version):

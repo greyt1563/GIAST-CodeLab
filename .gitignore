@@ -1,0 +1,105 @@
+# GIAST CodeLab .gitignore
+# Stack: Node 22 + npm, Vite 8, React 18, TypeScript, Vitest, Playwright,
+# Python helper scripts and notebooks, Docker/Nginx, Vercel.
+
+# ---------------------------------------------------------------------------
+# Environment files and secrets
+# ---------------------------------------------------------------------------
+# .env.local is written by the Vercel CLI and holds a short-lived OIDC token.
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.crt
+id_rsa*
+id_ed25519*
+credentials.json
+service-account*.json
+secrets.json
+.npmrc
+
+# ---------------------------------------------------------------------------
+# Deployment platform state (project and team ids, local link)
+# ---------------------------------------------------------------------------
+.vercel/
+
+# ---------------------------------------------------------------------------
+# Dependencies
+# ---------------------------------------------------------------------------
+node_modules/
+
+# Python virtual environments and caches (notebook tooling)
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------------------
+# Build output and generated runtime copies
+# ---------------------------------------------------------------------------
+dist/
+.vite/
+# Copied from node_modules by `npm run assets:copy` (scratch:copy, pyodide:copy)
+public/scratch/gui/
+public/pyodide/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------------------
+# Test and automation artefacts
+# ---------------------------------------------------------------------------
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+coverage/
+.vitest/
+
+# ---------------------------------------------------------------------------
+# Logs, temporary files and archives
+# ---------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+.cache/
+*.tmp
+*.bak
+*.swp
+*.zip
+*.tgz
+
+# ---------------------------------------------------------------------------
+# Local databases and dumps (the app has no database)
+# ---------------------------------------------------------------------------
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.backup
+
+# ---------------------------------------------------------------------------
+# Editors and operating systems
+# ---------------------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------------------------------------------------------------------------
+# Local-only operational records (machine paths, backups, release notes for
+# the maintainer's PC). Kept on disk, not published.
+# ---------------------------------------------------------------------------
+LOCAL_WINDOWS_AUDIT.md
+CHANGELOG_LOCAL.md
+IMPLEMENTATION_PROGRESS_ADVANCED_PROGRAM.md
+GITHUB_PUBLICATION_SECURITY_REPORT.md

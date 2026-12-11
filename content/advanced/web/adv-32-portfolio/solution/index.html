@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alex – portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#about">Alex.dev</a>
+    <nav aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <button type="button" id="theme" aria-pressed="false">🌙 Dark</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="hero">
+      <h1>Hi, I'm <span class="highlight">Alex</span></h1>
+      <p>I build websites and Python programs, and I like turning messy data into clear pages.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul class="skills">
+        <li>HTML</li>
+        <li>CSS (Flexbox and Grid)</li>
+        <li>Python</li>
+        <li>Git</li>
+        <li>Problem solving</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project-grid">
+        <article class="project"><h3>Quiz Game</h3><p>A Python quiz that saves high scores.</p></article>
+        <article class="project"><h3>File Organiser</h3><p>Sorts downloads into folders by type.</p></article>
+        <article class="project"><h3>Expense Analyser</h3><p>Reads a CSV and summarises spending.</p></article>
+        <article class="project"><h3>Gadget Shop page</h3><p>A responsive Grid layout.</p></article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form class="contact">
+        <label for="c-name">Your first name</label>
+        <input id="c-name" name="name" required maxlength="40">
+        <label for="c-msg">Message</label>
+        <textarea id="c-msg" name="message" rows="4" required minlength="10"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">Built with HTML and CSS in GIAST CodeLab.</footer>
+  <script src="script.js"></script>
+</body>
+</html>

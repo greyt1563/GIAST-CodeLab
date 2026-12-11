@@ -1,0 +1,658 @@
+import type { RubricActivity } from '../../src/activities/types';
+import type { AdvancedLessonContent } from '../../src/courses/types';
+import { bug, checklist, fill, match, mc, order, q, quiz, sort, tf } from '../helpers';
+import { pyFile, webLab } from './shared';
+
+/** Module 3 · App Development & Product Thinking, Months 13–15 (Weeks 49–60). */
+
+const rubric = (title: string, criteria: [string, number][]): RubricActivity => ({
+  type: 'rubric',
+  title,
+  prompt: 'Score your own work honestly against the PDF rubric (points = the rubric percentage). Then show it to your teacher.',
+  criteria: criteria.map(([label, max]) => ({ label, max })),
+  bands: [
+    { min: 85, label: 'Excellent: ready to move on, add an extension challenge.' },
+    { min: 65, label: 'Secure: revise the lowest criterion once more.' },
+    { min: 0, label: 'Developing: plan a revision session on the lowest two criteria.' },
+  ],
+});
+
+export const APP_STORAGE_NOTE =
+  'How CodeLab runs this: your app runs in the Web Lab sandbox. Its localStorage is kept separately for each lesson, in this browser only, and survives ▶ Run and page reloads; “Clear saved page data” under the preview empties it. Nothing is uploaded. Download your files (⬇) to keep them or to open them in VS Code.';
+
+export const lessons: AdvancedLessonContent[] = [
+  {
+    week: 49,
+    platform: 'product',
+    activityLabel: 'Product brief: problem statement, target user and an impact–effort feature table (Python Lab scorer)',
+    hook: 'Most failed apps are not badly coded: they solve a problem nobody has. Product thinking starts with people, not code.',
+    explain: [
+      'A problem statement says WHO has the problem, WHAT the problem is and WHY it matters: “Students aged 13–14 miss homework deadlines because tasks are scattered across notebooks, chats and websites.”',
+      'A user persona is a short, realistic description of one typical user: age, goals, frustrations, devices. Interviewing real users beats guessing.',
+      'Features are what the app does (“reminders”); benefits are what the user gains (“never miss a deadline”). Users care about benefits.',
+      'An MVP (minimum viable product) is the smallest version that is genuinely useful. Ship it, learn, then improve.',
+      'Prioritise with must-have / should-have / later, or score each idea by impact (1–5) and effort (1–5): high impact and low effort comes first.',
+    ],
+    vocab: {
+      'Problem statement': 'One sentence: who has what problem and why it matters.',
+      Persona: 'A realistic description of a typical user.',
+      MVP: 'Minimum viable product: the smallest useful version.',
+      Benefit: 'What the user gains from a feature.',
+      Prioritise: 'Decide what to build first.',
+    },
+    handsOn: {
+      intro: 'Feature or benefit?',
+      activity: sort('Features vs benefits', 'Sort each statement.', ['Feature (what it does)', 'Benefit (what the user gains)'], [
+        ['Push reminders two days before a deadline', 0],
+        ['Never miss homework again', 1],
+        ['Progress bar for each subject', 0],
+        ['See at a glance which subject needs attention', 1],
+        ['Dark mode', 0],
+        ['Comfortable to use late in the evening', 1],
+      ]),
+    },
+    environment: pyFile(
+      'adv-49-feature-scorer',
+      'A ranked table of 12 features with impact, effort, score and bucket, then “MVP (4 features)”: See tasks sorted by due date, Tick tasks off, Add homework with a due date, Progress percentage per subject.',
+    ),
+    challenge: {
+      criteria: [
+        'A one-sentence problem statement (who, what, why).',
+        'One target user described from a real interview.',
+        'At least 10 features scored by impact and effort.',
+        '4–5 MVP features chosen, with a reason for each.',
+      ],
+      activity: {
+        type: 'planner',
+        title: 'My product brief',
+        prompt: 'Write the brief for your own app idea. Keep personal details out of it.',
+        fields: [
+          { label: 'Problem statement', hint: 'Who has what problem, and why it matters', long: true },
+          { label: 'Target user', hint: 'Age, goal, frustration, device' },
+          { label: 'Top features (scored)', hint: 'Feature · impact · effort', long: true },
+          { label: 'MVP', hint: '4–5 must-have features' },
+          { label: 'Later', hint: 'Good ideas that can wait' },
+        ],
+      },
+    },
+    debug: {
+      intro: 'Which problem statement is clearest?',
+      activity: mc('Rewrite vague ideas', 'Pick the strongest problem statement.', [
+        q('Idea: “an app for school”', ['Students aged 13–14 forget which homework is due first, so they hand work in late.', 'An app that is good for school.', 'A cool app with AI.', 'Everyone needs an app.'], 0),
+        q('Idea: “something for sport”', ['Club footballers cannot see the training schedule on match week, so they miss sessions.', 'A sports app.', 'An app about football and also tennis.', 'A fun app.'], 0),
+      ]),
+    },
+    check: quiz([
+      q('What does MVP stand for?', ['Minimum viable product', 'Most valuable player', 'Maximum visible page', 'Main version program'], 0),
+      q('Which feature should come first?', ['High impact, low effort', 'Low impact, high effort', 'The most fun to code', 'The hardest'], 0),
+      q('Why interview users?', ['To learn their real needs instead of guessing', 'To make them download the app', 'To copy their ideas', 'It is not useful'], 0),
+    ]),
+  },
+  {
+    week: 50,
+    platform: 'app',
+    activityLabel: 'Web Lab: scaffold a layered Habit Tracker (storage.js, habits.js, ui.js, main.js) and draw its data flow',
+    hook: 'A small app is easy to write in one file. A growing app needs structure, or every new feature breaks an old one.',
+    explain: [
+      'Split an app into layers: DATA (saving and loading), LOGIC (rules and calculations, no DOM) and INTERFACE (everything the user sees).',
+      'Model–View–Controller in simple terms: the model is the data, the view draws it, the controller reacts to the user and updates the model.',
+      'Data flow: a user action → logic changes the data → the data is saved → the interface is drawn again from the data.',
+      'Give each file one responsibility and a clear name: storage.js, habits.js, ui.js, main.js.',
+      'Diagram the architecture with boxes (modules) and arrows (calls and data), before and while you code.',
+    ],
+    vocab: {
+      Layer: 'A part of the app with one kind of job.',
+      Architecture: 'How the parts of a program are organised and connected.',
+      MVC: 'Model (data), View (interface), Controller (reacts to the user).',
+      Stub: 'An empty function with a comment, written before the real code.',
+    },
+    handsOn: {
+      intro: 'Which layer does each job belong to?',
+      activity: sort('Data, logic or interface?', 'Sort each job.', ['Data (storage.js)', 'Logic (habits.js)', 'Interface (ui.js)'], [
+        ['localStorage.setItem(…)', 0],
+        ['Calculate a streak', 1],
+        ['Create the <li> for each habit', 2],
+        ['JSON.parse the saved text', 0],
+        ['Check a habit name is not a duplicate', 1],
+        ['Show an error message under the form', 2],
+      ]),
+    },
+    environment: webLab('adv-50-architecture', 'After the TODOs: added habits appear in the list with “since” dates, the counter says “2 habits”, and they are still there after ▶ Run.'),
+    challenge: {
+      criteria: ['An architecture diagram of boxes and arrows for your own app idea.', 'A folder/file list with one sentence per file.', 'One paragraph explaining each layer.'],
+    },
+    debug: {
+      intro: 'This logic function breaks the layering rule. Which line?',
+      activity: bug(
+        'DOM code in the logic layer',
+        'Choose the line that belongs in ui.js instead.',
+        ['export function addHabit(habits, name) {', '  document.querySelector("#summary").textContent = "Added!";', '  return [...habits, createHabit(name)];', '}'],
+        1,
+        ['  // (move the message to ui.js and keep this function pure)', '  console.log(habits);', '  habits.push(name);'],
+        'Logic functions should not touch the page; that keeps them easy to test and reuse.',
+        true,
+      ),
+    },
+    check: quiz([
+      q('In the habit tracker, which file should call localStorage?', ['storage.js', 'ui.js', 'main.js', 'All of them'], 0),
+      q('What is the usual order of data flow after a click?', ['Action → logic → data → interface', 'Interface → data → action', 'Data → action → logic', 'Logic → interface → action'], 0),
+      q('Why keep DOM code out of logic functions?', ['They become easy to test and reuse', 'DOM code is slow', 'Browsers forbid it', 'It hides bugs'], 0),
+    ]),
+    adaptation: APP_STORAGE_NOTE,
+  },
+  {
+    week: 51,
+    platform: 'app',
+    activityLabel: 'Web Lab: one state object, a render() function, toggle actions, a derived percentage and filters',
+    hook: 'Ever ticked something in an app and the counter did not change? That is the screen and the data disagreeing. Today you make that impossible.',
+    explain: [
+      'State is all the data that describes the app right now: the habits, which are done, which filter is chosen.',
+      'Keep ONE state object as the single source of truth. Never keep a second copy (like a separate counter) that can drift out of sync.',
+      'render(state) draws the whole interface from the state. After every change: new state → render().',
+      'Update without editing in place: build a new object with spread ({ ...state, habits: [...] }). Old and new states can then be compared and logged.',
+      'Derived values (totals, percentages, streaks) are calculated from state when rendering, not stored.',
+      'Debug state with console.log(JSON.stringify(state)) after each update.',
+    ],
+    vocab: {
+      State: 'The data that describes the app at this moment.',
+      'Single source of truth': 'One place where each piece of data lives.',
+      render: 'A function that draws the interface from the state.',
+      'Derived value': 'A value calculated from state, never stored separately.',
+      Immutable: 'Not changed in place; a new copy is made instead.',
+    },
+    handsOn: {
+      intro: 'List the state of apps you know.',
+      activity: match('What is the state?', 'Match each app to part of its state.', [
+        ['Music player', 'current song, position, volume, is playing'],
+        ['Quiz', 'question index, score, answered?'],
+        ['Shopping basket', 'items and quantities'],
+        ['Habit tracker', 'habits, done today, filter'],
+      ]),
+    },
+    environment: webLab('adv-51-state', 'Ticking a habit updates its style and the “% done today” bar at once; the Console logs each new state. The example solution adds All / Done / Pending filters stored in state.'),
+    challenge: {
+      criteria: ['Filters (all/done/pending) stored in state.', 'The percentage is derived, not stored.', 'Every change goes through one update() function.'],
+    },
+    debug: {
+      intro: 'The checkbox changes but the percentage does not. What is missing?',
+      activity: fill(
+        'Update then render',
+        'Choose the missing line.',
+        ['function update(next) {', '  state = next;', null, '}'],
+        ['  render();'],
+        ['  state.render();', '  return state;', '  location.reload();'],
+        true,
+      ),
+    },
+    check: quiz([
+      q('Why is a separate `remaining` counter risky?', ['It can drift out of sync with the list', 'Numbers are slow', 'It is not allowed', 'It uses memory'], 0),
+      q('Which creates a new state with one habit toggled?', ['{ ...state, habits: state.habits.map((h) => (h.id === id ? { ...h, done: !h.done } : h)) }', 'state.habits[id].done = true', 'state = state', 'habits.done = !habits.done'], 0),
+      q('Where should the completion percentage be calculated?', ['From state, while rendering', 'Stored in localStorage', 'In the HTML', 'In CSS'], 0),
+    ]),
+  },
+  {
+    week: 52,
+    platform: 'app',
+    activityLabel: 'Project in Web Lab: a state-driven Habit Tracker with daily check-ins, streaks, delete, validation and saved progress',
+    hook: 'Build a real productivity app: daily check-ins, streaks that reward consistency, and progress that survives closing the browser.',
+    explain: [
+      'Plan: confirm the MVP (add, check in, streak, delete, weekly progress), define the state shape ({ habits: [{ id, name, dates: [] }] }) and sketch the dashboard.',
+      'Dates are stored as "YYYY-MM-DD" text in the user’s own time zone, which sort and compare easily.',
+      'A streak counts back day by day while each date is in the set of done dates. If today is not ticked yet, start counting from yesterday.',
+      'Weekly percentage = check-ins in the last 7 days ÷ (habits × 7).',
+      'Test: empty and duplicate names, a missed day resets the streak, reload keeps the data, a phone-width screen.',
+      'Improve and present: a weekly completion bar; demo a typical week and explain the state design.',
+    ],
+    vocab: {
+      Streak: 'The number of days in a row something was done.',
+      'Check-in': 'Marking a habit done for today.',
+      Set: 'A collection with fast has() lookups and no duplicates.',
+      Persistence: 'Keeping data after the page closes.',
+    },
+    handsOn: {
+      intro: 'Work out the streaks by hand first.',
+      activity: mc('Streak maths', 'Today is Friday.', [
+        q('Done Mon, Tue, Wed, Thu, Fri. Streak?', ['5', '4', '1', '0'], 0),
+        q('Done Tue, Wed, Thu (not yet today). Streak?', ['3', '0', '2', '4'], 0, 'Today is not ticked yet, so count back from yesterday.'),
+        q('Done Mon, Tue, Thu, Fri. Streak?', ['2', '4', '3', '1'], 0, 'Wednesday was missed, so the streak restarts at Thursday.'),
+        q('3 habits, 12 check-ins this week. Weekly %?', ['57%', '12%', '40%', '75%'], 0, '12 ÷ 21 ≈ 0.57.'),
+      ]),
+    },
+    environment: webLab('adv-52-habit-tracker', 'Press “Load a sample week”: Read 20 minutes 🔥 3, Walk the dog 🔥 6, Practise coding 🔥 1 and “57% of this week’s check-ins done”. Empty or duplicate names show a message; Delete asks first; everything survives ▶ Run.'),
+    challenge: {
+      criteria: ['Add, check in, delete (with confirm) and streaks work.', 'Empty and duplicate names are refused with a message.', 'Data survives a reload.', 'Improve: weekly completion bar.', 'Present: a typical week and the state design.'],
+      activity: checklist('Test log', 'Tick each test after you run it.', [
+        'Empty habit name → message, nothing added',
+        'Duplicate name (different capitals) → message',
+        'Untick today → streak counts from yesterday',
+        'Missed day → streak restarts',
+        '▶ Run again → habits and ticks still there',
+        '📱 375 → no sideways scrolling',
+      ]),
+    },
+    debug: {
+      intro: 'The streak is always 0 even when today is ticked. Which line is wrong?',
+      activity: bug(
+        'Streak loop',
+        'Choose the faulty line.',
+        ['let count = 0;', 'while (done.has(daysAgo(count + 1))) count++;', 'return count;'],
+        1,
+        ['while (done.has(daysAgo(start + count))) count++;', 'while (count < 7) count++;', 'while (done.has(count)) count++;'],
+        'Start counting at today (or yesterday), not always at yesterday.',
+        true,
+      ),
+    },
+    check: quiz([
+      q('Why store dates as "YYYY-MM-DD" text?', ['They compare and sort correctly as text', 'Dates cannot be stored', 'It is shorter', 'localStorage needs it'], 0),
+      q('What should happen when the user deletes a habit?', ['Ask for confirmation, then remove it from state, save and render', 'Reload the page', 'Hide it with CSS', 'Nothing'], 0),
+      q('Which test proves persistence?', ['Reload the page and check the data is still there', 'Add one habit', 'Change the colour', 'Read the code'], 0),
+    ]),
+    adaptation: APP_STORAGE_NOTE,
+  },
+  {
+    week: 53,
+    platform: 'product',
+    activityLabel: 'Web Lab UX clinic: find the usability problems in a cluttered screen, redesign it and test it with classmates',
+    hook: 'Users leave confusing apps in seconds. Small design decisions decide whether people finish a task.',
+    explain: [
+      'Visual hierarchy: size, weight, colour and spacing show what matters most. One clear heading, then the main action.',
+      'Consistency: the same kind of thing always looks and behaves the same (a design system of colours, buttons and spacing).',
+      'Feedback: every action gets a response: hover and focus states, loading messages, success and error messages.',
+      'Accessibility: text contrast of at least 4.5 : 1, tap targets about 44 × 44 px, everything usable by keyboard, real <button> elements.',
+      'Cognitive load and Hick’s law: more choices make decisions slower. Offer fewer, clearer options.',
+      'Usability testing: give real users a task, watch silently, and write down where they hesitate or get stuck.',
+    ],
+    vocab: {
+      'Visual hierarchy': 'Design that shows what is most important first.',
+      'Design system': 'Shared rules for colours, type, spacing and components.',
+      'Tap target': 'The area you can tap; about 44 × 44 px is comfortable.',
+      'Hick’s law': 'More choices mean slower decisions.',
+      'Usability test': 'Watching real users try to complete tasks.',
+    },
+    handsOn: {
+      intro: 'Is the contrast good enough for normal text (4.5 : 1 or more)?',
+      activity: tf('Contrast check', 'True = readable enough for body text.', [
+        ['Dark navy #1d2433 on white (about 15 : 1)', true],
+        ['Light grey #bbbbbb on white (about 1.9 : 1)', false, 'Far too faint.'],
+        ['White on purple #5b3cc4 (about 7 : 1)', true],
+        ['Yellow #ffeb3b on white (about 1.2 : 1)', false],
+        ['White on mid grey #8a93a8 (about 3 : 1)', false, 'Only acceptable for large text.'],
+      ]),
+    },
+    environment: webLab('adv-53-ux-redesign', 'The redesigned screen: one clear “New habit” heading, a labelled name field, 6 colour choices instead of 20, large real buttons, a visible focus ring, no dangerous “delete everything” button, and a green “✓ saved” or red error message.'),
+    challenge: {
+      task: 'Independent assignment: run a mini usability test on any app or website: 3 tasks, 3 users, and a summary of the top 3 problems you observed.',
+      criteria: ['3 realistic tasks written before testing.', '3 users observed without helping.', 'Top 3 problems with evidence (what users did).', 'One redesign idea for each problem.'],
+    },
+    debug: {
+      intro: 'Which element is NOT usable with the keyboard?',
+      activity: bug(
+        'Fake button',
+        'Choose the faulty line.',
+        ['<label for="name">Name</label>', '<input id="name">', '<span class="btn" onclick="save()">Save</span>'],
+        2,
+        ['<button type="submit">Save</button>', '<div class="btn">Save</div>', '<b onclick="save()">Save</b>'],
+        'Spans and divs cannot be reached with Tab or pressed with Enter. Use a real <button>.',
+        true,
+      ),
+    },
+    check: quiz([
+      q('A form offers 20 colours. Which principle suggests cutting them?', ['Hick’s law', 'The box model', 'Specificity', 'REST'], 0),
+      q('What is the minimum contrast for normal body text?', ['4.5 : 1', '1 : 1', '2 : 1', '10 : 1'], 0),
+      q('During a usability test, the observer should…', ['Watch and take notes without helping', 'Explain how to use the app', 'Fix bugs live', 'Do the tasks for the user'], 0),
+    ]),
+  },
+  {
+    week: 54,
+    platform: 'product',
+    activityLabel: 'User flow and wireframes for a Study Planner, then code the Home screen structure in Web Lab',
+    hook: 'Rubbing out a box on paper takes a second; rewriting a screen of code takes an hour. Designers plan the journey first.',
+    explain: [
+      'A user flow maps the path through the app: where the user enters, the decisions and screens along the way, and where they finish (success or error).',
+      'Each screen has states: normal, empty, loading, error and first-time use. Plan all of them.',
+      'Low-fidelity wireframes are quick boxes and labels, no colours or images: they are about layout and content.',
+      'Navigation patterns: tabs, menus and back paths. Users must always know where they are and how to go back.',
+      'Edge cases: empty lists, a date in the past, very long text, broken saved data.',
+      'Turn a wireframe into HTML by naming each box with a semantic element (header, section, ul, form).',
+    ],
+    vocab: {
+      'User flow': 'The steps a user takes to reach a goal.',
+      Wireframe: 'A simple layout sketch of a screen.',
+      'Empty state': 'What a screen shows when there is no data yet.',
+      Transition: 'Moving from one screen or state to another.',
+    },
+    handsOn: {
+      intro: 'Put the “add a task” flow in order.',
+      activity: order('Add-a-task flow', 'Order the steps, including the error path.', [
+        'Home: tap “+ Add”',
+        'Add screen: type the title, choose a subject and a due date',
+        'Tap “Save task”',
+        'If invalid: stay on the form and show what to fix',
+        'If valid: return to Home',
+        'Home shows the new task in deadline order',
+      ]),
+    },
+    environment: webLab('adv-54-wireframe', 'A coded Home screen that matches the wireframe: header with “+ Add”, a “Next up” list with two task cards, a subjects summary and a hidden empty-state message. The example WIREFRAMES.txt adds the Add and Detail screens and five edge cases.'),
+    challenge: {
+      criteria: ['A user flow for your own app with success and error paths.', 'Wireframes for at least 4 screens.', 'At least 3 edge cases and how each screen handles them.', 'One screen coded in semantic HTML.'],
+    },
+    debug: {
+      intro: 'Which state did this wireframe forget?',
+      activity: mc('Missing states', 'A to-do list wireframe shows only a list of 3 tasks.', [
+        q('What will a brand-new user see?', ['An empty list with no guidance (missing empty state)', 'The same 3 tasks', 'An error', 'A loading spinner'], 0),
+        q('What should a good empty state include?', ['A short explanation and the action to start (“Add your first task”)', 'Nothing', 'An error code', 'Fake tasks'], 0),
+      ]),
+    },
+    check: quiz([
+      q('Why wireframe before coding?', ['Changes are much cheaper on paper', 'Code cannot have layouts', 'Wireframes run faster', 'It is required by browsers'], 0),
+      q('Which is an edge case?', ['A due date in the past', 'Adding a normal task', 'Opening the app', 'Reading a task'], 0),
+      q('A wireframe box labelled “menu of links” becomes…', ['<nav>', '<table>', '<footer>', '<img>'], 0),
+    ]),
+  },
+  {
+    week: 55,
+    platform: 'app',
+    activityLabel: 'Web Lab: a responsive multi-view Study Planner shell with a hash router, reusable components and a remembered theme',
+    hook: 'Real apps have many screens but often just one page. A tiny router decides which view to show from the address.',
+    explain: [
+      'A single-page app keeps every view in one HTML page and shows one at a time with the hidden attribute.',
+      'Hash-based routing: links like #/home change location.hash without reloading; a hashchange listener calls router(), which shows the matching view. Back and refresh then work.',
+      'Reusable components are functions that take data and return an element, such as card(task). Use them everywhere the same thing appears.',
+      'Responsive navigation: a top bar on wide screens can become bottom tabs on phones (a media query).',
+      'Mark the current tab with aria-current="page" so screen readers and styles both know where the user is.',
+    ],
+    vocab: {
+      Router: 'Code that chooses what to show from the URL.',
+      'Hash route': 'A URL part after #, such as #/stats.',
+      Component: 'A reusable function that builds one piece of interface.',
+      'aria-current': 'An attribute that marks the current page or tab.',
+    },
+    handsOn: {
+      intro: 'Predict what the router does.',
+      activity: mc('Router behaviour', 'The router shows the view whose data-view matches the hash, or home if none does.', [
+        q('location.hash is "#/stats"', ['The Stats view', 'Home', 'Nothing', 'An error'], 0),
+        q('location.hash is "#/banana"', ['Home (unknown route)', 'A blank page', 'The Banana view', 'An error'], 0),
+        q('The user presses Back after Home → Stats', ['Home is shown again', 'The browser leaves the app', 'Stats stays', 'The page reloads empty'], 0),
+      ]),
+    },
+    environment: webLab('adv-55-multi-view', 'Home, Add task and Stats tabs switch views and highlight the current tab; adding a task returns to Home; on a phone the tabs move to the bottom. The example solution adds a Settings view whose Light/Dark choice is remembered.'),
+    challenge: {
+      criteria: ['A Settings view reachable by #/settings.', 'The theme choice is saved and applied on load.', 'Back and refresh work on every view.', 'Tested at phone and desktop widths.'],
+    },
+    debug: {
+      intro: 'Clicking “Stats” changes the address but never the view. What is missing?',
+      activity: fill(
+        'Listen for route changes',
+        'Choose the missing line.',
+        ['function router() { /* show the view */ }', null, 'router();'],
+        ["window.addEventListener('hashchange', router);"],
+        ["window.addEventListener('load', reload);", 'router.listen();', "document.addEventListener('click', location.reload);"],
+        true,
+      ),
+    },
+    check: quiz([
+      q('Why put the current view in the URL hash?', ['Back, refresh and bookmarks keep working', 'It hides the view', 'It is faster', 'Servers need it'], 0),
+      q('What does a component function return?', ['An element built from its data', 'A URL', 'A CSS file', 'Nothing'], 0),
+      q('Which attribute marks the active tab for assistive technology?', ['aria-current="page"', 'class="active"', 'hidden', 'role="none"'], 0),
+    ]),
+    adaptation: APP_STORAGE_NOTE,
+  },
+  {
+    week: 56,
+    platform: 'app',
+    activityLabel: 'Project in Web Lab: a Study Planner with subjects, deadlines sorted by date, progress per subject and due-soon reminders',
+    hook: 'Turn your wireframes into a working planner that knows what is due next and how far through each subject you are.',
+    explain: [
+      'Data model: tasks { id, title, subject, due: "YYYY-MM-DD", done }.',
+      'Sort by nearest deadline with [...tasks].sort((a, b) => a.due.localeCompare(b.due)): ISO dates sort correctly as text.',
+      'Days until a deadline: (due date − today) ÷ 86 400 000 ms, rounded. Negative means overdue.',
+      'Progress per subject: done ÷ total × 100 for each subject, shown as text and a bar.',
+      'Reminders: unfinished tasks due within 2 days, overdue ones included.',
+      'Test past deadlines, empty subjects, sorting, and 50 tasks for speed and layout.',
+    ],
+    vocab: {
+      Deadline: 'The date something must be finished.',
+      Overdue: 'Past its deadline and not done.',
+      'Date arithmetic': 'Calculating with dates, such as days between two dates.',
+      Reminder: 'A message that warns about something due soon.',
+    },
+    handsOn: {
+      intro: 'Date and progress maths.',
+      activity: mc('Planner maths', 'Today is 10 March.', [
+        q('A task is due 13 March. Days until due?', ['3', '13', '2', '4'], 0),
+        q('Due 8 March, not done. Status?', ['Overdue by 2 days', 'Due in 2 days', 'Due today', 'Done'], 0),
+        q('Maths: 3 tasks, 1 done. Progress?', ['33%', '1%', '66%', '3%'], 0),
+        q('Which tasks appear in the 2-day reminders?', ['Unfinished tasks due by 12 March, including overdue ones', 'All tasks', 'Only finished tasks', 'Tasks due next month'], 0),
+      ]),
+    },
+    environment: webLab('adv-56-study-planner', 'Tasks sorted by nearest deadline with “overdue by 1 day” in red, reminders listing the overdue Fractions revision and the Maths worksheet, and progress lines such as “Maths 0/2 done (0%)” and “Science 1/1 done (100%)”. A missing title or date shows a message.'),
+    challenge: {
+      criteria: ['Add, complete and sort tasks by deadline.', 'Progress per subject with bars.', 'Improve: reminders for tasks due within 2 days.', 'Present: how the app follows your wireframes.'],
+    },
+    debug: {
+      intro: 'Tasks due “2026-10-02” come after “2026-9-30”. Why?',
+      activity: bug(
+        'Dates that do not sort',
+        'Choose the line that causes it.',
+        ['const due = `${y}-${m}-${d}`;', 'tasks.sort((a, b) => a.due.localeCompare(b.due));'],
+        0,
+        ["const due = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;", 'const due = d + m + y;', 'tasks.sort();'],
+        'Without leading zeros, "9" sorts after "10" as text. Pad months and days to 2 digits.',
+        true,
+      ),
+    },
+    check: quiz([
+      q('Why sort a copy of the tasks array?', ['sort() changes the original array', 'Copies are faster', 'Arrays cannot be sorted', 'To delete tasks'], 0),
+      q('How many milliseconds are in a day?', ['86 400 000', '1 000', '3 600', '24 000'], 0),
+      q('Which is the best test for the deadline sort?', ['Add tasks with past, today and future dates in random order', 'Add one task', 'Change the colour', 'Refresh the page'], 0),
+    ]),
+    adaptation: APP_STORAGE_NOTE,
+  },
+  {
+    week: 57,
+    platform: 'app',
+    activityLabel: 'Web Lab: robust validated Add Expense form with reusable validators, inline errors, a disabled Save and safe output',
+    hook: 'Users type the unexpected: blanks, letters in number fields, -50, dates next year, even code. Robust apps guide them instead of breaking.',
+    explain: [
+      'Write validation rules for every field: required, range (0 < amount ≤ 10 000), format (2 decimal places), date not in the future, uniqueness.',
+      'Make each validator a small function that returns an error message, or "" when the value is fine. They are easy to test and reuse.',
+      'Show the message next to the field (inline), connect it with aria-describedby and set aria-invalid, and keep Save disabled until everything is valid.',
+      'Plan empty, loading and error states for every list and request.',
+      'Defensive programming: never trust input. Convert text to numbers on purpose and use try/catch around parsing and storage.',
+      'Escape user text: show it with textContent. With innerHTML, a note like <img src=x onerror=…> would run code.',
+    ],
+    vocab: {
+      Validator: 'A function that checks one value and returns a message.',
+      'Inline error': 'A message shown next to the field it is about.',
+      'Defensive programming': 'Writing code that expects and handles bad input.',
+      Escaping: 'Showing special characters as text instead of code.',
+      'aria-invalid': 'Tells assistive technology a field has an error.',
+    },
+    handsOn: {
+      intro: 'List ways users could break the form, then sort them.',
+      activity: sort('Which rule catches it?', 'Match each bad input to the rule that rejects it.', ['Required', 'Range', 'Format', 'Date rule'], [
+        ['Amount left empty', 0],
+        ['Amount -50', 1],
+        ['Amount 4.999', 2],
+        ['Amount "abc"', 2],
+        ['Date next year', 3],
+        ['No category chosen', 0],
+        ['Amount 99 999', 1],
+      ]),
+    },
+    environment: webLab('adv-57-validation', 'Save stays disabled until amount, category and date are valid; each wrong field shows its own message (for example “The amount must be more than 0.”); a note such as <img src=x onerror=alert(1)> appears as plain text.'),
+    challenge: {
+      task: 'Independent assignment: a registration form with 6 rules and inline feedback, plus a test table of valid and invalid inputs with the expected message for each.',
+      criteria: ['6 validation rules as reusable functions.', 'Inline messages and a disabled submit until valid.', 'A test table of at least 10 inputs.', 'User text displayed safely with textContent.'],
+    },
+    debug: {
+      intro: 'Which line lets a user run code on the page?',
+      activity: bug(
+        'Unsafe output',
+        'Choose the dangerous line.',
+        ['const li = document.createElement("li");', 'li.innerHTML = expense.note;', 'list.append(li);'],
+        1,
+        ['li.textContent = expense.note;', 'li.innerHTML = String(expense.note);', 'li.outerHTML = expense.note;'],
+        'innerHTML parses HTML, so a note containing an <img onerror> would run. textContent shows it as text.',
+        true,
+      ),
+    },
+    check: quiz([
+      q('What should a validator return when the value is fine?', ['An empty string', 'An error', 'The value', 'false and true'], 0),
+      q('input.value for a number field is…', ['Text that must be converted with Number()', 'Always a number', 'An object', 'null'], 0),
+      q('Why disable Save until the form is valid?', ['Invalid data can never be saved', 'It looks nicer', 'It is faster', 'Browsers require it'], 0),
+    ]),
+  },
+  {
+    week: 58,
+    platform: 'revision',
+    activityLabel: 'App Debug & Refactor Clinic in Web Lab: trace state, fix 6 planted bugs in a reading tracker, review code with a checklist',
+    hook: 'Today you are the detective: six bugs, no error messages. Only careful testing and state tracing will find them.',
+    explain: [
+      'Revise: state bugs (screen and data out of sync), event and DOM bugs, validation gaps and edge cases.',
+      'Trace state on paper: write the state object after each of 5 user actions, then compare with what the screen shows.',
+      'Refactoring: improve structure without changing behaviour. Split long functions into small ones with one job, and long files into modules.',
+      'Reading unfamiliar code: start from the event listeners, follow one action end to end, and explain each block in your own words before running it.',
+      'Interview question: “How would you find a bug you cannot reproduce?” Collect exact steps, inputs and environment; add logging; narrow it down; write a test that reproduces it.',
+    ],
+    vocab: {
+      Refactor: 'Improve code structure without changing what it does.',
+      'Planted bug': 'A deliberate mistake to practise debugging.',
+      'Code review': 'Reading someone’s code to find problems and suggest improvements.',
+      Reproduce: 'Make a bug happen again on purpose.',
+    },
+    handsOn: {
+      intro: 'Peer code review checklist.',
+      activity: checklist('6-point code review', 'Use these points when you review a classmate’s app.', [
+        'Is there one source of truth for the data?',
+        'Is the screen redrawn after every change?',
+        'Are inputs validated and converted to the right type?',
+        'Is user text shown with textContent?',
+        'Are function and variable names clear?',
+        'Is each function short with one job?',
+      ]),
+    },
+    environment: webLab('adv-58-debug-clinic', 'Fixed tracker: the Finished filter shows finished books, ticking updates the summary, Delete removes the right book even when filtered, pages add up as numbers (310 + 200 = 510), empty titles are refused, and “1 book finished” uses the right plural.'),
+    challenge: {
+      task: 'Coding challenges from the session plan:',
+      steps: [
+        'Fix all 6 planted bugs in the reading tracker and comment each fix.',
+        'Refactor a long file into three modules (data, logic, interface).',
+        'Add validation to an app that has none.',
+        'Write 8 test scenarios for a form.',
+      ],
+      criteria: ['All 6 bugs found and explained.', 'Refactor keeps the behaviour the same.', 'Validation with clear messages.', 'A peer review completed with the checklist.'],
+    },
+    debug: {
+      intro: 'Trace the state: what is the total after these actions?',
+      activity: mc('State tracing', 'The tracker starts with The Hobbit (310 pages, finished). Pages are read from input.value without Number().', [
+        q('Add “Holes”, pages 233, then mark it finished. What does the buggy total show?', ['310233', '543', '233', '310'], 0, 'A number plus a string joins them as text.'),
+        q('What is the correct total after converting with Number()?', ['543', '310233', '310', '0'], 0),
+      ]),
+    },
+    check: quiz([
+      q('Interview: how would you find a bug you cannot reproduce?', ['Gather exact steps and inputs, add logging, narrow it down, then write a reproducing test', 'Ignore it', 'Rewrite the whole app', 'Blame the browser'], 0),
+      q('Deleting by array index from a FILTERED list is risky because…', ['The index does not match the position in the full list', 'Indexes are slow', 'filter() deletes items', 'It always works'], 0),
+      q('Refactoring should…', ['Keep the behaviour the same', 'Add new features', 'Change the design', 'Remove tests'], 0),
+    ]),
+  },
+  {
+    week: 59,
+    platform: 'revision',
+    activityLabel: 'Checkpoint 4 in Web Lab: fix a state bug, a validation gap and a navigation problem, add “Clear completed”, and self-assess',
+    hook: 'Checkpoint 4: show you can think like an app developer and a product designer before CRUD and APIs.',
+    explain: [
+      'Theory review: explain the layers of an application and how data flows; give 3 UX principles with examples; describe the purpose of state and a render function.',
+      'Practical test: build a small state-driven task list with filters from a supplied wireframe.',
+      'Live challenge: add a feature to an existing app and explain how the state changes.',
+      'Debugging task: the Web Lab app has a state bug, a validation gap and a navigation problem.',
+    ],
+    vocab: {
+      Checkpoint: 'A short assessment to confirm skills before moving on.',
+      'Derived state': 'Values calculated from state, such as “2 left to do”.',
+      Regression: 'A feature that broke after another change.',
+    },
+    handsOn: {
+      intro: 'Quick review.',
+      activity: tf('Months 13–15 review', 'True or false?', [
+        ['An MVP should include every feature users ask for.', false, 'It is the smallest useful version.'],
+        ['render() should draw the interface from state.', true],
+        ['A counter stored separately from the list can drift out of sync.', true],
+        ['Placeholders are a good replacement for labels.', false],
+        ['Empty states should explain how to get started.', true],
+      ]),
+    },
+    environment: webLab('adv-59-checkpoint', 'Fixed app: the “left to do” counter always matches the list, blank tasks are refused with a message, all three tabs (All, Active, Done) open their filter, and “Clear completed” removes ticked tasks.'),
+    challenge: {
+      criteria: ['All three bugs fixed with a comment explaining each.', 'Live challenge feature works and the state change is explained.', 'Theory answers given aloud or in writing.'],
+      activity: rubric('Checkpoint 4 rubric', [
+        ['Concept understanding', 15],
+        ['Problem solving', 20],
+        ['Correctness', 20],
+        ['Code quality', 15],
+        ['UX & design thinking', 20],
+        ['Explanation', 10],
+      ]),
+    },
+    debug: {
+      intro: 'Put the data flow of an app in order.',
+      activity: order('Layers in action', 'Order what happens when the user ticks a task.', ['The change event fires (interface)', 'The logic builds a new state', 'The data layer saves it', 'render() redraws from the state', 'The counter shows the derived number']),
+    },
+    check: quiz([
+      q('The Done tab link is href="#done" but the router expects "#/done". What happens?', ['The Done filter never opens', 'It works', 'The page reloads', 'An error appears'], 0),
+      q('Which is a UX principle?', ['Give feedback for every action', 'Use as many colours as possible', 'Hide the main button', 'Use tiny text'], 0),
+      q('What does a render function take and produce?', ['State in, interface out', 'HTML in, data out', 'CSS in, JS out', 'Nothing'], 0),
+    ]),
+  },
+  {
+    week: 60,
+    platform: 'app',
+    activityLabel: 'Project in Web Lab: an Expense Tracker with validated entries, category totals and percentages, bars, average per day and a budget warning',
+    hook: 'Where does the money go? A good expense tracker answers in one glance, and warns you before the budget runs out.',
+    explain: [
+      'Data model: { id, amount, category, date, note }. Amounts are stored as numbers rounded to cents.',
+      'Category totals with reduce into an object: totals[category] = (totals[category] || 0) + amount.',
+      'Percentage share = category total ÷ overall total × 100; bars use that share as their width.',
+      'Average per spending day = total ÷ number of different dates (a Set of dates).',
+      'Budget warning at 80%: total ÷ budget × 100 ≥ 80.',
+      'Test zero, negative and huge amounts, check totals against a hand calculation and test month boundaries.',
+    ],
+    vocab: {
+      Budget: 'A planned spending limit.',
+      Share: 'One part as a percentage of the whole.',
+      Aggregate: 'Combine many values into one (sum, count, average).',
+      Threshold: 'A value that triggers something, like a warning at 80%.',
+    },
+    handsOn: {
+      intro: 'Check the sample month by hand.',
+      activity: mc('Expense maths', 'The sample month totals $117.50: Food $37, Fun $50, School $22.50, Transport $8. Budget $150.', [
+        q('Fun’s share of spending?', ['43%', '50%', '33%', '25%'], 0, '50 ÷ 117.5 ≈ 0.43.'),
+        q('Budget used?', ['78%', '117%', '50%', '80%'], 0),
+        q('Does the 80% warning show?', ['No, but one more $3 expense would trigger it', 'Yes', 'Only for Fun', 'Never'], 0),
+        q('There are 12 different dates. Average per spending day?', ['About $9.79', '$117.50', '$12', '$3.92'], 0),
+      ]),
+    },
+    environment: webLab('adv-60-expense-tracker', 'Load the sample month: “Total: $117.50 from 12 expenses · average $9.79 per spending day”, category lines such as “Fun $50.00 (43%)” with bars, and “78% of your $150.00 budget spent”. Add $5 more and the ⚠ Careful warning appears.'),
+    challenge: {
+      criteria: ['Validated entry form; invalid data is never saved.', 'Category totals, percentages and bars.', 'Improve: budget warning at 80%.', 'Totals checked against a hand calculation.', 'Present: what the sample month shows.'],
+    },
+    debug: {
+      intro: 'The total shows “$06.54.0012” after adding expenses. Which line is wrong?',
+      activity: bug(
+        'Adding strings',
+        'Choose the faulty line.',
+        ["const amount = document.querySelector('#amount').value;", 'expenses.push({ amount, category });', 'const total = expenses.reduce((s, e) => s + e.amount, 0);'],
+        0,
+        ["const amount = Number(document.querySelector('#amount').value);", "const amount = document.querySelector('#amount');", "const amount = '#amount'.value;"],
+        'input.value is text; adding text joins it. Convert to a number before storing.',
+        true,
+      ),
+    },
+    check: quiz([
+      q('Which builds totals per category?', ['expenses.reduce((t, e) => { t[e.category] = (t[e.category] || 0) + e.amount; return t; }, {})', 'expenses.map(e => e.category)', 'expenses.sort()', 'expenses.length'], 0),
+      q('How do you count different dates?', ['new Set(expenses.map(e => e.date)).size', 'expenses.length', 'dates.count()', 'Math.max(dates)'], 0),
+      q('Why round amounts to cents when saving?', ['Floating-point sums can show tiny errors like 0.30000000000000004', 'Cents are required by localStorage', 'To make them strings', 'It is not needed'], 0),
+    ]),
+    adaptation: APP_STORAGE_NOTE,
+  },
+];

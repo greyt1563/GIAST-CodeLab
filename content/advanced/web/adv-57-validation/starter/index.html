@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add expense</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Expense Tracker</h1></header>
+  <main>
+    <form id="expense" class="card" novalidate>
+      <p><label>Amount ($) <input id="amount" inputmode="decimal" aria-describedby="amount-error"></label>
+        <span id="amount-error" class="error"></span></p>
+      <p><label>Category
+        <select id="category" aria-describedby="category-error">
+          <option value="">Choose…</option><option>Food</option><option>Transport</option><option>Fun</option><option>School</option>
+        </select></label>
+        <span id="category-error" class="error"></span></p>
+      <p><label>Date <input id="date" type="date" aria-describedby="date-error"></label>
+        <span id="date-error" class="error"></span></p>
+      <p><label>Note <input id="note" maxlength="80"></label></p>
+      <button type="submit" id="save">Save expense</button>
+    </form>
+    <ul id="list" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

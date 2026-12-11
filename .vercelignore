@@ -1,0 +1,14 @@
+# Files Vercel must not upload. The build recreates generated folders.
+node_modules
+dist
+public/scratch/gui
+public/pyodide
+test-results
+playwright-report
+coverage
+.env
+.env.*
+!.env.example
+*.log
+*.zip
+*.tgz

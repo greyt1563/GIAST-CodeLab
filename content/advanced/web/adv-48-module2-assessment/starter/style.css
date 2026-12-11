@@ -1,0 +1,8 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6fb; color: #1d2433; }
+.top { background: #1d2433; color: white; padding: 12px 20px; }
+.top h1 { margin: 0; }
+.layout { display: grid; grid-template-columns: 300px 700px; gap: 16px; padding: 16px; }
+.side, section { background: white; border-radius: 12px; padding: 12px 16px; }
+.posts { list-style: none; padding: 0; display: grid; gap: 8px; }
+.posts li { border: 1px solid #e3e6ee; border-radius: 8px; padding: 8px 12px; }

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CodeLab Web Lab preview</title>
+<!--
+  GIAST CodeLab Web Lab sandbox runner.
+
+  This page is ALWAYS loaded inside <iframe sandbox="allow-scripts allow-forms allow-modals">
+  WITHOUT allow-same-origin, so it runs in an opaque ("null") origin: student code
+  cannot read the CodeLab app, its storage, cookies or IndexedDB. The server sends this
+  path its own Content-Security-Policy (see vercel.json / docker/sandbox-headers.conf):
+  inline scripts are allowed here, but connect-src is 'none', so the preview has no
+  network access. fetch() to https://api.example.com/... is answered by the labelled
+  MOCK API below; everything else fails with a clear message.
+
+  Protocol (window.postMessage):
+    runner -> parent  {source: 'codelab-weblab', type: 'ready'}
+    parent -> runner  {type: 'run', runId, files: [{name, content}], store: {key: value}}
+    runner -> parent  {source: 'codelab-weblab', runId, type: 'console', level, text}
+                      {source: 'codelab-weblab', runId, type: 'error', text, file, line}
+                      {source: 'codelab-weblab', runId, type: 'storage', store}
+
+  Project files: .css and .js are inlined, .svg images become blob: URLs, and
+  fetch('data.json') (or .txt/.csv) is answered from the project's own files.
+-->
+</head>
+<body>
+<p style="font:14px system-ui;color:#4a5468;padding:12px">Press ▶ Run to load your page.</p>
+<script>
+(function () {
+  'use strict';
+  var started = false;
+
+  /* ------------------------------------------------------------------ */
+  /* The shim runs FIRST inside the student page (as an inline script).  */
+  /* It is serialised with Function.prototype.toString().                */
+  /* ------------------------------------------------------------------ */
+  function shim(cfg) {
+    var runId = cfg.runId;
+    var parentWin = window.parent;
+    function send(msg) {
+      msg.source = 'codelab-weblab';
+      msg.runId = runId;
+      try { parentWin.postMessage(msg, '*'); } catch (e) { /* ignore */ }
+    }
+    (cfg.notes || []).forEach(function (t) { send({ type: 'console', level: 'warn', text: '[CodeLab] ' + t }); });
+    // Linked files that are not in the project: report them like a browser would, without a network request.
+    (cfg.missing || []).forEach(function (m) { send({ type: 'error', text: 'Could not load ' + m.name + ' (' + m.tag + '): there is no file called ' + m.name + ' in this project.', file: 'index.html', line: 0 }); });
+    function fmt(v, depth) {
+      depth = depth || 0;
+      if (typeof v === 'string') return depth ? JSON.stringify(v) : v;
+      if (v === undefined) return 'undefined';
+      if (typeof v === 'function') return 'ƒ ' + (v.name || 'anonymous') + '()';
+      if (typeof v === 'symbol' || typeof v === 'bigint') return String(v);
+      if (v instanceof Error) return v.name + ': ' + v.message;
+      if (typeof Element !== 'undefined' && v instanceof Element) return '<' + v.tagName.toLowerCase() + (v.id ? '#' + v.id : '') + (v.className && typeof v.className === 'string' ? '.' + v.className.trim().split(/\s+/).join('.') : '') + '>';
+      if (v === null || typeof v !== 'object') return String(v);
+      if (depth > 3) return Array.isArray(v) ? '[…]' : '{…}';
+      try {
+        if (Array.isArray(v)) return '[' + v.map(function (x) { return fmt(x, depth + 1); }).join(', ') + ']';
+        var keys = Object.keys(v);
+        return '{' + keys.map(function (k) { return k + ': ' + fmt(v[k], depth + 1); }).join(', ') + '}';
+      } catch (e) { return String(v); }
+    }
+    function table(data) {
+      if (!data || typeof data !== 'object') return fmt(data);
+      var rows = Array.isArray(data) ? data : Object.keys(data).map(function (k) { return data[k]; });
+      var idx = Array.isArray(data) ? rows.map(function (_, i) { return String(i); }) : Object.keys(data);
+      var cols = [];
+      rows.forEach(function (r) { if (r && typeof r === 'object') Object.keys(r).forEach(function (k) { if (cols.indexOf(k) < 0) cols.push(k); }); });
+      var head = ['(index)'].concat(cols.length ? cols : ['Value']);
+      var body = rows.map(function (r, i) {
+        return [idx[i]].concat(cols.length ? cols.map(function (c) { return r && typeof r === 'object' && c in r ? fmt(r[c], 1) : ''; }) : [fmt(r, 1)]);
+      });
+      var widths = head.map(function (h, c) { return Math.max(h.length, Math.max.apply(null, body.map(function (b) { return String(b[c]).length; }).concat([0]))); });
+      var line = function (cells) { return '│ ' + cells.map(function (x, c) { return String(x).padEnd(widths[c]); }).join(' │ ') + ' │'; };
+      return [line(head)].concat(body.map(line)).join('\n');
+    }
+    ['log', 'info', 'warn', 'error', 'debug'].forEach(function (level) {
+      var orig = console[level] ? console[level].bind(console) : function () {};
+      console[level] = function () {
+        var args = Array.prototype.slice.call(arguments);
+        send({ type: 'console', level: level === 'debug' ? 'log' : level, text: args.map(function (a) { return fmt(a); }).join(' ') });
+        orig.apply(null, args);
+      };
+    });
+    console.table = function (d) { send({ type: 'console', level: 'log', text: table(d) }); };
+    var timers = {};
+    console.time = function (l) { timers[l || 'default'] = performance.now(); };
+    console.timeEnd = function (l) {
+      l = l || 'default';
+      if (timers[l] === undefined) return;
+      send({ type: 'console', level: 'log', text: l + ': ' + (performance.now() - timers[l]).toFixed(2) + ' ms' });
+      delete timers[l];
+    };
+
+    /* Map a line in the generated document back to the student's file. */
+    function locate(filename, line) {
+      if (filename && cfg.blobs[filename]) return { file: cfg.blobs[filename], line: line };
+      var best = null;
+      cfg.scripts.forEach(function (s) { if (line >= s.start && (!best || s.start > best.start)) best = s; });
+      if (best && line <= best.end) return { file: best.file, line: line - best.start + 1 };
+      return { file: 'index.html', line: line ? line - cfg.htmlOffset : 0 };
+    }
+    window.addEventListener('error', function (e) {
+      if (e.error === undefined && e.target && e.target !== window) {
+        var t = e.target;
+        send({ type: 'error', text: 'Could not load ' + ((t.getAttribute && (t.getAttribute('src') || t.getAttribute('href'))) || 'a resource') + ' (' + (t.tagName || '').toLowerCase() + ')', file: 'index.html', line: 0 });
+        return;
+      }
+      var where = locate(e.filename, e.lineno);
+      send({ type: 'error', text: e.message || String(e.error), file: where.file, line: where.line });
+    }, true);
+    window.addEventListener('unhandledrejection', function (e) {
+      var r = e.reason;
+      send({ type: 'error', text: 'Uncaught (in promise) ' + (r && r.name ? r.name + ': ' + r.message : fmt(r)), file: '', line: 0 });
+    });
+
+    /* Forms: never navigate the sandbox away. */
+    window.addEventListener('submit', function (e) {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      var data = [];
+      try { new FormData(e.target).forEach(function (v, k) { data.push(k + '=' + v); }); } catch (err) { /* ignore */ }
+      send({ type: 'console', level: 'info', text: '[CodeLab] Form submitted. In the preview nothing is sent anywhere. Fields: ' + (data.join(', ') || '(none have a name attribute)') });
+    });
+    /* Links: open in-page anchors only; never leave the sandbox. */
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || e.defaultPrevented) return;
+      var href = a.getAttribute('href') || '';
+      if (href.charAt(0) === '#') {
+        e.preventDefault();
+        if (href.length > 1) {
+          var target = document.getElementById(decodeURIComponent(href.slice(1)));
+          if (target) target.scrollIntoView();
+        }
+        if (cfg.hashNav) {
+          history.replaceState(null, '', href);
+          window.dispatchEvent(new HashChangeEvent('hashchange'));
+        }
+        return;
+      }
+      e.preventDefault();
+      send({ type: 'console', level: 'info', text: '[CodeLab] Link to ' + href + ' (links do not open from the preview; download your files to test them in a browser).' });
+    });
+
+    /* Storage: the real localStorage is blocked in an opaque origin, so we provide one
+       that CodeLab saves for this lesson only (in your browser, never uploaded). */
+    function makeStorage(initial, persist) {
+      var data = {};
+      Object.keys(initial || {}).forEach(function (k) { data[k] = String(initial[k]); });
+      var size = function () { return Object.keys(data).reduce(function (n, k) { return n + k.length + data[k].length; }, 0); };
+      var api = {
+        getItem: function (k) { k = String(k); return Object.prototype.hasOwnProperty.call(data, k) ? data[k] : null; },
+        setItem: function (k, v) {
+          k = String(k); var old = data[k]; data[k] = String(v);
+          if (size() > 1000000) { if (old === undefined) delete data[k]; else data[k] = old; throw new DOMException('The CodeLab preview storage limit (1 MB) was exceeded.', 'QuotaExceededError'); }
+          if (persist) send({ type: 'storage', store: data });
+        },
+        removeItem: function (k) { delete data[String(k)]; if (persist) send({ type: 'storage', store: data }); },
+        clear: function () { data = {}; if (persist) send({ type: 'storage', store: data }); },
+        key: function (i) { return Object.keys(data)[i] === undefined ? null : Object.keys(data)[i]; },
+      };
+      Object.defineProperty(api, 'length', { get: function () { return Object.keys(data).length; } });
+      return api;
+    }
+    var local = makeStorage(cfg.store, true);
+    var session = makeStorage({}, false);
+    try { Object.defineProperty(window, 'localStorage', { value: local, configurable: true }); } catch (e) { /* ignore */ }
+    try { Object.defineProperty(window, 'sessionStorage', { value: session, configurable: true }); } catch (e) { /* ignore */ }
+
+    /* ---------------- MOCK API (sample data, runs in this page) ---------------- */
+    var MOCK = 'https://api.example.com/';
+    var weather = {
+      london: { city: 'London', country: 'GB', temperature: 11, wind: 18, condition: 'Cloudy', forecast: [{ day: 'Mon', high: 12, low: 6, condition: 'Rain' }, { day: 'Tue', high: 13, low: 7, condition: 'Cloudy' }, { day: 'Wed', high: 15, low: 8, condition: 'Sunny' }] },
+      paris: { city: 'Paris', country: 'FR', temperature: 14, wind: 10, condition: 'Sunny', forecast: [{ day: 'Mon', high: 16, low: 8, condition: 'Sunny' }, { day: 'Tue', high: 15, low: 9, condition: 'Cloudy' }, { day: 'Wed', high: 13, low: 7, condition: 'Rain' }] },
+      tokyo: { city: 'Tokyo', country: 'JP', temperature: 19, wind: 12, condition: 'Clear', forecast: [{ day: 'Mon', high: 21, low: 14, condition: 'Clear' }, { day: 'Tue', high: 22, low: 15, condition: 'Sunny' }, { day: 'Wed', high: 18, low: 13, condition: 'Rain' }] },
+      nairobi: { city: 'Nairobi', country: 'KE', temperature: 24, wind: 14, condition: 'Sunny', forecast: [{ day: 'Mon', high: 26, low: 14, condition: 'Sunny' }, { day: 'Tue', high: 25, low: 15, condition: 'Storms' }, { day: 'Wed', high: 24, low: 14, condition: 'Cloudy' }] },
+      mumbai: { city: 'Mumbai', country: 'IN', temperature: 31, wind: 16, condition: 'Humid', forecast: [{ day: 'Mon', high: 33, low: 26, condition: 'Humid' }, { day: 'Tue', high: 32, low: 26, condition: 'Storms' }, { day: 'Wed', high: 31, low: 25, condition: 'Rain' }] },
+      sydney: { city: 'Sydney', country: 'AU', temperature: 22, wind: 20, condition: 'Windy', forecast: [{ day: 'Mon', high: 24, low: 17, condition: 'Windy' }, { day: 'Tue', high: 25, low: 18, condition: 'Sunny' }, { day: 'Wed', high: 23, low: 16, condition: 'Cloudy' }] },
+      'new york': { city: 'New York', country: 'US', temperature: 8, wind: 22, condition: 'Snow', forecast: [{ day: 'Mon', high: 6, low: -1, condition: 'Snow' }, { day: 'Tue', high: 9, low: 1, condition: 'Cloudy' }, { day: 'Wed', high: 11, low: 3, condition: 'Sunny' }] },
+    };
+    var countries = [
+      ['FR', 'France', 'Paris', 68000000, 'Europe', '🇫🇷'], ['JP', 'Japan', 'Tokyo', 124000000, 'Asia', '🇯🇵'], ['KE', 'Kenya', 'Nairobi', 55000000, 'Africa', '🇰🇪'],
+      ['IN', 'India', 'New Delhi', 1430000000, 'Asia', '🇮🇳'], ['BR', 'Brazil', 'Brasília', 216000000, 'Americas', '🇧🇷'], ['AU', 'Australia', 'Canberra', 26600000, 'Oceania', '🇦🇺'],
+      ['CA', 'Canada', 'Ottawa', 40000000, 'Americas', '🇨🇦'], ['EG', 'Egypt', 'Cairo', 112000000, 'Africa', '🇪🇬'], ['DE', 'Germany', 'Berlin', 84000000, 'Europe', '🇩🇪'],
+      ['MX', 'Mexico', 'Mexico City', 128000000, 'Americas', '🇲🇽'], ['NZ', 'New Zealand', 'Wellington', 5200000, 'Oceania', '🇳🇿'], ['NG', 'Nigeria', 'Abuja', 223000000, 'Africa', '🇳🇬'],
+    ].map(function (c) { return { code: c[0], name: c[1], capital: c[2], population: c[3], region: c[4], flag: c[5] }; });
+    var movies = [
+      ['Space Garden', 2019, 'Sci-fi', 4.5], ['The Long Code', 2021, 'Drama', 3.8], ['Robot Summer', 2018, 'Comedy', 4.2], ['Quiet Ocean', 2022, 'Documentary', 3.5],
+      ['Pixel Quest', 2020, 'Adventure', 4.8], ['Night Train', 2023, 'Mystery', 4.1], ['Moon Bakery', 2017, 'Comedy', 3.9], ['Coral City', 2021, 'Documentary', 4.4],
+      ['Last Signal', 2019, 'Sci-fi', 3.6], ['Paper Kingdom', 2022, 'Adventure', 4.0], ['Glass Forest', 2018, 'Mystery', 3.7], ['Orbit Kids', 2024, 'Sci-fi', 4.3],
+    ].map(function (m, i) { return { id: i + 1, title: m[0], year: m[1], genre: m[2], rating: m[3] }; });
+    var posts = ['Why learn to code?', 'My first website', 'Debugging tips', 'Flexbox vs Grid', 'What is JSON?', 'Async explained', 'Clean functions', 'Accessibility matters', 'Git in five minutes', 'Testing your code']
+      .map(function (t, i) { return { id: i + 1, userId: (i % 3) + 1, title: t, body: 'Sample post ' + (i + 1) + ' for practising fetch. This is mock data.' }; });
+    var users = [{ id: 1, name: 'Ana Lopez', username: 'ana' }, { id: 2, name: 'Ben Okafor', username: 'ben' }, { id: 3, name: 'Chen Wei', username: 'chen' }];
+    var quotes = ['Simple is better than complex.', 'First, solve the problem. Then, write the code.', 'Make it work, make it right, make it fast.', 'Code is read more often than it is written.', 'Errors should never pass silently.'];
+    var sales = [
+      { month: 'Jan', category: 'Books', amount: 420 }, { month: 'Jan', category: 'Games', amount: 610 }, { month: 'Jan', category: 'Music', amount: 230 },
+      { month: 'Feb', category: 'Books', amount: 380 }, { month: 'Feb', category: 'Games', amount: 720 }, { month: 'Feb', category: 'Music', amount: 260 },
+      { month: 'Mar', category: 'Books', amount: 510 }, { month: 'Mar', category: 'Games', amount: 690 }, { month: 'Mar', category: 'Music', amount: 300 },
+    ];
+    function loadCollection(name, seed) {
+      try { var s = local.getItem('__codelab_mock_' + name); if (s) return JSON.parse(s); } catch (e) { /* ignore */ }
+      return seed;
+    }
+    function saveCollection(name, list) {
+      try { local.setItem('__codelab_mock_' + name, JSON.stringify(list)); } catch (e) { /* ignore */ }
+    }
+    var collections = {
+      notes: loadCollection('notes', [
+        { id: 1, title: 'Welcome', body: 'This note comes from the CodeLab mock API.', tags: ['demo'], updated: '2026-01-10' },
+        { id: 2, title: 'Shopping', body: 'Milk, bread, apples', tags: ['home'], updated: '2026-01-11' },
+        { id: 3, title: 'Homework', body: 'Finish the REST worksheet', tags: ['school'], updated: '2026-01-12' },
+      ]),
+      items: loadCollection('items', [{ id: 1, name: 'Notebook', done: false }, { id: 2, name: 'Pencil case', done: true }]),
+    };
+    var routes = [];
+    var server = {
+      down: false,
+      delay: 300,
+      route: function (method, pattern, handler) { routes.unshift({ method: String(method).toUpperCase(), pattern: pattern, handler: handler }); },
+      reset: function () { ['notes', 'items'].forEach(function (n) { local.removeItem('__codelab_mock_' + n); }); },
+    };
+    function match(pattern, path) {
+      var a = pattern.split('/').filter(Boolean), b = path.split('/').filter(Boolean);
+      if (a.length !== b.length) return null;
+      var params = {};
+      for (var i = 0; i < a.length; i++) {
+        if (a[i].charAt(0) === ':') params[a[i].slice(1)] = decodeURIComponent(b[i]);
+        else if (a[i] !== b[i]) return null;
+      }
+      return params;
+    }
+    function builtIn(method, path, query, body) {
+      var m;
+      if (method === 'GET' && path === '/weather') {
+        var city = (query.city || '').trim().toLowerCase();
+        if (!city) return [400, { error: 'Missing ?city= parameter' }];
+        return weather[city] ? [200, weather[city]] : [404, { error: 'No forecast for "' + query.city + '". Try London, Paris, Tokyo, Nairobi, Mumbai, Sydney or New York.' }];
+      }
+      if (method === 'GET' && path === '/countries') {
+        var q = (query.name || query.search || '').toLowerCase();
+        var list = countries.filter(function (c) { return !q || c.name.toLowerCase().indexOf(q) >= 0; });
+        if (query.region) list = list.filter(function (c) { return c.region.toLowerCase() === query.region.toLowerCase(); });
+        return [200, list];
+      }
+      if (method === 'GET' && (m = match('/countries/:code', path))) {
+        var c = countries.filter(function (x) { return x.code.toLowerCase() === m.code.toLowerCase(); })[0];
+        return c ? [200, c] : [404, { error: 'Country not found' }];
+      }
+      if (method === 'GET' && path === '/movies') {
+        var s = (query.search || '').toLowerCase();
+        return [200, { results: movies.filter(function (x) { return !s || x.title.toLowerCase().indexOf(s) >= 0 || x.genre.toLowerCase().indexOf(s) >= 0; }) }];
+      }
+      if (method === 'GET' && (m = match('/movies/:id', path))) {
+        var mv = movies.filter(function (x) { return String(x.id) === m.id; })[0];
+        return mv ? [200, mv] : [404, { error: 'Movie not found' }];
+      }
+      if (method === 'GET' && path === '/posts') return [200, posts];
+      if (method === 'GET' && (m = match('/posts/:id', path))) {
+        var p = posts.filter(function (x) { return String(x.id) === m.id; })[0];
+        return p ? [200, p] : [404, { error: 'Post not found' }];
+      }
+      if (method === 'GET' && path === '/users') return [200, users];
+      if (method === 'GET' && path === '/quotes/random') return [200, { quote: quotes[Math.floor(Math.random() * quotes.length)] }];
+      if (method === 'GET' && path === '/sales') return [200, sales];
+      if (method === 'GET' && path === '/error') return [500, { error: 'Simulated server error' }];
+      var parts = path.split('/').filter(Boolean);
+      var name = parts[0];
+      if (collections[name] && parts.length <= 2) {
+        var col = collections[name];
+        var id = parts[1];
+        var idx = id === undefined ? -1 : col.findIndex(function (x) { return String(x.id) === id; });
+        if (id === undefined && method === 'GET') {
+          var r = col.slice();
+          if (query.search) { var t = query.search.toLowerCase(); r = r.filter(function (x) { return JSON.stringify(x).toLowerCase().indexOf(t) >= 0; }); }
+          if (query.sort) r.sort(function (a, b) { return String(a[query.sort]).localeCompare(String(b[query.sort])); });
+          return [200, r];
+        }
+        if (id === undefined && method === 'POST') {
+          if (!body || typeof body !== 'object' || Array.isArray(body)) return [400, { error: 'Send a JSON object in the body' }];
+          if (name === 'notes' && !String(body.title || '').trim()) return [400, { error: 'title is required' }];
+          if (name === 'items' && !String(body.name || '').trim()) return [400, { error: 'name is required' }];
+          var nextId = col.reduce(function (n, x) { return Math.max(n, x.id); }, 0) + 1;
+          var created = Object.assign({}, body, { id: nextId });
+          col.push(created); saveCollection(name, col);
+          return [201, created];
+        }
+        if (id !== undefined) {
+          if (idx < 0) return [404, { error: name.slice(0, -1) + ' ' + id + ' not found' }];
+          if (method === 'GET') return [200, col[idx]];
+          if (method === 'PUT' || method === 'PATCH') {
+            if (!body || typeof body !== 'object') return [400, { error: 'Send a JSON object in the body' }];
+            col[idx] = method === 'PUT' ? Object.assign({}, body, { id: col[idx].id }) : Object.assign({}, col[idx], body, { id: col[idx].id });
+            saveCollection(name, col);
+            return [200, col[idx]];
+          }
+          if (method === 'DELETE') { col.splice(idx, 1); saveCollection(name, col); return [204, null]; }
+        }
+        return [405, { error: method + ' is not allowed on ' + path }];
+      }
+      return [404, { error: 'Unknown mock endpoint ' + path + '. See the endpoint list under the preview.' }];
+    }
+    var realFetch = window.fetch ? window.fetch.bind(window) : null;
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+    window.fetch = function (input, init) {
+      init = init || {};
+      var url = typeof input === 'string' ? input : input && input.url ? input.url : String(input);
+      // Project data files (data.json, notes.txt …) are answered from the project's own files.
+      var localName = String(url).replace(/^\.\//, '');
+      if (cfg.dataFiles && Object.prototype.hasOwnProperty.call(cfg.dataFiles, localName)) {
+        var isJson = /\.json$/i.test(localName);
+        send({ type: 'console', level: 'info', text: '[project file] GET ' + localName + ' → 200' });
+        return wait(50).then(function () { return new Response(cfg.dataFiles[localName], { status: 200, headers: { 'Content-Type': isJson ? 'application/json' : 'text/plain' } }); });
+      }
+      if (url.indexOf(MOCK) !== 0) {
+        if (!realFetch) return Promise.reject(new TypeError('fetch is not available'));
+        return realFetch(input, init).catch(function () {
+          throw new TypeError('Failed to fetch ' + url + ': the CodeLab Web Lab preview has no internet access. Use the mock API at ' + MOCK + '… instead.');
+        });
+      }
+      var method = String(init.method || (input && input.method) || 'GET').toUpperCase();
+      var u = new URL(url);
+      var path = u.pathname.replace(/\/+$/, '') || '/';
+      var query = {};
+      u.searchParams.forEach(function (v, k) { query[k] = v; });
+      var body = null;
+      if (init.body !== undefined && init.body !== null) {
+        try { body = typeof init.body === 'string' ? JSON.parse(init.body) : init.body; } catch (e) { body = undefined; }
+      }
+      var delay = path === '/slow' ? 2000 : server.delay;
+      return wait(delay).then(function () {
+        if (server.down) {
+          send({ type: 'console', level: 'warn', text: '[mock API] ' + method + ' ' + path + ' → network error (simulated server is switched off)' });
+          throw new TypeError('Failed to fetch (the simulated server is switched off)');
+        }
+        if (body === undefined) return [400, { error: 'The request body is not valid JSON' }];
+        var res = null;
+        for (var i = 0; i < routes.length && !res; i++) {
+          var r = routes[i];
+          var params = r.method === method ? match(r.pattern, path) : null;
+          if (params) {
+            var out = r.handler({ method: method, path: path, params: params, query: query, body: body });
+            res = out && typeof out === 'object' && 'status' in out ? [out.status, out.body === undefined ? null : out.body] : [200, out];
+          }
+        }
+        if (!res && path === '/slow') res = [200, { message: 'This response took 2 seconds.' }];
+        return res || builtIn(method, path, query, body);
+      }).then(function (res) {
+        send({ type: 'console', level: 'info', text: '[mock API] ' + method + ' ' + path + (u.search || '') + ' → ' + res[0] });
+        var text = res[1] === null ? null : JSON.stringify(res[1]);
+        return new Response(res[0] === 204 ? null : text, { status: res[0], headers: { 'Content-Type': 'application/json', 'X-CodeLab-Mock': 'true' } });
+      });
+    };
+    window.codelab = { mockServer: server, mockApiBase: MOCK };
+  }
+
+  /* ------------------------------------------------------------------ */
+  /* Build the student document from its files.                         */
+  /* ------------------------------------------------------------------ */
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function fileMap(files) { var m = {}; files.forEach(function (f) { m[f.name] = f.content; }); return m; }
+  function lineCount(s) { return s.split('\n').length - 1; }
+
+  /** Rewrite ./name.js imports in ES modules to blob: URLs (leaf modules first). */
+  function moduleUrls(map, blobs) {
+    var urls = {};
+    var names = Object.keys(map).filter(function (n) { return /\.js$/.test(n); });
+    var deps = {};
+    names.forEach(function (n) {
+      deps[n] = [];
+      var re = /(?:import|export)[^'"]*?from\s*['"]\.\/([\w.-]+\.js)['"]|import\s*\(\s*['"]\.\/([\w.-]+\.js)['"]\s*\)|import\s*['"]\.\/([\w.-]+\.js)['"]/g;
+      var m;
+      while ((m = re.exec(map[n]))) deps[n].push(m[1] || m[2] || m[3]);
+    });
+    var guard = 0;
+    while (Object.keys(urls).length < names.length && guard++ < 50) {
+      names.forEach(function (n) {
+        if (urls[n]) return;
+        if (!deps[n].every(function (d) { return urls[d] || map[d] === undefined; })) return;
+        var src = map[n].replace(/(['"])\.\/([\w.-]+\.js)\1/g, function (all, q, d) { return urls[d] ? q + urls[d] + q : all; });
+        var url = URL.createObjectURL(new Blob([src + '\n//# sourceURL=' + n], { type: 'text/javascript' }));
+        urls[n] = url;
+        blobs[url] = n;
+      });
+    }
+    return urls;
+  }
+
+  function build(files, store, runId) {
+    var map = fileMap(files);
+    var html = map['index.html'];
+    if (html === undefined) html = '<!DOCTYPE html><html><body><p>Add an index.html file.</p></body></html>';
+    var usedCss = {}, usedJs = {}, missing = [];
+    // SVG images in the project become blob: URLs so <img src="logo.svg"> and url(logo.svg) work offline.
+    Object.keys(map).forEach(function (n) {
+      if (!/\.svg$/i.test(n)) return;
+      var u = URL.createObjectURL(new Blob([map[n]], { type: 'image/svg+xml' }));
+      var re = new RegExp('(["\'(])\\.?\\/?' + escapeRe(n) + '(["\')])', 'g');
+      html = html.replace(re, function (all, a, b) { return a + u + b; });
+      Object.keys(map).forEach(function (c) { if (/\.(css|m?js)$/i.test(c)) map[c] = map[c].replace(re, function (all, a, b) { return a + u + b; }); });
+    });
+    // <link rel="stylesheet" href="style.css"> -> <style>
+    html = html.replace(/<link\b[^>]*href\s*=\s*["']\.?\/?([\w.-]+\.css)["'][^>]*>/gi, function (tag, name) {
+      if (map[name] === undefined) { missing.push({ name: name, tag: 'link' }); return '<!-- ' + name + ' not found -->'; }
+      usedCss[name] = true;
+      return '<style data-file="' + name + '">\n' + map[name] + '\n</style>';
+    });
+    var blobs = {};
+    var isModuleProject = /<script\b[^>]*type\s*=\s*["']module["']/i.test(html);
+    var urls = isModuleProject ? moduleUrls(map, blobs) : {};
+    var placeholders = [];
+    html = html.replace(/<script\b([^>]*)\bsrc\s*=\s*["']\.?\/?([\w.-]+\.js)["']([^>]*)>\s*<\/script>/gi, function (tag, pre, name, post) {
+      if (map[name] === undefined) { missing.push({ name: name, tag: 'script' }); return '<!-- ' + name + ' not found -->'; }
+      usedJs[name] = true;
+      if (/type\s*=\s*["']module["']/i.test(pre + post)) return '<script type="module" src="' + urls[name] + '"><\/script>';
+      placeholders.push(name);
+      return '\u0000JS' + (placeholders.length - 1) + '\u0000';
+    });
+    // Files the page does not link are NOT added silently (a real browser would ignore them too);
+    // the console explains how to link them.
+    var notes = [];
+    Object.keys(map).forEach(function (n) {
+      if (/\.css$/.test(n) && !usedCss[n]) notes.push(n + ' is not linked from index.html, so the page does not use it. Add <link rel="stylesheet" href="' + n + '"> inside <head>.');
+      if (!isModuleProject && /\.js$/.test(n) && !usedJs[n]) notes.push(n + ' is not linked from index.html, so it does not run. Add <script src="' + n + '"><\/script> before <\/body>.');
+    });
+    var hashNav = Object.keys(map).some(function (n) { return /\.js$/.test(n) && /hashchange|location\.hash/.test(map[n]); });
+    var dataFiles = {};
+    Object.keys(map).forEach(function (n) { if (/\.(json|txt|csv)$/i.test(n)) dataFiles[n] = map[n]; });
+    var cfg = { runId: runId, store: store || {}, scripts: [], blobs: blobs, htmlOffset: 0, hashNav: hashNav, dataFiles: dataFiles, notes: notes, missing: missing };
+    var shimTag = '<script>(' + shim.toString() + ')(__CFG__);<\/script>\n';
+    cfg.htmlOffset = lineCount(shimTag) + 1;
+    // Put the shim first in <head> (or at the very start).
+    if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, function (t) { return t + '\n' + shimTag; });
+    else html = shimTag + html;
+    // Replace script placeholders, recording which document lines each file occupies.
+    var out = '';
+    var rest = html;
+    var re = /\u0000JS(\d+)\u0000/;
+    var m;
+    while ((m = re.exec(rest))) {
+      out += rest.slice(0, m.index) + '<script data-file="' + placeholders[+m[1]] + '">\n';
+      var start = lineCount(out) + 1;
+      var code = map[placeholders[+m[1]]];
+      cfg.scripts.push({ file: placeholders[+m[1]], start: start, end: start + lineCount(code) });
+      // A literal closing script tag inside the student code would end the element early; "<\\/script" is the same text in JS.
+      out += code.replace(/<\/(script)/gi, '<\\/$1') + '\n<\/script>';
+      rest = rest.slice(m.index + m[0].length);
+    }
+    out += rest;
+    // Line numbers in the written document are shifted by the shim (it is on one line).
+    var cfgJson = JSON.stringify(cfg).replace(/</g, '\\u003c');
+    return out.replace('__CFG__', function () { return cfgJson; });
+  }
+
+  window.addEventListener('message', function (e) {
+    if (e.source !== window.parent || started) return;
+    var d = e.data;
+    if (!d || d.type !== 'run' || !Array.isArray(d.files)) return;
+    started = true;
+    var doc = build(d.files, d.store, d.runId);
+    document.open();
+    document.write(doc);
+    document.close();
+  });
+  window.parent.postMessage({ source: 'codelab-weblab', type: 'ready' }, '*');
+})();
+</script>
+</body>
+</html>

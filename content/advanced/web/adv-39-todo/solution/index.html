@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>To-do</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>My to-do list</h1>
+    <form id="add-form" novalidate>
+      <label for="task">New task</label>
+      <div class="row">
+        <input id="task" name="task" autocomplete="off" aria-describedby="task-error">
+        <select id="priority" aria-label="Priority"><option value="low">Low</option><option value="high">High</option></select>
+        <button type="submit">Add</button>
+      </div>
+      <p id="task-error" class="error" role="alert"></p>
+    </form>
+    <ul id="list"></ul>
+    <p id="count"></p>
+    <button type="button" id="clear-done">Clear completed</button>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

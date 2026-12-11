@@ -1,0 +1,8 @@
+/* Week 25 is about HTML structure. This file just makes the page easier to read. */
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 640px;
+  margin: 24px auto;
+  padding: 0 16px;
+  line-height: 1.5;
+}

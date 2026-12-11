@@ -1,0 +1,18 @@
+{
+  "browserName": "chromium",
+  "baseURL": "https://giast-codelab.vercel.app/python-lab",
+  "coldMs": 7451,
+  "restartMs": 3944,
+  "transferredBytesPythonPage": 15094732,
+  "files": {
+    "/assets/index-DWpFl81q.css": 25506,
+    "/assets/index-Cjb8JqhI.js": 1016564,
+    "/assets/PythonWorkspace-DFfLzuT7.js": 490877,
+    "/assets/python.worker-DOZN4c0d.js": 31249,
+    "/pyodide/314.0.8/pyodide.mjs": 17758,
+    "/pyodide/314.0.8/pyodide-lock.json": 119077,
+    "/pyodide/314.0.8/python_stdlib.zip": 2545550,
+    "/pyodide/314.0.8/pyodide.asm.wasm": 9597892,
+    "/pyodide/314.0.8/pyodide.asm.mjs": 1250259
+  }
+}

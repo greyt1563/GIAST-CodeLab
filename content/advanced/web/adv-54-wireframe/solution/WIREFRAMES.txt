@@ -1,0 +1,30 @@
+STUDY PLANNER: USER FLOW AND WIREFRAMES
+
+Main user goal: "See what I must study next and add new tasks quickly."
+
+Flow: Home → (+ Add) → Add task form → [valid] → Home with the new task
+                                       → [invalid] → stay on form with a message
+      Home → tap a task → Detail → (Done / Back)
+
+HOME: header + "+ Add", Next up list (nearest deadline first), subjects summary, empty state.
+
+ADD
++----------------------------------+
+| ← Back        New task           |
+| Title    [____________]          |
+| Subject  [Maths  v]              |
+| Due date [dd/mm/yyyy]            |
+| [ Save task ]                    |
+| (error message area)             |
++----------------------------------+
+
+DETAIL
++----------------------------------+
+| ← Back     Maths worksheet       |
+| Subject: Maths  Due: Fri (2 days)|
+| Notes: pages 12–14               |
+| [ Mark done ]   [ Delete ]       |
++----------------------------------+
+
+Edge cases: EMPTY list · due date in the past · very long title ·
+            no subjects yet · saved data broken (show a reset option)

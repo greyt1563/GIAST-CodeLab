@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; max-width: 640px; margin: 0 auto; padding: 0 16px 24px; }
+header { border-bottom: 3px solid #00897b; }
+nav a { margin-right: 12px; }
+h2, h4 { color: #00695c; }
+form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

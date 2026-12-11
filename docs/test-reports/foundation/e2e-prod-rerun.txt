@@ -1,0 +1,6 @@
+
+Running 2 tests using 2 workers
+
+[1/2] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 3/4)
+[2/2] tests\e2e\foundation.spec.ts:84:1 › input() also works in replay mode (no SharedArrayBuffer)
+  2 passed (29.8s)

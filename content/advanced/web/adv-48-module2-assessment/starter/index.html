@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 2 assessment: posts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- DEBUGGING TASK: this page has 3 bugs.
+       1. The fetch never works (read the Console).
+       2. A selector does not match the HTML, so nothing is shown.
+       3. On a phone (📱 375) the layout breaks.
+       LIVE CHALLENGE (after fixing): add a search box that filters posts by title. -->
+  <header class="top"><h1>Club blog</h1></header>
+  <main class="layout">
+    <aside class="side">
+      <h2>About</h2>
+      <p>Posts come from CodeLab's mock API (practice data).</p>
+    </aside>
+    <section>
+      <h2>Posts</h2>
+      <p id="state"></p>
+      <ul id="post-list" class="posts"></ul>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

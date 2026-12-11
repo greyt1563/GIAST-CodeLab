@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 0 16px 24px; line-height: 1.5; }
+.top, header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-bottom: 2px solid #3949ab; padding: 12px 0; }
+.big, h1 { font-size: 1.8rem; font-weight: 800; margin: 0; }
+.title, h2 { font-size: 1.3rem; font-weight: 700; margin: 24px 0 8px; color: #3949ab; }
+.sub, h3 { font-weight: 700; margin: 8px 0 4px; }
+.links a, nav a { margin-left: 12px; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #ccd; padding: 4px 10px; text-align: left; }
+.bottom, footer { margin-top: 32px; font-size: 0.9rem; color: #555; }

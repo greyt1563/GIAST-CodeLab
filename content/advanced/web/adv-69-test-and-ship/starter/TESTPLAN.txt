@@ -1,0 +1,22 @@
+TEST PLAN: Coding club sign-up          Tester: ________   Date: ________
+
+#   Feature  Scenario (steps)                               Expected result                    Actual   PASS/FAIL
+1   Join     Name "Dana", age 13, press Join                Dana (13) appears, count 4
+2   Join     Empty name, age 12                             "Enter a first name."
+3   Join     Name "Eli", age empty                          An error, nobody added
+4   Join     Name "Fay", age 10                             "Members must be 11 to 16."
+5   Join     Name "Gus", age 17                             "Members must be 11 to 16."
+6   Join     Name "ana" (Ana already joined), age 13        "ana has already joined."
+7   Join     Name with spaces only "   ", age 12            "Enter a first name."
+8   Sort     Add "Hal" age 11, choose Age                   Hal (11) first, then 12, 13, 14
+9   Sort     Choose Name                                    Alphabetical order
+10  Layout   📱 375: add a 60-letter name                    Text wraps, no sideways scrolling
+11  Access   Keyboard only: Tab to every control, Enter     Everything works without a mouse
+12  Access   Read every error aloud (role="alert")          Errors are announced
+
+BUG REPORT TEMPLATE
+Title:
+Steps to reproduce: 1.   2.   3.
+Expected:
+Actual:
+Severity (critical / major / minor):

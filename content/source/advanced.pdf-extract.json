@@ -1,0 +1,3410 @@
+{
+ "source": "GIAST NextGen Coders Lab Advanced Program Age 13 -14.pdf",
+ "pages": 124,
+ "weeks": [
+  {
+   "module": 1,
+   "month": 1,
+   "monthName": "Advanced Python Foundations",
+   "week": 1,
+   "type": "class",
+   "sourcePage": 9,
+   "title": "Designing Reusable Functions with Default, Keyword and Variable-Length Arguments",
+   "objective": "Design functions that adapt to different inputs using default, keyword, *args and **kwargs parameters.",
+   "whyItMatters": "Real libraries are built from flexible functions; a well-designed signature makes code easy to reuse.",
+   "concepts": [
+    "Function signature = the contract of a function",
+    "Default parameter values and their pitfalls",
+    "Positional vs keyword arguments",
+    "*args and **kwargs for flexible inputs",
+    "The mutable-default trap (why not to use [])",
+    "Docstrings: stating what a function promises"
+   ],
+   "guidedPractice": [
+    "Rewrite a repeated block of code as one function with default arguments",
+    "Predict the output of calls that mix positional and keyword arguments",
+    "Fix a function that misbehaves because of a mutable default list"
+   ],
+   "liveCoding": {
+    "problem": "Build a format_receipt() function that prints an itemised bill with optional tax, discount and any number of items.",
+    "steps": [
+     "Write a first version with fixed inputs and note what repeats",
+     "Add default tax and discount parameters",
+     "Accept any number of items with *items",
+     "Accept extra options such as currency using **options",
+     "Write a docstring and test 5 different calls"
+    ],
+    "expectedOutput": "A flexible receipt printer that works for 1 item or 20, with or without a discount."
+   },
+   "assignment": "Create a make_greeting() function with default, keyword and *args parameters, plus 6 test calls with expected results written as comments.",
+   "learningOutcome": "Students can design, document and call functions with default, keyword and variable-length arguments and avoid the mutable-default trap."
+  },
+  {
+   "module": 1,
+   "month": 1,
+   "monthName": "Advanced Python Foundations",
+   "week": 2,
+   "type": "class",
+   "sourcePage": 10,
+   "title": "Scope, Return Values and Clean Function Design",
+   "objective": "Control where variables live and write functions that return clean, predictable results.",
+   "whyItMatters": "Bugs often come from hidden shared data; small, focused functions are easier to test and reuse.",
+   "concepts": [
+    "Local vs global scope and the LEGB lookup idea",
+    "Returning multiple values with tuples",
+    "Functions that return vs functions that print",
+    "One function = one job (single responsibility)",
+    "Naming: verbs for functions, nouns for data",
+    "PEP 8 basics: spacing, line length, naming"
+   ],
+   "guidedPractice": [
+    "Trace a program that uses the same variable name in two scopes",
+    "Refactor a 30-line script into four small functions",
+    "Rename unclear variables and functions using PEP 8 style"
+   ],
+   "liveCoding": {
+    "problem": "Refactor a messy grade-calculator script so that calculation, formatting and input are separate functions.",
+    "steps": [
+     "Read the script and list every job it performs",
+     "Extract calculate_average() that only returns a number",
+     "Extract letter_grade() with clear return values",
+     "Move all printing into show_report()",
+     "Run old and new versions and compare the outputs"
+    ],
+    "expectedOutput": "The same report as before, but each function can now be tested on its own."
+   },
+   "assignment": "Take one of your Foundation programs and refactor it into at least four single-purpose functions with docstrings and PEP 8 names.",
+   "learningOutcome": "Students can explain scope, return multiple values and split a program into small, clearly named functions."
+  },
+  {
+   "module": 1,
+   "month": 1,
+   "monthName": "Advanced Python Foundations",
+   "week": 3,
+   "type": "class",
+   "sourcePage": 11,
+   "title": "Modules and Imports — Splitting Code into Reusable Files",
+   "objective": "Organise code into your own modules and use Python's standard library through imports.",
+   "whyItMatters": "Every real project is split into files; imports let teams share and reuse tested code.",
+   "concepts": [
+    "import, from … import and aliasing with as",
+    "Creating your own module (.py file)",
+    "Namespaces: math.sqrt vs sqrt",
+    "The if __name__ == '__main__': guard",
+    "Standard library tour: math, random, string, datetime",
+    "Password strength as combinations: 62ⁿ possibilities"
+   ],
+   "guidedPractice": [
+    "Move helper functions into utils.py and import them in main.py",
+    "Use random and string to generate 5 sample passwords",
+    "Explain what happens when two modules define the same name"
+   ],
+   "liveCoding": {
+    "problem": "Build a Password Utility module with generate_password() and check_strength(), used by a separate main program.",
+    "steps": [
+     "Create password_tools.py and write generate_password(length)",
+     "Add check_strength() scoring length, digits and symbols",
+     "Estimate combinations with 62 ** length and print the result",
+     "Create main.py that imports the module",
+     "Protect demo code with the __main__ guard"
+    ],
+    "expectedOutput": "A menu program that generates passwords and rates how hard each would be to guess."
+   },
+   "assignment": "Create a geometry_tools module (area, perimeter, distance between two points) and import it into a program that solves 3 geometry tasks.",
+   "learningOutcome": "Students can create and import modules, use the standard library and explain why code is split across files."
+  },
+  {
+   "module": 1,
+   "month": 1,
+   "monthName": "Advanced Python Foundations",
+   "week": 4,
+   "type": "project",
+   "sourcePage": 12,
+   "title": "Advanced CLI Calculator — Modular Design",
+   "projectGoal": "Build a command-line calculator with expressions, memory, history and clear error messages, organised into modules.",
+   "improve": "Add a percentage or power command and show it in the help menu.",
+   "present": "Demonstrate 3 commands, then explain how the modules connect.",
+   "learningOutcome": "Students combine functions, modules and input handling to deliver a small, structured application and explain their design.",
+   "plan": [
+    "List features: operations, memory, history, help command",
+    "Sketch the module layout: operations.py, history.py, main.py",
+    "Write 5 sample inputs and the expected output for each"
+   ],
+   "testDebug": [
+    "Try divide by zero, empty input and text instead of numbers",
+    "Test very large and very small numbers",
+    "Compare results with a phone calculator for 10 cases"
+   ],
+   "build": [
+    "Write operation functions with docstrings",
+    "Build a command loop that parses user input",
+    "Store history in a list and add a history command",
+    "Import all modules into main.py"
+   ]
+  },
+  {
+   "module": 1,
+   "month": 2,
+   "monthName": "Data Structures & Data Processing",
+   "week": 5,
+   "type": "class",
+   "sourcePage": 13,
+   "title": "Lists and Tuples in Depth — Slicing, Mutability and Safe Copying",
+   "objective": "Manipulate sequences confidently using slicing, list methods and a clear understanding of mutability.",
+   "whyItMatters": "Almost all data in programs lives in sequences; copying mistakes cause silent bugs.",
+   "concepts": [
+    "Indexing, negative indexes and slicing [start:stop:step]",
+    "List methods: append, extend, insert, remove, pop, sort",
+    "Mutable lists vs immutable tuples",
+    "Aliasing vs copying (copy(), slicing, deep copy idea)",
+    "Unpacking and swapping values",
+    "Nested lists as grids and tables"
+   ],
+   "guidedPractice": [
+    "Predict the result of 8 slicing expressions, then verify in Python",
+    "Show why b = a changes both lists and fix it with a copy",
+    "Rotate a list by k positions using slicing"
+   ],
+   "liveCoding": {
+    "problem": "Build a Playlist Manager that adds, removes, reorders and shuffles songs while keeping an undo copy.",
+    "steps": [
+     "Store songs in a list and print them numbered",
+     "Add move-song using pop() and insert()",
+     "Keep a copy of the previous order for undo",
+     "Use slicing to show the first 3 and last 3 songs",
+     "Test that undo really restores the old order"
+    ],
+    "expectedOutput": "A menu-driven playlist tool with a working undo."
+   },
+   "assignment": "Write a matrix_tools program that stores a 3×3 grid as nested lists, prints it neatly and returns the sum of each row and column.",
+   "learningOutcome": "Students can slice, modify and copy lists correctly and choose between lists and tuples."
+  },
+  {
+   "module": 1,
+   "month": 2,
+   "monthName": "Data Structures & Data Processing",
+   "week": 6,
+   "type": "class",
+   "sourcePage": 14,
+   "title": "Dictionaries and Sets — Modelling Real Data with Keys and Set Logic",
+   "objective": "Model records with dictionaries and use sets for uniqueness and membership logic.",
+   "whyItMatters": "Dictionaries and sets give near-instant lookups, a key idea behind databases and search engines.",
+   "concepts": [
+    "Key–value pairs: get(), items(), keys(), values()",
+    "Updating, deleting and counting with dictionaries",
+    "Nested structures: list of dicts, dict of lists",
+    "Sets: uniqueness, union, intersection, difference",
+    "Membership tests: list vs set (why sets are faster)",
+    "Choosing the right structure for a problem"
+   ],
+   "guidedPractice": [
+    "Turn 5 student rows into a list of dictionaries and print a table",
+    "Find common and unique hobbies among 3 friends using sets",
+    "Count letter frequencies using a dictionary"
+   ],
+   "liveCoding": {
+    "problem": "Build a Student Record CLI that stores name, class and marks, and lets users search and update records.",
+    "steps": [
+     "Design one record as a dictionary",
+     "Store all records in a list of dictionaries",
+     "Add search by name using a loop",
+     "Add update-marks and delete-record options",
+     "Use a set to list all unique classes"
+    ],
+    "expectedOutput": "A menu program managing at least 5 student records."
+   },
+   "assignment": "Create a contacts book using nested dictionaries, with search by name and a set-based check for duplicate phone numbers.",
+   "learningOutcome": "Students can model real-world records with nested structures and choose dictionaries, lists or sets appropriately."
+  },
+  {
+   "module": 1,
+   "month": 2,
+   "monthName": "Data Structures & Data Processing",
+   "week": 7,
+   "type": "class",
+   "sourcePage": 15,
+   "title": "Comprehensions, Filtering, Sorting and Aggregation",
+   "objective": "Transform, filter, sort and summarise data using comprehensions, sorted() and built-in aggregation functions.",
+   "whyItMatters": "Data analysis is mostly filtering, sorting and summarising, done in compact, readable code.",
+   "concepts": [
+    "List, dict and set comprehensions",
+    "Filtering with conditions inside comprehensions",
+    "sorted() with key= and reverse=",
+    "lambda as a tiny throw-away function",
+    "sum, min, max, len, average and percentage",
+    "Grouping and counting with dictionaries"
+   ],
+   "guidedPractice": [
+    "Convert three for-loops into comprehensions",
+    "Sort a list of dictionaries by two different keys",
+    "Compute class average, highest score and percentage above 75"
+   ],
+   "liveCoding": {
+    "problem": "Create a Class Report Generator that ranks students, finds the top 3, lists those below average and prints subject-wise averages.",
+    "steps": [
+     "Load sample data as a list of dictionaries",
+     "Use a comprehension to compute each total and percentage",
+     "Sort descending with key= and print ranks",
+     "Filter students below the class average",
+     "Aggregate subject averages using a dictionary"
+    ],
+    "expectedOutput": "A ranked report with top performers and per-subject statistics."
+   },
+   "assignment": "Write a sales_summary program for 15 transactions: total sales, best product, average sale and the transactions above average.",
+   "learningOutcome": "Students can filter, sort and aggregate structured data using comprehensions and sorted()."
+  },
+  {
+   "module": 1,
+   "month": 2,
+   "monthName": "Data Structures & Data Processing",
+   "week": 8,
+   "type": "project",
+   "sourcePage": 16,
+   "title": "Text Analyzer — Word Frequency, Sets and Dictionaries",
+   "projectGoal": "Build a tool that reads a paragraph and reports word count, unique words, most frequent words, longest word and average word length.",
+   "improve": "Add a stop-word set so common words like 'the' are ignored in the top\u0002words list.",
+   "present": "Analyse a paragraph chosen by a classmate and explain the results.",
+   "learningOutcome": "Students apply dictionaries, sets and sorting to solve a real text-processing problem and validate results.",
+   "plan": [
+    "Decide the statistics to report and the output layout",
+    "Plan text cleaning: lowercase, punctuation, whitespace",
+    "Choose data structures: dictionary for counts, set for unique words"
+   ],
+   "testDebug": [
+    "Try empty text, one word and text full of punctuation",
+    "Check that 'The' and 'the' count as one word",
+    "Compare counts against a manual count of a short paragraph"
+   ],
+   "build": [
+    "Write clean_text() and split_words() functions",
+    "Count frequencies with a dictionary",
+    "Sort and show the top 5 words",
+    "Add sentence count and average word length"
+   ]
+  },
+  {
+   "module": 1,
+   "month": 3,
+   "monthName": "Files, Exceptions & Practical Python",
+   "week": 9,
+   "type": "class",
+   "sourcePage": 17,
+   "title": "Reading and Writing Text Files — Paths, Modes and the with Statement",
+   "objective": "Read, write and append text files safely using the with statement and pathlib.",
+   "whyItMatters": "Programs that remember data between runs need files; logs, notes and reports all rely on them.",
+   "concepts": [
+    "File modes: r, w, a and what each does",
+    "with open(...) closes files automatically",
+    "read(), readline(), readlines() and looping over lines",
+    "Paths: relative vs absolute, pathlib.Path",
+    "Listing files in a folder and checking extensions",
+    "Encoding basics (UTF-8)"
+   ],
+   "guidedPractice": [
+    "Write 10 lines to a file and read them back with line numbers",
+    "Append a timestamp to a log file each time a program runs",
+    "List all .txt files in a folder and print their sizes"
+   ],
+   "liveCoding": {
+    "problem": "Build a File Organizer that scans a folder and moves files into subfolders by extension.",
+    "steps": [
+     "Use pathlib to list the files in a test folder",
+     "Extract each file's extension",
+     "Create a subfolder for each extension",
+     "Move files with shutil, printing each action",
+     "First run in preview mode, printing only what would move"
+    ],
+    "expectedOutput": "A tidy folder where images, documents and other files are sorted automatically."
+   },
+   "assignment": "Build a daily journal program that appends dated entries to journal.txt and can print entries containing a search word.",
+   "learningOutcome": "Students can read, write and append files safely and automate simple file-management tasks."
+  },
+  {
+   "module": 1,
+   "month": 3,
+   "monthName": "Files, Exceptions & Practical Python",
+   "week": 10,
+   "type": "class",
+   "sourcePage": 18,
+   "title": "CSV and JSON — Storing and Loading Structured Data",
+   "objective": "Read and write CSV and JSON files and convert between files and Python data structures.",
+   "whyItMatters": "CSV and JSON are the everyday formats of spreadsheets, apps and web APIs.",
+   "concepts": [
+    "CSV structure: rows, headers, delimiters",
+    "csv.DictReader and csv.DictWriter",
+    "JSON structure: objects, arrays, values",
+    "json.load, json.dump and indent for readability",
+    "Type conversion: text values → numbers",
+    "When to choose CSV vs JSON"
+   ],
+   "guidedPractice": [
+    "Read a CSV of 10 items and convert prices to numbers",
+    "Save a list of dictionaries to JSON and reload it",
+    "Compare the same data in CSV and JSON and note the differences"
+   ],
+   "liveCoding": {
+    "problem": "Build an Expense Loader that reads expenses.csv, totals spending by category and saves the summary as JSON.",
+    "steps": [
+     "Create a sample expenses.csv with date, category, amount",
+     "Read the rows using DictReader",
+     "Convert amounts to float and total per category",
+     "Compute each category's percentage of total spending",
+     "Write summary.json with json.dump(indent=2)"
+    ],
+    "expectedOutput": "A summary.json file showing totals and percentages for each category."
+   },
+   "assignment": "Create a movie_library program that stores movies in JSON, adds new entries and exports a CSV of movies rated above 4.",
+   "learningOutcome": "Students can move data between CSV, JSON and Python structures and calculate simple summaries."
+  },
+  {
+   "module": 1,
+   "month": 3,
+   "monthName": "Files, Exceptions & Practical Python",
+   "week": 11,
+   "type": "class",
+   "sourcePage": 19,
+   "title": "Exceptions and Input Validation — Programs That Don't Crash",
+   "objective": "Handle errors with try/except and validate user input so programs fail gracefully.",
+   "whyItMatters": "Real users make mistakes; robust programs recover and explain the problem instead of crashing.",
+   "concepts": [
+    "Common exceptions: ValueError, FileNotFoundError, KeyError, ZeroDivisionError",
+    "try / except / else / finally",
+    "Catching specific exceptions (not everything)",
+    "Validation loops: ask again until the input is valid",
+    "raise: signalling errors from your own functions",
+    "Reading tracebacks to find the cause"
+   ],
+   "guidedPractice": [
+    "Read 5 tracebacks and identify the file, line and error type",
+    "Write get_positive_int() that repeats until input is valid",
+    "Make a file reader that handles a missing file politely"
+   ],
+   "liveCoding": {
+    "problem": "Build a Quiz Engine that loads questions from JSON, validates answers and never crashes on bad input or a missing file.",
+    "steps": [
+     "Load questions from quiz.json with error handling",
+     "Ask each question and validate the answer choice",
+     "Catch invalid input and re-ask",
+     "Calculate the score and percentage",
+     "Save the high score safely to a file"
+    ],
+    "expectedOutput": "A quiz that survives wrong input, missing files and empty answers."
+   },
+   "assignment": "Add validation and exception handling to your Student Record CLI: invalid marks, duplicate names and a missing data file.",
+   "learningOutcome": "Students can read tracebacks, handle specific exceptions and write validation logic for robust programs."
+  },
+  {
+   "module": 1,
+   "month": 3,
+   "monthName": "Files, Exceptions & Practical Python",
+   "week": 12,
+   "type": "project",
+   "sourcePage": 20,
+   "title": "CSV Data Analyzer — A Robust Data-Processing Tool",
+   "projectGoal": "Build a command-line tool that loads a CSV dataset, cleans bad rows, summarises the data and exports a report.",
+   "improve": "Add a command-line menu to filter by category or date range.",
+   "present": "Show the analysis and explain one data problem your program handles.",
+   "learningOutcome": "Students integrate files, structured data, sorting and exception handling into a dependable data-analysis tool.",
+   "plan": [
+    "Choose a dataset: expenses, marks or sales (at least 30 rows)",
+    "List the questions the tool must answer",
+    "Sketch the flow: load → validate → analyse → report"
+   ],
+   "testDebug": [
+    "Add rows with blank, negative and text values",
+    "Run with a missing file and an empty file",
+    "Verify 5 results by hand or in a spreadsheet"
+   ],
+   "build": [
+    "Write load_csv() with error handling",
+    "Write clean_rows() to skip or fix invalid values",
+    "Compute totals, averages, min/max and category shares",
+    "Write export_report() to JSON or text"
+   ]
+  },
+  {
+   "module": 1,
+   "month": 4,
+   "monthName": "Algorithms & Searching",
+   "week": 13,
+   "type": "class",
+   "sourcePage": 21,
+   "title": "Thinking Like an Algorithm — Decomposition, Tracing and Linear Search",
+   "objective": "Break problems into steps, trace algorithms by hand and implement linear search.",
+   "whyItMatters": "Algorithms are the recipes behind search engines, maps and games; tracing shows what code really does.",
+   "concepts": [
+    "Problem decomposition into smaller steps",
+    "Pseudocode and flowcharts",
+    "Tracing with a variable table (dry run)",
+    "Linear search: check items one by one",
+    "Counting comparisons: best, worst and average case",
+    "Return an index vs return True/False"
+   ],
+   "guidedPractice": [
+    "Write pseudocode to find the largest number in a list",
+    "Trace linear search on 8 numbers using a variable table",
+    "Change linear search to find all matching positions"
+   ],
+   "liveCoding": {
+    "problem": "Create a Word Finder that searches a list of words, returns every position and counts how many comparisons were made.",
+    "steps": [
+     "Write pseudocode before code",
+     "Implement linear_search() returning the first index or -1",
+     "Extend it to return all indices",
+     "Add a comparison counter",
+     "Test on lists of size 10, 100 and 1000 and compare counts"
+    ],
+    "expectedOutput": "Printed comparison counts that grow with list size."
+   },
+   "assignment": "Write and trace an algorithm that finds the second-largest value without sorting; include a variable table for one example.",
+   "learningOutcome": "Students can decompose a problem, trace an algorithm by hand and implement and analyse linear search."
+  },
+  {
+   "module": 1,
+   "month": 4,
+   "monthName": "Algorithms & Searching",
+   "week": 14,
+   "type": "class",
+   "sourcePage": 22,
+   "title": "Binary Search — Turning Sorted Data into Fast Search",
+   "objective": "Implement binary search and understand why sorted data allows dramatically fewer comparisons.",
+   "whyItMatters": "Fast search on sorted data powers dictionaries, databases and autocomplete.",
+   "concepts": [
+    "Divide and conquer: halve the search space",
+    "low, high and mid pointers",
+    "Precondition: the data must be sorted",
+    "Loop invariant: the target is always within [low, high]",
+    "Maximum steps ≈ log₂(n): 1,000,000 items need about 20 steps",
+    "Common off-by-one errors"
+   ],
+   "guidedPractice": [
+    "Play a number-guessing game using the halving strategy",
+    "Trace binary search on a 15-item list step by step",
+    "Find and fix an off-by-one error in a buggy version"
+   ],
+   "liveCoding": {
+    "problem": "Build a Guess-the-Number Solver that finds any number from 1 to 1,000,000 and reports the number of guesses.",
+    "steps": [
+     "Write binary_search(sorted_list, target)",
+     "Track low, high and mid on each loop",
+     "Print each step for a small example",
+     "Compare the step count with linear search on the same data",
+     "Test with the target at the start, end and missing"
+    ],
+    "expectedOutput": "Binary search needing about 20 steps where linear search may need up to 1,000,000."
+   },
+   "assignment": "Write a program that measures and tabulates comparisons for linear vs binary search on lists of size 10, 100, 1,000 and 10,000.",
+   "learningOutcome": "Students can implement binary search, explain why it is faster and test it against edge cases."
+  },
+  {
+   "module": 1,
+   "month": 4,
+   "monthName": "Algorithms & Searching",
+   "week": 15,
+   "type": "class",
+   "sourcePage": 23,
+   "title": "Big-O Intuition — Comparing Algorithms by How They Grow",
+   "objective": "Describe algorithm efficiency using growth patterns and pick the better approach for a task.",
+   "whyItMatters": "Efficient algorithms keep apps fast at scale; the same task can be instant or unusable on big data.",
+   "concepts": [
+    "Counting operations instead of seconds",
+    "O(1), O(n), O(log n) and O(n²) in plain language",
+    "Nested loops and quadratic growth",
+    "Time vs memory trade-offs",
+    "Measuring with the time module",
+    "Optimising by removing repeated work"
+   ],
+   "guidedPractice": [
+    "Match 6 code snippets to O(1), O(n) or O(n²)",
+    "Time a list search vs a set lookup on 100,000 items",
+    "Rewrite a nested-loop duplicate finder using a set"
+   ],
+   "liveCoding": {
+    "problem": "Build a Duplicate Finder in two ways — nested loops and a set — and compare speed on growing data.",
+    "steps": [
+     "Generate random lists of increasing size",
+     "Write duplicates_slow() with nested loops",
+     "Write duplicates_fast() using a set",
+     "Time both with time.perf_counter()",
+     "Print a results table and describe the pattern"
+    ],
+    "expectedOutput": "A table showing the slow version growing far faster than the fast version."
+   },
+   "assignment": "Analyse two solutions to 'do two numbers in the list add up to a target?' and write which is more efficient and why.",
+   "learningOutcome": "Students can classify simple code by growth rate and optimise a slow solution using a better data structure."
+  },
+  {
+   "module": 1,
+   "month": 4,
+   "monthName": "Algorithms & Searching",
+   "week": 16,
+   "type": "assessment",
+   "sourcePage": 24,
+   "title": "Checkpoint 1 — Python Core, Data Handling & Searching",
+   "assessmentFocus": "Months 1–4: functions, modules, data structures, files, exceptions, tracing and searching algorithms.",
+   "practicalTest": "Write a small program that loads a CSV, cleans invalid rows and reports totals, using functions in a module.",
+   "liveChallenge": "Solve a new search problem within a fixed time while explaining each step aloud.",
+   "debuggingTask": "Fix 4 planted bugs: a scope error, an off-by-one, a file-path issue and an unhandled exception.",
+   "learningOutcome": "Students demonstrate they can apply Python, data handling and searching independently and know which topics to strengthen.",
+   "theoryReview": [
+    "Explain scope, return values and the __main__ guard",
+    "Choose a list, dict or set for 3 scenarios and justify",
+    "Trace a binary search and state its efficiency"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 20
+    },
+    {
+     "criterion": "Problem solving",
+     "weight": 25
+    },
+    {
+     "criterion": "Correctness",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 15
+    },
+    {
+     "criterion": "Debugging",
+     "weight": 10
+    },
+    {
+     "criterion": "Explanation",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "module": 1,
+   "month": 5,
+   "monthName": "Sorting & Problem Solving",
+   "week": 17,
+   "type": "class",
+   "sourcePage": 25,
+   "title": "Bubble and Selection Sort — Your First Sorting Algorithms",
+   "objective": "Implement bubble sort and selection sort and count the comparisons and swaps each one makes.",
+   "whyItMatters": "Sorting is everywhere — rankings, search results, leaderboards — and it builds core algorithm skills.",
+   "concepts": [
+    "Why sort? Making data searchable and readable",
+    "Bubble sort: swap adjacent out-of-order pairs",
+    "Selection sort: repeatedly select the minimum",
+    "Passes and swaps: tracing step by step",
+    "Counting comparisons: about n²/2 for both",
+    "Early-exit optimisation"
+   ],
+   "guidedPractice": [
+    "Sort 6 numbered cards by hand using bubble sort, recording each pass",
+    "Trace selection sort on 7 numbers with a table",
+    "Add an early-exit flag to bubble sort"
+   ],
+   "liveCoding": {
+    "problem": "Implement both sorts with counters and compare comparisons and swaps on 20 random numbers.",
+    "steps": [
+     "Write bubble_sort(data) using nested loops",
+     "Add counters for comparisons and swaps",
+     "Write selection_sort(data) with the same counters",
+     "Run both on identical copies of the input",
+     "Print a comparison table"
+    ],
+    "expectedOutput": "Two sorted lists and a table showing each algorithm's comparisons and swaps."
+   },
+   "assignment": "Extend both sorts to sort in descending order and to sort a list of student dictionaries by marks.",
+   "learningOutcome": "Students can implement and trace bubble and selection sort and explain how their work grows with data size."
+  },
+  {
+   "module": 1,
+   "month": 5,
+   "monthName": "Sorting & Problem Solving",
+   "week": 18,
+   "type": "class",
+   "sourcePage": 26,
+   "title": "Insertion Sort, Python's sorted() and Comparing Algorithms",
+   "objective": "Implement insertion sort and compare hand-written sorts with Python's built-in sorting.",
+   "whyItMatters": "Professional developers use built-in sorts; knowing why they are faster helps you choose tools wisely.",
+   "concepts": [
+    "Insertion sort: grow a sorted section one item at a time",
+    "Best case for nearly sorted data",
+    "sorted() vs list.sort(): copy vs in-place",
+    "key= for sorting records",
+    "Timsort: Python's fast hybrid sort (concept only)",
+    "Benchmarking on random, sorted and reversed data"
+   ],
+   "guidedPractice": [
+    "Trace insertion sort on 6 numbers as a card game",
+    "Predict which sort is fastest on already-sorted data",
+    "Sort 10 words by length, then alphabetically as a tie-breaker"
+   ],
+   "liveCoding": {
+    "problem": "Build a Sort Benchmark that times three hand-written sorts and sorted() on random, sorted and reversed lists.",
+    "steps": [
+     "Implement insertion_sort()",
+     "Create three data generators: random, sorted, reversed",
+     "Time each sort with time.perf_counter()",
+     "Build a results table for n = 500 and n = 2000",
+     "Write two conclusions from the numbers"
+    ],
+    "expectedOutput": "A benchmark table where sorted() is clearly fastest and insertion sort shines on nearly sorted data."
+   },
+   "assignment": "Write a program that sorts a list of books by rating, then by title, and explain why key= is better than writing a new sort.",
+   "learningOutcome": "Students can implement insertion sort, benchmark algorithms and justify using built-in sorting in real code."
+  },
+  {
+   "module": 1,
+   "month": 5,
+   "monthName": "Sorting & Problem Solving",
+   "week": 19,
+   "type": "class",
+   "sourcePage": 27,
+   "title": "Recursion — Functions That Call Themselves",
+   "objective": "Understand recursion through base cases and recursive steps and solve simple problems recursively.",
+   "whyItMatters": "Recursion appears in file systems, games and many advanced algorithms; it teaches divide-and-conquer thinking.",
+   "concepts": [
+    "Base case and recursive case",
+    "The call stack: how calls pile up and return",
+    "Factorial, sum of digits and power",
+    "Recursive vs iterative solutions",
+    "Fibonacci and repeated work (why it gets slow)",
+    "Recursion limits and infinite recursion"
+   ],
+   "guidedPractice": [
+    "Trace factorial(4) using a call-stack diagram",
+    "Write a recursive countdown and a reverse-string function",
+    "Convert a loop-based sum to a recursive version"
+   ],
+   "liveCoding": {
+    "problem": "Build a Folder Explorer that recursively walks a folder tree and prints an indented view with file counts.",
+    "steps": [
+     "Identify the base case (a file, or an empty folder)",
+     "Write a recursive function using pathlib",
+     "Print indentation based on depth",
+     "Count files at each level and return the total",
+     "Test on a small sample folder tree"
+    ],
+    "expectedOutput": "An indented folder tree with a total file count for each folder."
+   },
+   "assignment": "Write recursive functions for power(base, exp) and binary search, and compare each with its loop version.",
+   "learningOutcome": "Students can identify base and recursive cases, trace the call stack and apply recursion to simple problems."
+  },
+  {
+   "module": 1,
+   "month": 5,
+   "monthName": "Sorting & Problem Solving",
+   "week": 20,
+   "type": "revision",
+   "sourcePage": 28,
+   "title": "Algorithm & Debugging Challenge Lab",
+   "learningOutcome": "Students strengthen tracing, debugging and algorithm selection under time pressure and can explain their reasoning.",
+   "revisionTopics": [
+    "Tracing loops, conditions and functions by hand",
+    "Searching: choosing linear vs binary",
+    "Sorting: comparing bubble, selection and insertion",
+    "Recursion: base cases and stack tracing",
+    "Debugging strategy: reproduce, isolate, fix, verify"
+   ],
+   "practiceProblems": [
+    "Trace 3 code snippets and write the exact output",
+    "Decide which algorithm suits 4 real scenarios",
+    "Write test cases: normal, edge and invalid input"
+   ],
+   "codingChallenges": [
+    "Timed round: solve 3 short algorithm puzzles",
+    "Bug hunt: fix 5 bugs in a search-and-sort program",
+    "Optimise a slow duplicate checker and explain the improvement"
+   ],
+   "mockReview": [
+    "Explain your approach to a partner without reading code",
+    "Peer review: find one improvement in a classmate's solution",
+    "Interview-style question: 'Why is binary search faster?'"
+   ]
+  },
+  {
+   "module": 1,
+   "month": 6,
+   "monthName": "Python Software Projects",
+   "week": 21,
+   "type": "class",
+   "sourcePage": 29,
+   "title": "Project Structure, Packages and Git Basics",
+   "objective": "Organise a multi-file project with packages, documentation and version control.",
+   "whyItMatters": "Professional projects need clear structure; Git records every change and makes collaboration safe.",
+   "concepts": [
+    "Project layout: main.py, package folder, data, docs",
+    "__init__.py and importing from packages",
+    "README: purpose, how to run, example output",
+    "Docstrings and helpful comments",
+    "Git basics: init, add, commit, log",
+    "Commit messages that explain why"
+   ],
+   "guidedPractice": [
+    "Turn three loose files into a package with __init__.py",
+    "Write a README for the Password Utility from Month 1",
+    "Make 3 commits with clear messages on a small project"
+   ],
+   "liveCoding": {
+    "problem": "Restructure your Student Record CLI into a package with separate modules, a README and a Git history.",
+    "steps": [
+     "Create a records/ package with storage.py, models.py and ui.py",
+     "Move functions into the correct modules",
+     "Update imports and confirm the program still runs",
+     "Write README.md with usage instructions",
+     "Initialise Git and commit after each step"
+    ],
+    "expectedOutput": "A tidy multi-file project with a README and at least 4 meaningful commits."
+   },
+   "assignment": "Restructure another Module 1 project into a package, add a README and make 5 Git commits.",
+   "learningOutcome": "Students can structure a Python project, document it and use basic Git to track changes."
+  },
+  {
+   "module": 1,
+   "month": 6,
+   "monthName": "Python Software Projects",
+   "week": 22,
+   "type": "class",
+   "sourcePage": 30,
+   "title": "Testing and Debugging — Proving Your Code Works",
+   "objective": "Write simple automated tests and use systematic debugging techniques to find and fix errors.",
+   "whyItMatters": "Tests catch bugs before users do and make later changes safe.",
+   "concepts": [
+    "Test cases: normal, edge and invalid inputs",
+    "assert statements",
+    "Unit tests with Python's unittest (or pytest)",
+    "Test-first thinking: write the test before the fix",
+    "Debugging: print tracing, breakpoints, the rubber-duck method",
+    "Reading error messages and reproducing bugs"
+   ],
+   "guidedPractice": [
+    "Write 6 assert tests for a discount function",
+    "Break a function on purpose and let the tests catch it",
+    "Use a breakpoint or print tracing to locate a bug in a 25-line program"
+   ],
+   "liveCoding": {
+    "problem": "Add a test file to your Calculator or Student Record project covering 10 cases and fix any failures.",
+    "steps": [
+     "Choose 3 functions worth testing",
+     "Write normal, edge and invalid test cases for each",
+     "Run the tests and record failures",
+     "Debug and fix each failure",
+     "Re-run until all tests pass"
+    ],
+    "expectedOutput": "A test file that runs in seconds and reports all tests passing."
+   },
+   "assignment": "Write 8 tests for your Password Utility, discover at least one bug and document how you fixed it.",
+   "learningOutcome": "Students can design test cases, run automated tests and debug systematically."
+  },
+  {
+   "module": 1,
+   "month": 6,
+   "monthName": "Python Software Projects",
+   "week": 23,
+   "type": "project",
+   "sourcePage": 31,
+   "title": "Module 1 Showcase — A Modular Python Application",
+   "projectGoal": "Design and build a complete Python application of your choice: Algorithm Visualizer, Student Record System, Expense Analyzer or Quiz Engine.",
+   "improve": "Add one feature: report export, search, sorting options or step-by-step visualisation.",
+   "present": "Give a 3-minute demo, explain one design decision and answer questions.",
+   "learningOutcome": "Students deliver a tested, documented, multi-module Python project and present their design decisions.",
+   "plan": [
+    "Write a one-paragraph project brief and feature list",
+    "Draw the module layout and data flow",
+    "Define 8 test cases before you start coding"
+   ],
+   "testDebug": [
+    "Run your tests and add edge cases",
+    "Ask a classmate to try to break the program",
+    "Fix every issue found and re-run the tests"
+   ],
+   "build": [
+    "Create the package structure and README",
+    "Implement core features as small functions",
+    "Store data in CSV or JSON files",
+    "Commit after each feature"
+   ]
+  },
+  {
+   "module": 1,
+   "month": 6,
+   "monthName": "Python Software Projects",
+   "week": 24,
+   "type": "assessment",
+   "sourcePage": 32,
+   "title": "Module 1 Assessment — Advanced Python & Problem Solving",
+   "assessmentFocus": "All of Module 1: functions, modules, data structures, files, exceptions, algorithms, testing and project structure.",
+   "practicalTest": "Build a small modular program that processes a dataset, sorts and searches it and handles invalid data.",
+   "liveChallenge": "Implement and explain a new algorithm task, tracing one example on the board.",
+   "debuggingTask": "Repair a multi-file program with 5 planted bugs, including a failing test.",
+   "learningOutcome": "Students show readiness for web development: structured Python thinking, algorithm awareness and reliable coding habits.",
+   "theoryReview": [
+    "Explain how an algorithm's growth rate affects performance",
+    "Compare sorting algorithms and when to use built-ins",
+    "Describe a good project structure and why tests matter"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 20
+    },
+    {
+     "criterion": "Problem solving",
+     "weight": 25
+    },
+    {
+     "criterion": "Correctness",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 15
+    },
+    {
+     "criterion": "Debugging",
+     "weight": 10
+    },
+    {
+     "criterion": "Project explanation",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "module": 2,
+   "month": 7,
+   "monthName": "HTML & Web Structure",
+   "week": 25,
+   "type": "class",
+   "sourcePage": 34,
+   "title": "How the Web Works and HTML Document Structure",
+   "objective": "Explain how a browser gets a web page and build a correctly structured HTML document.",
+   "whyItMatters": "Every website, app and dashboard starts with HTML; understanding requests shows how the web fits together.",
+   "concepts": [
+    "Client, server, request and response",
+    "URLs, domains and HTTP in plain language",
+    "HTML document: doctype, html, head, body",
+    "Tags, attributes and nesting",
+    "Headings, paragraphs, lists, links and images",
+    "Browser DevTools: the Elements panel"
+   ],
+   "guidedPractice": [
+    "Draw the journey of a page request from browser to server and back",
+    "Inspect a real website's HTML in DevTools and label 5 tags",
+    "Build a page with headings, lists, links and an image"
+   ],
+   "liveCoding": {
+    "problem": "Build a 'Profile Page' with a heading, introduction, hobbies list, favourite links and an image.",
+    "steps": [
+     "Create index.html in VS Code",
+     "Add the HTML skeleton and a page title",
+     "Add headings, a paragraph and an image with alt text",
+     "Add an unordered list of hobbies and 3 links",
+     "Open with a live-preview extension and inspect in DevTools"
+    ],
+    "expectedOutput": "A structured profile page opened in the browser."
+   },
+   "assignment": "Create a 'My Favourite Topic' page with at least 3 headings, an ordered list, a link to another page and an image.",
+   "learningOutcome": "Students can explain the request–response cycle and write a valid, well-structured HTML page."
+  },
+  {
+   "module": 2,
+   "month": 7,
+   "monthName": "HTML & Web Structure",
+   "week": 26,
+   "type": "class",
+   "sourcePage": 35,
+   "title": "Semantic HTML and Accessibility — Structure That Makes Sense",
+   "objective": "Use semantic elements and accessibility basics to build pages that machines and people can understand.",
+   "whyItMatters": "Search engines, screen readers and other developers all rely on meaningful structure.",
+   "concepts": [
+    "header, nav, main, section, article, aside, footer",
+    "Heading hierarchy: one h1, logical h2–h3",
+    "Alt text and descriptive link text",
+    "Tables for data, not for layout",
+    "Semantic tags vs generic div",
+    "Validating HTML and reading errors"
+   ],
+   "guidedPractice": [
+    "Rewrite a div-only page using semantic tags",
+    "Improve 5 image alt texts and 5 vague links",
+    "Build a small data table of a class timetable"
+   ],
+   "liveCoding": {
+    "problem": "Turn a plain-text CV into a semantic multi-section page with navigation and a skills table.",
+    "steps": [
+     "Sketch the page sections on paper",
+     "Add a header with nav links to page anchors",
+     "Create sections for About, Skills, Projects and Contact",
+     "Add a table of skills and levels",
+     "Validate the page and fix any warnings"
+    ],
+    "expectedOutput": "A semantic page with working in-page navigation."
+   },
+   "assignment": "Build a semantic 'School Club' page with header, navigation, main sections, an article and a footer; test the heading order.",
+   "learningOutcome": "Students can build semantic, accessible HTML pages and explain why structure matters."
+  },
+  {
+   "module": 2,
+   "month": 7,
+   "monthName": "HTML & Web Structure",
+   "week": 27,
+   "type": "class",
+   "sourcePage": 36,
+   "title": "HTML Forms — Collecting Input the Right Way",
+   "objective": "Build forms with correct input types, labels and built-in validation attributes.",
+   "whyItMatters": "Forms are how websites collect data: sign-ups, searches, orders and feedback.",
+   "concepts": [
+    "form, input, label, textarea, select, button",
+    "Input types: text, email, number, date, checkbox, radio",
+    "Placeholders vs labels",
+    "Validation attributes: required, min, max, pattern",
+    "GET vs POST in plain language",
+    "Grouping fields with fieldset"
+   ],
+   "guidedPractice": [
+    "Build a registration form with 6 different field types",
+    "Add validation rules and test invalid entries",
+    "Connect labels to inputs using for and id"
+   ],
+   "liveCoding": {
+    "problem": "Create a Workshop Registration form with name, email, age, batch selection and consent, all with validation.",
+    "steps": [
+     "List required fields and rules",
+     "Build the form using the correct input types",
+     "Add required, min/max and pattern rules",
+     "Group related fields and add labels",
+     "Test with invalid data and note what the browser says"
+    ],
+    "expectedOutput": "A form that blocks invalid entries with clear browser messages."
+   },
+   "assignment": "Design a 'Feedback Form' for a school event with at least 7 fields and at least 4 validation rules.",
+   "learningOutcome": "Students can build accessible, validated HTML forms and explain how form data is sent."
+  },
+  {
+   "module": 2,
+   "month": 7,
+   "monthName": "HTML & Web Structure",
+   "week": 28,
+   "type": "revision",
+   "sourcePage": 37,
+   "title": "HTML Lab — Debug a Broken Page and Publish to GitHub",
+   "learningOutcome": "Students can find and fix HTML errors, use semantic structure and publish a project to GitHub.",
+   "revisionTopics": [
+    "HTML structure and nesting errors",
+    "Semantic elements and heading order",
+    "Form inputs, labels and validation",
+    "Git: commit, branch idea and push",
+    "GitHub repositories and README files"
+   ],
+   "practiceProblems": [
+    "Read the DevTools Elements panel and spot 3 nesting mistakes",
+    "Write commit messages for 4 different changes",
+    "Create a README describing your page"
+   ],
+   "codingChallenges": [
+    "Fix a page with 8 planted HTML errors",
+    "Rebuild a page from a wireframe using only semantic tags",
+    "Improve a form's accessibility with labels and grouping"
+   ],
+   "mockReview": [
+    "Peer review: check a partner's page for semantic structure",
+    "Push your portfolio starter page to GitHub",
+    "Interview-style question: 'Why use header and nav instead of div?'"
+   ]
+  },
+  {
+   "module": 2,
+   "month": 8,
+   "monthName": "CSS & Responsive Design",
+   "week": 29,
+   "type": "class",
+   "sourcePage": 38,
+   "title": "CSS Fundamentals — Selectors, the Box Model and Typography",
+   "objective": "Style pages with selectors and understand the box model, colour and typography.",
+   "whyItMatters": "CSS turns structure into design; the box model explains how every element takes up space.",
+   "concepts": [
+    "Linking CSS; selectors: element, class, id",
+    "Specificity and the cascade",
+    "Box model: content, padding, border, margin",
+    "Colours: hex, rgb and contrast",
+    "Fonts, line-height and text alignment",
+    "CSS variables for consistent colours"
+   ],
+   "guidedPractice": [
+    "Style a page with 3 classes and one id and explain which rule wins",
+    "Calculate an element's total width using box-model maths",
+    "Create a colour palette using CSS variables"
+   ],
+   "liveCoding": {
+    "problem": "Style your semantic CV page with a colour palette, typography and card-like sections.",
+    "steps": [
+     "Link a style.css file",
+     "Define colour variables in :root",
+     "Set typography and spacing",
+     "Style cards using padding, border and margin",
+     "Check text contrast and adjust colours"
+    ],
+    "expectedOutput": "A visually consistent page with readable typography."
+   },
+   "assignment": "Restyle your form page: consistent spacing, a palette from CSS variables and visible focus styles.",
+   "learningOutcome": "Students can apply selectors, the box model and typography to create a cohesive design."
+  },
+  {
+   "module": 2,
+   "month": 8,
+   "monthName": "CSS & Responsive Design",
+   "week": 30,
+   "type": "class",
+   "sourcePage": 39,
+   "title": "Flexbox — Building Navigation Bars and Card Rows",
+   "objective": "Use Flexbox to align and distribute items in rows and columns.",
+   "whyItMatters": "Flexbox powers navigation bars, toolbars and card lists across modern websites.",
+   "concepts": [
+    "display: flex; main axis vs cross axis",
+    "justify-content and align-items",
+    "flex-direction and flex-wrap",
+    "gap and flexible sizing (flex: 1)",
+    "Centring elements horizontally and vertically",
+    "Nesting flex containers"
+   ],
+   "guidedPractice": [
+    "Build a navigation bar with the logo on the left and links on the right",
+    "Create a row of 4 equal cards that wrap on small screens",
+    "Centre a login box in the middle of the screen"
+   ],
+   "liveCoding": {
+    "problem": "Build a responsive navigation bar and a 'Projects' card row for a portfolio.",
+    "steps": [
+     "Create the header with a flex layout",
+     "Style navigation links with hover states",
+     "Build the card container using flex-wrap",
+     "Add gap and equal card sizes",
+     "Resize the browser and observe the wrapping"
+    ],
+    "expectedOutput": "A neat navigation bar and card row that rearrange as the window changes."
+   },
+   "assignment": "Create a 'Team Members' section with 6 cards using Flexbox and a footer with three equal columns.",
+   "learningOutcome": "Students can build flexible one-dimensional layouts using Flexbox."
+  },
+  {
+   "module": 2,
+   "month": 8,
+   "monthName": "CSS & Responsive Design",
+   "week": 31,
+   "type": "class",
+   "sourcePage": 40,
+   "title": "CSS Grid and Responsive Design — Layouts That Adapt to Any Screen",
+   "objective": "Create two-dimensional layouts with CSS Grid and adapt them to different screens with media queries.",
+   "whyItMatters": "People use phones, tablets and laptops; responsive layouts serve all of them.",
+   "concepts": [
+    "grid-template-columns, rows and gap",
+    "fr units and repeat(auto-fit, minmax())",
+    "Media queries and breakpoints",
+    "Mobile-first design",
+    "Relative units: %, rem, vw",
+    "Ratios and proportions in layout maths"
+   ],
+   "guidedPractice": [
+    "Build a 3-column grid that becomes 1 column on a phone",
+    "Use auto-fit to create a gallery without a media query",
+    "Test the page at three screen widths in DevTools"
+   ],
+   "liveCoding": {
+    "problem": "Build a responsive photo-gallery or product grid page with a sidebar layout on desktop.",
+    "steps": [
+     "Sketch the desktop and mobile layouts",
+     "Create the main grid: header, sidebar, content, footer",
+     "Add an auto-fit card grid",
+     "Write a media query for screens under 700px",
+     "Test with DevTools device mode"
+    ],
+    "expectedOutput": "A layout that reorganises itself on phone, tablet and desktop."
+   },
+   "assignment": "Make a responsive 'Event Schedule' page using Grid for the layout and Flexbox inside each card.",
+   "learningOutcome": "Students can design responsive layouts with Grid, Flexbox and media queries."
+  },
+  {
+   "module": 2,
+   "month": 8,
+   "monthName": "CSS & Responsive Design",
+   "week": 32,
+   "type": "project",
+   "sourcePage": 41,
+   "title": "Responsive Personal Portfolio — Design, Build and Publish",
+   "projectGoal": "Build a multi-section responsive portfolio website and publish it with GitHub Pages.",
+   "improve": "Add a dark-mode colour scheme using CSS variables.",
+   "present": "Present your portfolio and explain one design decision.",
+   "learningOutcome": "Students combine HTML, CSS, responsive design and Git to publish a real website.",
+   "plan": [
+    "List sections: About, Skills, Projects, Contact",
+    "Sketch desktop and mobile wireframes",
+    "Choose a colour palette and two fonts"
+   ],
+   "testDebug": [
+    "Check the layout at three screen widths",
+    "Validate the HTML and test all links",
+    "Check contrast and alt text"
+   ],
+   "build": [
+    "Build semantic HTML for each section",
+    "Style with CSS variables, Flexbox and Grid",
+    "Add a responsive navigation bar",
+    "Add a contact form and project cards"
+   ]
+  },
+  {
+   "module": 2,
+   "month": 9,
+   "monthName": "JavaScript Programming",
+   "week": 33,
+   "type": "class",
+   "sourcePage": 42,
+   "title": "JavaScript Foundations — Variables, Data Types and Operators",
+   "objective": "Write basic JavaScript using variables, data types, operators and the browser console.",
+   "whyItMatters": "JavaScript is the language of web interactivity; the logic you know from Python transfers directly.",
+   "concepts": [
+    "Running JS: the console and the script tag",
+    "let, const and why var is avoided",
+    "Numbers, strings, booleans, null, undefined",
+    "Operators: ===, &&, ||, !",
+    "Template literals",
+    "Comparing Python and JavaScript syntax"
+   ],
+   "guidedPractice": [
+    "Translate 5 Python snippets into JavaScript",
+    "Predict the output of comparisons like '5' == 5 and '5' === 5",
+    "Build a tip calculator in the console"
+   ],
+   "liveCoding": {
+    "problem": "Build a Console Bill Splitter that calculates tip, tax and cost per person.",
+    "steps": [
+     "Declare inputs with const and let",
+     "Calculate subtotal, tip and tax",
+     "Compute the cost per person",
+     "Format the output using template literals",
+     "Test with 3 different bills and check by hand"
+    ],
+    "expectedOutput": "A correct bill breakdown printed to the console."
+   },
+   "assignment": "Write a unit converter (km/miles, °C/°F, kg/lb) in JavaScript, printing results with template literals.",
+   "learningOutcome": "Students can write and debug basic JavaScript and map Python concepts to JavaScript syntax."
+  },
+  {
+   "module": 2,
+   "month": 9,
+   "monthName": "JavaScript Programming",
+   "week": 34,
+   "type": "class",
+   "sourcePage": 43,
+   "title": "Functions, Conditionals and Loops in JavaScript",
+   "objective": "Write JavaScript functions and control flow, including arrow functions and loops.",
+   "whyItMatters": "Functions and control flow are the logic layer behind every interactive feature.",
+   "concepts": [
+    "Function declarations vs arrow functions",
+    "Parameters, default values and return",
+    "if / else if / switch",
+    "for, while and for…of loops",
+    "Scope: block scope with let and const",
+    "Debugging with console.log and breakpoints"
+   ],
+   "guidedPractice": [
+    "Write isPrime() and test it on 10 numbers",
+    "Use a loop to print a multiplication table",
+    "Trace scope in a function inside a loop"
+   ],
+   "liveCoding": {
+    "problem": "Build a Number Analyser that classifies numbers 1–50 as even/odd, prime and perfect square.",
+    "steps": [
+     "Write isEven(), isPrime() and isSquare()",
+     "Loop from 1 to 50 and classify each number",
+     "Print a summary of counts by category",
+     "Use console.table to show the results",
+     "Test edge cases 0, 1 and 2"
+    ],
+    "expectedOutput": "A table classifying each number from 1 to 50."
+   },
+   "assignment": "Write a passwordStrength function in JavaScript and test it on 8 passwords, logging the score and a message.",
+   "learningOutcome": "Students can write JavaScript functions, conditions and loops and debug with the console."
+  },
+  {
+   "module": 2,
+   "month": 9,
+   "monthName": "JavaScript Programming",
+   "week": 35,
+   "type": "class",
+   "sourcePage": 44,
+   "title": "Arrays and Objects — Modelling Data in JavaScript",
+   "objective": "Store and process data with arrays, objects and array methods such as map, filter and reduce.",
+   "whyItMatters": "Web apps hold data as arrays of objects — the same shape most APIs return.",
+   "concepts": [
+    "Arrays: push, pop, slice, splice, includes",
+    "Objects: properties, methods and nesting",
+    "Array of objects as a mini database",
+    "map, filter, reduce, find",
+    "Sorting with sort((a, b) => a - b)",
+    "Destructuring and spread (basic)"
+   ],
+   "guidedPractice": [
+    "Build an array of 6 product objects and print the names",
+    "Use filter to find products under a price",
+    "Use reduce to compute the total price and average"
+   ],
+   "liveCoding": {
+    "problem": "Create a Student Data Processor that ranks students, calculates the class average and finds who scored above average.",
+    "steps": [
+     "Create an array of student objects",
+     "Use map to add a percentage field",
+     "Use filter for students above average",
+     "Use sort to rank by marks",
+     "Use reduce for the class average"
+    ],
+    "expectedOutput": "A ranked list and class statistics logged to the console."
+   },
+   "assignment": "Create a movie collection array of 10 objects and write functions to filter by genre, sort by rating and compute the average rating.",
+   "learningOutcome": "Students can model data with arrays and objects and process it using map, filter, reduce and sort."
+  },
+  {
+   "module": 2,
+   "month": 9,
+   "monthName": "JavaScript Programming",
+   "week": 36,
+   "type": "assessment",
+   "sourcePage": 45,
+   "title": "Checkpoint 3 — HTML, CSS & JavaScript Foundations",
+   "assessmentFocus": "Months 7–9: semantic HTML, forms, responsive CSS, Flexbox/Grid and JavaScript logic.",
+   "practicalTest": "Build a responsive one-page profile with a form, a Flexbox navigation bar and a Grid card section.",
+   "liveChallenge": "Write JavaScript functions that filter and rank an array of objects, explaining each step.",
+   "debuggingTask": "Fix a broken page: layout overflow, a mis-linked stylesheet and a JavaScript logic error.",
+   "learningOutcome": "Students confirm they can build responsive pages and write core JavaScript before moving into DOM interactivity.",
+   "theoryReview": [
+    "Explain the request–response cycle and semantic structure",
+    "Describe the box model and when to use Flexbox vs Grid",
+    "Compare Python and JavaScript for functions and data"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 20
+    },
+    {
+     "criterion": "Problem solving",
+     "weight": 20
+    },
+    {
+     "criterion": "Correctness",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 15
+    },
+    {
+     "criterion": "Design & responsiveness",
+     "weight": 15
+    },
+    {
+     "criterion": "Explanation",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "module": 2,
+   "month": 10,
+   "monthName": "DOM & Interactive Web",
+   "week": 37,
+   "type": "class",
+   "sourcePage": 46,
+   "title": "DOM Basics — Selecting and Changing Page Content",
+   "objective": "Use the DOM to select elements and change their text, style and attributes with JavaScript.",
+   "whyItMatters": "The DOM is how JavaScript reads and rewrites a live web page.",
+   "concepts": [
+    "The DOM as a tree of elements",
+    "getElementById, querySelector, querySelectorAll",
+    "textContent and innerHTML (and safety)",
+    "classList: add, remove, toggle",
+    "Changing style and attributes",
+    "Creating and appending elements"
+   ],
+   "guidedPractice": [
+    "Change a heading and its colour from the console",
+    "Loop through all list items and highlight every second one",
+    "Generate 10 list items with JavaScript"
+   ],
+   "liveCoding": {
+    "problem": "Build a Dynamic Profile Card that updates name, role and theme from JavaScript variables.",
+    "steps": [
+     "Create HTML with placeholders",
+     "Select elements with querySelector",
+     "Update text and images using variables",
+     "Toggle a dark theme with classList",
+     "Generate a skills list from an array"
+    ],
+    "expectedOutput": "A profile card rendered entirely from a JavaScript object."
+   },
+   "assignment": "Create a 'Weekly Planner' page whose 7 day-cards are generated from an array using JavaScript.",
+   "learningOutcome": "Students can select and modify DOM elements and generate page content from data."
+  },
+  {
+   "module": 2,
+   "month": 10,
+   "monthName": "DOM & Interactive Web",
+   "week": 38,
+   "type": "class",
+   "sourcePage": 47,
+   "title": "DOM Events — Making Web Pages React to the User",
+   "objective": "Respond to clicks, input and keyboard events using event listeners.",
+   "whyItMatters": "Events are the bridge between a user's action and your program's logic.",
+   "concepts": [
+    "addEventListener and event types: click, input, submit, keydown",
+    "The event object: target and value",
+    "Event handlers vs inline attributes",
+    "preventDefault()",
+    "Event delegation (basic)",
+    "Updating the UI after each event"
+   ],
+   "guidedPractice": [
+    "Build a counter with + and – buttons",
+    "Show a live character count as a user types",
+    "Change the background colour on button clicks"
+   ],
+   "liveCoding": {
+    "problem": "Build an Interactive Calculator with buttons, a display, clear and keyboard support.",
+    "steps": [
+     "Build the button grid with CSS Grid",
+     "Store the current expression in a variable",
+     "Add click listeners to number and operator buttons",
+     "Evaluate the result with your own logic (not eval)",
+     "Add keyboard input and a clear button"
+    ],
+    "expectedOutput": "A working calculator that responds to clicks and keys."
+   },
+   "assignment": "Create a 'Tip and Split' web calculator with live results as the user types.",
+   "learningOutcome": "Students can attach event listeners, use the event object and build interactive interfaces."
+  },
+  {
+   "module": 2,
+   "month": 10,
+   "monthName": "DOM & Interactive Web",
+   "week": 39,
+   "type": "class",
+   "sourcePage": 48,
+   "title": "Forms in JavaScript — Validation, Feedback and localStorage",
+   "objective": "Validate form input with JavaScript, give clear feedback and save data in the browser.",
+   "whyItMatters": "Good validation prevents bad data; localStorage lets an app remember users between visits.",
+   "concepts": [
+    "Reading form values and the submit event",
+    "Custom validation messages",
+    "Regular expressions: a first taste",
+    "localStorage: setItem, getItem",
+    "JSON.stringify and JSON.parse",
+    "Rendering saved data on page load"
+   ],
+   "guidedPractice": [
+    "Validate an email and password with helpful messages",
+    "Save a user's name in localStorage and greet them on return",
+    "Store an array of items as JSON and reload it"
+   ],
+   "liveCoding": {
+    "problem": "Build a To-Do Website that adds, completes and deletes tasks and remembers them after a refresh.",
+    "steps": [
+     "Create the form and task-list markup",
+     "Store tasks in an array of objects",
+     "Render the list from the array",
+     "Add complete and delete buttons",
+     "Save and load tasks with localStorage"
+    ],
+    "expectedOutput": "A to-do list that keeps its tasks after the page is closed."
+   },
+   "assignment": "Add priority levels, a task counter and a 'clear completed' button to your to-do website.",
+   "learningOutcome": "Students can validate forms, give feedback and persist data using localStorage."
+  },
+  {
+   "module": 2,
+   "month": 10,
+   "monthName": "DOM & Interactive Web",
+   "week": 40,
+   "type": "project",
+   "sourcePage": 49,
+   "title": "Quiz Website — Interactive Logic in the Browser",
+   "projectGoal": "Build a multi-question quiz with score, percentage, feedback and a saved best score.",
+   "improve": "Add a timer, difficulty levels or shuffled questions.",
+   "present": "Demonstrate the quiz and explain how the data drives the interface.",
+   "learningOutcome": "Students combine DOM manipulation, events, data structures and storage in a complete interactive site.",
+   "plan": [
+    "Design the question data as an array of objects",
+    "Sketch the start, question and results screens",
+    "List the features and rules for scoring"
+   ],
+   "testDebug": [
+    "Test with no answer selected and rapid clicking",
+    "Check the score after all-correct and all-wrong runs",
+    "Test on a phone-sized screen"
+   ],
+   "build": [
+    "Render one question at a time from the array",
+    "Handle answer clicks and show correct/incorrect feedback",
+    "Calculate the score and percentage",
+    "Save the best score in localStorage"
+   ]
+  },
+  {
+   "module": 2,
+   "month": 11,
+   "monthName": "APIs, JSON & Fetch",
+   "week": 41,
+   "type": "class",
+   "sourcePage": 50,
+   "title": "JSON and Web APIs — How Websites Talk to Services",
+   "objective": "Explain what an API is and read JSON responses, status codes and endpoints.",
+   "whyItMatters": "Weather, maps, payments and AI services are all reached through APIs.",
+   "concepts": [
+    "An API as a menu of requests a service accepts",
+    "Endpoints, query parameters and responses",
+    "JSON structure: objects, arrays, nesting",
+    "HTTP status codes: 200, 404, 500",
+    "Reading API documentation",
+    "DevTools: the Network tab"
+   ],
+   "guidedPractice": [
+    "Open a public JSON endpoint in the browser and label its parts",
+    "Identify status codes in the Network tab",
+    "Write a JavaScript object matching an API response"
+   ],
+   "liveCoding": {
+    "problem": "Explore a keyless public API in the browser and map the fields you would show on a web page.",
+    "steps": [
+     "Choose an API such as JSONPlaceholder or Open-Meteo",
+     "Read its documentation and pick an endpoint",
+     "Open the URL and inspect the JSON",
+     "List the fields needed for a page design",
+     "Sketch the interface using those fields"
+    ],
+    "expectedOutput": "A paper design based on real API data."
+   },
+   "assignment": "Pick a different public API, document 3 endpoints and write a sample JSON response with explanations.",
+   "learningOutcome": "Students can read API documentation and JSON responses and plan a page around real data."
+  },
+  {
+   "module": 2,
+   "month": 11,
+   "monthName": "APIs, JSON & Fetch",
+   "week": 42,
+   "type": "class",
+   "sourcePage": 51,
+   "title": "Asynchronous JavaScript — Promises, async/await and Timers",
+   "objective": "Understand why code must wait for data and use promises and async/await.",
+   "whyItMatters": "Network requests take time; async code keeps pages responsive while waiting.",
+   "concepts": [
+    "Synchronous vs asynchronous execution",
+    "setTimeout and setInterval",
+    "Promises: pending, fulfilled, rejected",
+    "then and catch",
+    "async/await syntax",
+    "try/catch with async code"
+   ],
+   "guidedPractice": [
+    "Predict the order of console.log output with setTimeout",
+    "Convert a promise chain into async/await",
+    "Simulate a slow request with a delayed promise"
+   ],
+   "liveCoding": {
+    "problem": "Build a Loading Simulator that shows a spinner, waits, then displays either data or an error message.",
+    "steps": [
+     "Write a function that returns a delayed promise",
+     "Show a 'loading' message",
+     "Use async/await to wait for the result",
+     "Handle success and failure with try/catch",
+     "Add a retry button"
+    ],
+    "expectedOutput": "A page showing loading, success and error states."
+   },
+   "assignment": "Build a countdown timer and a 'fake fetch' function returning data after 2 seconds, with proper error handling.",
+   "learningOutcome": "Students can use promises and async/await and design loading and error states."
+  },
+  {
+   "module": 2,
+   "month": 11,
+   "monthName": "APIs, JSON & Fetch",
+   "week": 43,
+   "type": "class",
+   "sourcePage": 52,
+   "title": "Fetch API + JSON — Connecting a Website to Live Data",
+   "objective": "Fetch live data from an API, parse the JSON and display it on a web page.",
+   "whyItMatters": "Fetching data is how websites show live weather, news, prices and search results.",
+   "concepts": [
+    "fetch(url) returns a promise",
+    "response.ok and response.json()",
+    "Query parameters and building URLs",
+    "Rendering fetched data into the DOM",
+    "Handling network errors and empty results",
+    "CORS in plain language"
+   ],
+   "guidedPractice": [
+    "Fetch a list of posts and show the titles on a page",
+    "Add a search input that changes the query",
+    "Show a helpful message when the API fails"
+   ],
+   "liveCoding": {
+    "problem": "Build a Weather Lookup page that fetches a place's forecast from a keyless weather API and displays it.",
+    "steps": [
+     "Read the API docs and pick the endpoint",
+     "Fetch data when the user clicks Search",
+     "Parse the JSON and pick the needed fields",
+     "Render temperature, wind and forecast cards",
+     "Handle errors and empty input"
+    ],
+    "expectedOutput": "A page that shows real weather data for a searched location."
+   },
+   "assignment": "Create a 'Country Explorer' that fetches country data from a public API and shows flag, capital and population.",
+   "learningOutcome": "Students can fetch and render live API data with proper error handling."
+  },
+  {
+   "module": 2,
+   "month": 11,
+   "monthName": "APIs, JSON & Fetch",
+   "week": 44,
+   "type": "project",
+   "sourcePage": 53,
+   "title": "Public API Data Explorer — Search and Display Interface",
+   "projectGoal": "Build a search-based website that consumes a public API (weather, countries, movies or similar) and presents results clearly.",
+   "improve": "Add favourites saved in localStorage.",
+   "present": "Demonstrate one successful search and one error case.",
+   "learningOutcome": "Students build an API-powered interface using fetch, async code, DOM rendering and array methods.",
+   "plan": [
+    "Choose an API and read its documentation",
+    "List user actions: search, filter, view details",
+    "Sketch the layout and the loading/error states"
+   ],
+   "testDebug": [
+    "Search for missing, misspelled and very long terms",
+    "Disconnect the network and check the error message",
+    "Check the layout at phone width"
+   ],
+   "build": [
+    "Write fetch functions for search and details",
+    "Render result cards with DOM code",
+    "Add filters or sorting with array methods",
+    "Show loading, empty and error states"
+   ]
+  },
+  {
+   "module": 2,
+   "month": 12,
+   "monthName": "Front-End Web Project",
+   "week": 45,
+   "type": "class",
+   "sourcePage": 54,
+   "title": "Front-End Project Architecture — Folder Structure, ES Modules and DevTools",
+   "objective": "Organise a front-end project into modules and use DevTools to debug and inspect how it loads.",
+   "whyItMatters": "Bigger sites need structure; separating data, logic and display makes code easier to fix and extend.",
+   "concepts": [
+    "Folder structure: index.html, css/, js/, assets/",
+    "ES modules: import and export",
+    "Separation of concerns: data, logic, UI",
+    "Reusable functions and small components",
+    "DevTools: Console, Network and Sources panels",
+    "Breakpoints and step-through debugging"
+   ],
+   "guidedPractice": [
+    "Split a 150-line script into three modules",
+    "Set a breakpoint and step through a click handler",
+    "Use the Network tab to see which files load"
+   ],
+   "liveCoding": {
+    "problem": "Refactor your Quiz Website into data.js, logic.js and ui.js modules.",
+    "steps": [
+     "Create the folder structure",
+     "Move question data to data.js",
+     "Move scoring functions to logic.js",
+     "Move DOM code to ui.js",
+     "Import the modules in main.js and run through a local server"
+    ],
+    "expectedOutput": "The same quiz working from a clean, modular structure."
+   },
+   "assignment": "Refactor one of your Module 2 projects into ES modules and write a README describing the structure.",
+   "learningOutcome": "Students can structure a front-end project into modules and debug it with browser DevTools."
+  },
+  {
+   "module": 2,
+   "month": 12,
+   "monthName": "Front-End Web Project",
+   "week": 46,
+   "type": "project",
+   "sourcePage": 55,
+   "title": "Responsive Dashboard — Turning Data into Cards and Charts",
+   "projectGoal": "Build a responsive dashboard that summarises a dataset using cards, tables and simple bar charts drawn with HTML and CSS.",
+   "improve": "Add filters (by month or category) that update every card and chart.",
+   "present": "Explain what decision the dashboard helps a user make.",
+   "learningOutcome": "Students apply arrays, percentages, layout and DOM rendering to turn raw data into a decision-ready interface.",
+   "plan": [
+    "Choose a dataset: marks, sales, steps or weather",
+    "List 4 key numbers the dashboard must show",
+    "Sketch desktop and mobile layouts"
+   ],
+   "testDebug": [
+    "Check the numbers against a spreadsheet",
+    "Test with an empty dataset and one very large value",
+    "Test the layout at 3 screen widths"
+   ],
+   "build": [
+    "Store data in an array of objects (or a JSON file)",
+    "Calculate totals, averages and percentages",
+    "Render summary cards with JavaScript",
+    "Draw bar charts using div widths in percentages"
+   ]
+  },
+  {
+   "module": 2,
+   "month": 12,
+   "monthName": "Front-End Web Project",
+   "week": 47,
+   "type": "project",
+   "sourcePage": 56,
+   "title": "Front-End Capstone — An API-Powered Interactive Website",
+   "projectGoal": "Design and build a complete interactive website of your choice that combines API data, user interaction and responsive design.",
+   "improve": "Add one polished feature: sorting, filtering, dark mode or saved data.",
+   "present": "Demo the site, explain your architecture and describe one bug you fixed.",
+   "learningOutcome": "Students deliver a substantial front-end project that integrates HTML, CSS, JavaScript, APIs and Git.",
+   "plan": [
+    "Write a project brief: user, problem, features",
+    "Choose the API and check its usage rules",
+    "Sketch the screens and define the data flow"
+   ],
+   "testDebug": [
+    "Write a test checklist of 10 scenarios",
+    "Test invalid input, and slow or failed network",
+    "Ask a classmate to use it without guidance"
+   ],
+   "build": [
+    "Set up the modular project structure and Git repository",
+    "Implement the layout with Flexbox/Grid",
+    "Fetch and render API data",
+    "Add user interaction and localStorage"
+   ]
+  },
+  {
+   "module": 2,
+   "month": 12,
+   "monthName": "Front-End Web Project",
+   "week": 48,
+   "type": "assessment",
+   "sourcePage": 57,
+   "title": "Module 2 Assessment — Web Development & Interactive Systems",
+   "assessmentFocus": "All of Module 2: semantic HTML, responsive CSS, JavaScript, DOM, events, storage, APIs and front-end structure.",
+   "practicalTest": "Build a small responsive page that fetches data (or uses a supplied JSON file) and displays filtered results.",
+   "liveChallenge": "Add a feature to a starter website (sorting or search) while explaining the code.",
+   "debuggingTask": "Fix a site with a broken fetch, a DOM selector error and a responsive layout bug.",
+   "learningOutcome": "Students confirm readiness to build multi-feature applications with product thinking and application logic.",
+   "theoryReview": [
+    "Explain the fetch → JSON → render flow",
+    "Compare Flexbox and Grid with an example of each",
+    "Describe why async code and error states are needed"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 15
+    },
+    {
+     "criterion": "Problem solving",
+     "weight": 20
+    },
+    {
+     "criterion": "Correctness",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 15
+    },
+    {
+     "criterion": "Design & responsiveness",
+     "weight": 15
+    },
+    {
+     "criterion": "Project explanation",
+     "weight": 15
+    }
+   ]
+  },
+  {
+   "module": 3,
+   "month": 13,
+   "monthName": "App Architecture & Product Thinking",
+   "week": 49,
+   "type": "class",
+   "sourcePage": 59,
+   "title": "From Idea to Product — Problems, Users and Feature Lists",
+   "objective": "Turn an idea into a clear problem statement, target user and prioritised feature list.",
+   "whyItMatters": "Good products solve a specific problem for specific people; building the wrong thing wastes time.",
+   "concepts": [
+    "Problem statement: who, what, why",
+    "User personas and needs",
+    "Features vs benefits",
+    "MVP: the smallest useful version",
+    "Prioritising: must-have, should-have, later",
+    "Scoring ideas with a simple impact–effort table"
+   ],
+   "guidedPractice": [
+    "Rewrite 3 vague ideas as clear problem statements",
+    "Interview a classmate about a study problem and record their needs",
+    "Score 6 feature ideas by impact and effort"
+   ],
+   "liveCoding": {
+    "problem": "Define a Student Productivity App: user, problems, MVP features and a ranked feature list.",
+    "steps": [
+     "Write a one-sentence problem statement",
+     "Describe one target user",
+     "Brainstorm 12 features",
+     "Score the features by impact and effort",
+     "Select 4–5 MVP features"
+    ],
+    "expectedOutput": "A one-page product brief with an MVP feature list."
+   },
+   "assignment": "Write a product brief for a new app idea of your own, including a scored feature table.",
+   "learningOutcome": "Students can define a problem, identify users and choose MVP features using simple reasoning."
+  },
+  {
+   "module": 3,
+   "month": 13,
+   "monthName": "App Architecture & Product Thinking",
+   "week": 50,
+   "type": "class",
+   "sourcePage": 60,
+   "title": "Application Architecture — Data, Logic and Interface Layers",
+   "objective": "Structure an application into data, logic and interface layers with clear responsibilities.",
+   "whyItMatters": "Layered architecture keeps apps maintainable as features grow.",
+   "concepts": [
+    "Layers: data, logic, UI",
+    "Model–View–Controller idea in simple terms",
+    "Data flow: user action → logic → data → UI",
+    "Modules and file responsibilities",
+    "Naming and folder conventions",
+    "Diagramming architecture with boxes and arrows"
+   ],
+   "guidedPractice": [
+    "Label the layers in a to-do app you built earlier",
+    "Draw an architecture diagram for a habit tracker",
+    "Move DOM code out of a data-processing function"
+   ],
+   "liveCoding": {
+    "problem": "Design and scaffold the folder structure and empty modules for a Habit Tracker.",
+    "steps": [
+     "List the data the app stores",
+     "List the actions users can take",
+     "Create files: storage.js, habits.js, ui.js, main.js",
+     "Write function stubs with comments",
+     "Draw the data-flow diagram"
+    ],
+    "expectedOutput": "A scaffolded project with a clear architecture diagram."
+   },
+   "assignment": "Draw the architecture and folder structure for your own app idea and write one paragraph explaining each layer.",
+   "learningOutcome": "Students can design a layered architecture and describe how data moves through an application."
+  },
+  {
+   "module": 3,
+   "month": 13,
+   "monthName": "App Architecture & Product Thinking",
+   "week": 51,
+   "type": "class",
+   "sourcePage": 61,
+   "title": "Application State — One Source of Truth and Render Functions",
+   "objective": "Manage application data with a central state object and update the interface from it.",
+   "whyItMatters": "Most UI bugs come from data and screen disagreeing; a single state prevents this.",
+   "concepts": [
+    "What is state?",
+    "A state object as the single source of truth",
+    "render() function: state → interface",
+    "Updating state without editing it in place (new copy)",
+    "Derived values: totals, streaks, percentages",
+    "Debugging state with console.log"
+   ],
+   "guidedPractice": [
+    "List the state of 3 apps you use",
+    "Write a render() function that draws a list from state",
+    "Add derived state: completed percentage"
+   ],
+   "liveCoding": {
+    "problem": "Implement the state and render cycle for a Habit Tracker with add and complete actions.",
+    "steps": [
+     "Create the initial state object",
+     "Write addHabit() and toggleHabit()",
+     "Write render(state) to draw the UI",
+     "Call render() after each state change",
+     "Compute a streak or completion percentage"
+    ],
+    "expectedOutput": "A habit tracker whose screen always matches its data."
+   },
+   "assignment": "Add filters (all/done/pending) to the app by storing the filter in state.",
+   "learningOutcome": "Students can design state, write render functions and update interfaces predictably."
+  },
+  {
+   "module": 3,
+   "month": 13,
+   "monthName": "App Architecture & Product Thinking",
+   "week": 52,
+   "type": "project",
+   "sourcePage": 62,
+   "title": "Habit Tracker — A State-Driven Web App",
+   "projectGoal": "Build a Habit Tracker with daily check-ins, streak counting and saved progress.",
+   "improve": "Add a weekly completion percentage bar.",
+   "present": "Demo a typical week of use and explain the state design.",
+   "learningOutcome": "Students apply state, rendering and persistence to deliver a working productivity app.",
+   "plan": [
+    "Confirm the MVP features and screens",
+    "Define the state shape",
+    "Sketch the dashboard and add-habit form"
+   ],
+   "testDebug": [
+    "Test adding empty or duplicate habits",
+    "Check streak logic across a missed day",
+    "Reload the page and verify saved data"
+   ],
+   "build": [
+    "Implement state and storage",
+    "Build add, complete and delete actions",
+    "Render habits and weekly progress",
+    "Persist data in localStorage"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 14,
+   "monthName": "UI/UX & User Flows",
+   "week": 53,
+   "type": "class",
+   "sourcePage": 63,
+   "title": "UI/UX Fundamentals — Hierarchy, Consistency and Feedback",
+   "objective": "Apply UI/UX principles to make applications clear, consistent and easy to use.",
+   "whyItMatters": "Users leave confusing apps; small design decisions change whether people finish a task.",
+   "concepts": [
+    "Visual hierarchy: size, colour, spacing",
+    "Consistency and design systems",
+    "Feedback: hover, loading, success and error",
+    "Accessibility: contrast, tap targets, keyboard use",
+    "Cognitive load and Hick's law (fewer choices, faster decisions)",
+    "Usability testing with real users"
+   ],
+   "guidedPractice": [
+    "Critique the layout of an app screen against 5 principles",
+    "Redesign a cluttered form to reduce cognitive load",
+    "Test the contrast of 5 colour pairs"
+   ],
+   "liveCoding": {
+    "problem": "Redesign one screen of your Habit Tracker and test it with two classmates.",
+    "steps": [
+     "List usability problems in the current screen",
+     "Sketch a redesigned version",
+     "Implement the changes with CSS",
+     "Ask two users to complete a task and observe",
+     "Record what confused them"
+    ],
+    "expectedOutput": "A redesigned screen with notes from user testing."
+   },
+   "assignment": "Run a mini usability test on any app or site: 3 tasks, 3 users and a summary of the top 3 problems.",
+   "learningOutcome": "Students can evaluate and improve an interface using UX principles and evidence from users."
+  },
+  {
+   "module": 3,
+   "month": 14,
+   "monthName": "UI/UX & User Flows",
+   "week": 54,
+   "type": "class",
+   "sourcePage": 64,
+   "title": "User Flows and Wireframing — Designing Before Coding",
+   "objective": "Map how users move through an app and wireframe screens before writing code.",
+   "whyItMatters": "Planning flows and screens on paper is faster and cheaper than rewriting code.",
+   "concepts": [
+    "User flow: entry, decisions, exit",
+    "Screens, states and transitions",
+    "Low-fidelity wireframes",
+    "Navigation patterns: tabs, menus, back paths",
+    "Edge cases: empty, error, first-time user",
+    "Turning wireframes into HTML structure"
+   ],
+   "guidedPractice": [
+    "Draw a flow for 'add a task' with success and error paths",
+    "Wireframe 4 screens for a study planner",
+    "Mark every state: empty, loading and error"
+   ],
+   "liveCoding": {
+    "problem": "Create a user flow and wireframes for a Study Planner, then reproduce one screen in HTML.",
+    "steps": [
+     "Define the main user goal",
+     "Draw the flow diagram",
+     "Wireframe the Home, Add and Detail screens",
+     "List the edge-case states",
+     "Code the Home screen structure in HTML/CSS"
+    ],
+    "expectedOutput": "A wireframe set plus a coded starter screen."
+   },
+   "assignment": "Create wireframes and a flow for your own app idea covering at least 4 screens and 3 edge cases.",
+   "learningOutcome": "Students can design user flows and wireframes and translate them into page structure."
+  },
+  {
+   "module": 3,
+   "month": 14,
+   "monthName": "UI/UX & User Flows",
+   "week": 55,
+   "type": "class",
+   "sourcePage": 65,
+   "title": "Responsive Multi-View Apps — Navigation, Components and Screens",
+   "objective": "Build multi-screen apps with reusable components and navigation that works on any screen size.",
+   "whyItMatters": "Real apps have many screens; reusable components keep the code and the design consistent.",
+   "concepts": [
+    "Single-page views with show/hide",
+    "Hash-based navigation (#/home)",
+    "Reusable component functions: card, modal, list item",
+    "Responsive navigation: top bar vs bottom tabs",
+    "Templates with template literals",
+    "Keeping the URL and the view in sync"
+   ],
+   "guidedPractice": [
+    "Switch between three views using buttons",
+    "Create a card() function and use it 5 times",
+    "Make a navigation bar that changes layout on phones"
+   ],
+   "liveCoding": {
+    "problem": "Build the multi-view shell for a Study Planner with Home, Add Task and Stats views.",
+    "steps": [
+     "Create view containers and a router function",
+     "Add navigation links using hashes",
+     "Build reusable card and list components",
+     "Style the layout mobile-first",
+     "Test navigation with back and refresh"
+    ],
+    "expectedOutput": "A responsive app shell with three working screens."
+   },
+   "assignment": "Add a 'Settings' view with a theme choice that is remembered between visits.",
+   "learningOutcome": "Students can build responsive multi-view interfaces using reusable components and navigation."
+  },
+  {
+   "module": 3,
+   "month": 14,
+   "monthName": "UI/UX & User Flows",
+   "week": 56,
+   "type": "project",
+   "sourcePage": 66,
+   "title": "Study Planner — From Wireframe to Working Application",
+   "projectGoal": "Build a study planner where students add subjects and tasks, set deadlines and see progress.",
+   "improve": "Add reminders for tasks due within 2 days.",
+   "present": "Show how the final app follows your original wireframes.",
+   "learningOutcome": "Students convert design artefacts into a functioning multi-feature application with date logic and progress calculations.",
+   "plan": [
+    "Finalise the flow and wireframes",
+    "Define the data model: subjects, tasks, deadlines",
+    "Choose the MVP features"
+   ],
+   "testDebug": [
+    "Test past deadlines and empty subjects",
+    "Check date sorting",
+    "Test with 50 tasks for speed and layout"
+   ],
+   "build": [
+    "Create the multi-view shell",
+    "Implement add, edit and complete tasks",
+    "Show tasks sorted by nearest deadline",
+    "Calculate the progress percentage per subject"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 15,
+   "monthName": "Forms, Validation & Application State",
+   "week": 57,
+   "type": "class",
+   "sourcePage": 67,
+   "title": "Robust Forms, Validation and Error States",
+   "objective": "Design forms and application states that handle bad input, empty data, loading and failure gracefully.",
+   "whyItMatters": "Users constantly enter unexpected data; robust apps guide them instead of breaking.",
+   "concepts": [
+    "Validation rules: required, range, format, uniqueness",
+    "Inline error messages and success states",
+    "Empty, loading and error states",
+    "try/catch for parsing and storage",
+    "Defensive programming: never trust input",
+    "Escaping user text before displaying it"
+   ],
+   "guidedPractice": [
+    "List 10 ways a user could break a form and design a response",
+    "Write reusable validation functions that return messages",
+    "Build an empty-state message for a list"
+   ],
+   "liveCoding": {
+    "problem": "Add a validated 'Add Expense' form with amount, category and date to an expense\u0002tracker starter.",
+    "steps": [
+     "Define validation rules for each field",
+     "Write validators that return error messages",
+     "Show inline errors and disable Submit until valid",
+     "Escape text before rendering",
+     "Test with 10 invalid entries"
+    ],
+    "expectedOutput": "A form that gives clear guidance and never saves invalid data."
+   },
+   "assignment": "Build a registration form with 6 rules and inline feedback, then write a test table of invalid and valid inputs.",
+   "learningOutcome": "Students can build forms and screens that validate input and handle errors and empty states."
+  },
+  {
+   "module": 3,
+   "month": 15,
+   "monthName": "Forms, Validation & Application State",
+   "week": 58,
+   "type": "revision",
+   "sourcePage": 68,
+   "title": "App Debug & Refactor Clinic",
+   "learningOutcome": "Students strengthen code reading, debugging and refactoring skills on application-style code.",
+   "revisionTopics": [
+    "State bugs: screen and data out of sync",
+    "Event and DOM bugs",
+    "Validation and edge cases",
+    "Refactoring long functions into modules",
+    "Reading unfamiliar code"
+   ],
+   "practiceProblems": [
+    "Trace the state through 5 user actions on paper",
+    "Write 8 test scenarios for a form",
+    "Explain what a block of code does without running it"
+   ],
+   "codingChallenges": [
+    "Fix a buggy tracker app with 6 planted issues",
+    "Refactor a 200-line file into three modules",
+    "Add validation to an app that has none"
+   ],
+   "mockReview": [
+    "Peer code review using a 6-point checklist",
+    "Interview-style question: 'How would you find a bug you can't reproduce?'",
+    "Discuss which bug was hardest and why"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 15,
+   "monthName": "Forms, Validation & Application State",
+   "week": 59,
+   "type": "assessment",
+   "sourcePage": 69,
+   "title": "Checkpoint 4 — Application Logic, UI & Product Thinking",
+   "assessmentFocus": "Months 13–15: product briefs, architecture, state, UI/UX, wireframes, forms and error handling.",
+   "practicalTest": "Build a small state-driven app (a task list with filters) from a supplied wireframe.",
+   "liveChallenge": "Add a new feature to an existing app and explain how the state changes.",
+   "debuggingTask": "Fix an app with a state bug, a validation gap and a navigation problem.",
+   "learningOutcome": "Students demonstrate application logic and UX thinking and identify what to strengthen before CRUD and APIs.",
+   "theoryReview": [
+    "Explain the layers of an application and the flow of data",
+    "Give 3 UX principles with examples",
+    "Describe the purpose of state and a render function"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 15
+    },
+    {
+     "criterion": "Problem solving",
+     "weight": 20
+    },
+    {
+     "criterion": "Correctness",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 15
+    },
+    {
+     "criterion": "UX & design thinking",
+     "weight": 20
+    },
+    {
+     "criterion": "Explanation",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "module": 3,
+   "month": 15,
+   "monthName": "Forms, Validation & Application State",
+   "week": 60,
+   "type": "project",
+   "sourcePage": 70,
+   "title": "Expense Tracker — Forms, Validation and Live Totals",
+   "projectGoal": "Build an expense tracker with validated entries, category totals, percentages and a monthly summary.",
+   "improve": "Add a budget limit with a warning when 80% is spent.",
+   "present": "Present a month of sample data and interpret what it shows.",
+   "learningOutcome": "Students apply validation, state and percentage-based calculations to a practical finance-style application.",
+   "plan": [
+    "Define the data model: amount, category, date, note",
+    "Sketch the add-expense and summary screens",
+    "List the calculations: totals, percentages, average per day"
+   ],
+   "testDebug": [
+    "Enter zero, negative and very large amounts",
+    "Check totals against a manual calculation",
+    "Test month boundaries"
+   ],
+   "build": [
+    "Build the validated entry form",
+    "Store expenses in state and localStorage",
+    "Calculate category totals and percentage shares",
+    "Render a summary with bar charts"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 16,
+   "monthName": "CRUD & Data Persistence",
+   "week": 61,
+   "type": "class",
+   "sourcePage": 71,
+   "title": "CRUD Operations — Create, Read, Update and Delete",
+   "objective": "Implement full CRUD on application data with clear functions and predictable UI updates.",
+   "whyItMatters": "Almost every app is CRUD underneath: contacts, orders, notes, posts and accounts.",
+   "concepts": [
+    "Create, Read, Update, Delete",
+    "Unique IDs for records",
+    "Array methods for CRUD: push, map, filter, find",
+    "Confirming deletes; undo",
+    "Edit forms pre-filled from existing data",
+    "Keeping the UI in sync with the data"
+   ],
+   "guidedPractice": [
+    "Write four functions: createItem, readItems, updateItem, deleteItem",
+    "Give records unique IDs and find one by ID",
+    "Build an edit form pre-filled with existing values"
+   ],
+   "liveCoding": {
+    "problem": "Build a Contacts Manager with add, list, edit, delete and search.",
+    "steps": [
+     "Define the contact object and an ID strategy",
+     "Write CRUD functions in data.js",
+     "Render contact cards and buttons",
+     "Implement edit mode with a form",
+     "Add delete with confirmation"
+    ],
+    "expectedOutput": "A contacts app supporting all four CRUD actions."
+   },
+   "assignment": "Add categories and favourites to the Contacts Manager and write tests for each CRUD function.",
+   "learningOutcome": "Students can implement complete CRUD functionality with IDs and consistent UI updates."
+  },
+  {
+   "module": 3,
+   "month": 16,
+   "monthName": "CRUD & Data Persistence",
+   "week": 62,
+   "type": "class",
+   "sourcePage": 72,
+   "title": "Data Persistence — localStorage, JSON and Import/Export",
+   "objective": "Persist application data reliably and support export and import as JSON files.",
+   "whyItMatters": "Users expect apps to remember their data; saved data must survive app updates.",
+   "concepts": [
+    "localStorage limits and what not to store",
+    "Serialising state with JSON",
+    "Loading safely: missing or corrupted data",
+    "Data versioning: adding a version field",
+    "Exporting and importing JSON files",
+    "Privacy: what should never be stored in the browser"
+   ],
+   "guidedPractice": [
+    "Wrap storage in saveState() and loadState() with try/catch",
+    "Simulate corrupted saved data and recover from it",
+    "Export data as a downloadable JSON file"
+   ],
+   "liveCoding": {
+    "problem": "Add persistence, export and import to the Contacts Manager or Study Planner.",
+    "steps": [
+     "Create storage.js with save and load functions",
+     "Handle missing and corrupted data",
+     "Add a version number to the saved data",
+     "Build Export and Import buttons",
+     "Test importing a valid and an invalid file"
+    ],
+    "expectedOutput": "An app that saves automatically and can be backed up and restored."
+   },
+   "assignment": "Add import validation to your app: reject files with the wrong structure and show a clear error.",
+   "learningOutcome": "Students can persist, export and validate application data safely."
+  },
+  {
+   "module": 3,
+   "month": 16,
+   "monthName": "CRUD & Data Persistence",
+   "week": 63,
+   "type": "class",
+   "sourcePage": 73,
+   "title": "Search, Filter, Sort and Pagination — Algorithms Inside Apps",
+   "objective": "Apply searching and sorting algorithms and pagination to make large data sets usable.",
+   "whyItMatters": "Every app with lists needs search and sort; efficient choices keep them fast.",
+   "concepts": [
+    "Case-insensitive search and partial matches",
+    "Multi-criteria filters",
+    "Sorting with custom comparison functions",
+    "Ranking and scoring results",
+    "Pagination: page size, offsets, page counts (Math.ceil)",
+    "Efficiency: repeated filtering vs lookup by key"
+   ],
+   "guidedPractice": [
+    "Search 100 items and highlight the matches",
+    "Sort by two criteria (priority, then date)",
+    "Compute the number of pages for 47 items at 10 per page"
+   ],
+   "liveCoding": {
+    "problem": "Add live search, sorting and pagination to a notes or contacts app with 100 generated records.",
+    "steps": [
+     "Generate 100 test records",
+     "Add live search on input",
+     "Add a sort dropdown using comparison functions",
+     "Implement pagination controls",
+     "Measure how fast search runs with console.time"
+    ],
+    "expectedOutput": "A fast, searchable, sortable and paginated list."
+   },
+   "assignment": "Add a scoring system that ranks search results by how well they match, and explain your scoring formula.",
+   "learningOutcome": "Students can implement search, sort and pagination and reason about their efficiency."
+  },
+  {
+   "module": 3,
+   "month": 16,
+   "monthName": "CRUD & Data Persistence",
+   "week": 64,
+   "type": "project",
+   "sourcePage": 74,
+   "title": "Notes Application — Full CRUD with Search and Persistence",
+   "projectGoal": "Build a notes app with create, edit and delete, tags, search, sorting and saved data.",
+   "improve": "Add pinned notes and a simple 'recently edited' view.",
+   "present": "Show the app and explain how CRUD and persistence are organised.",
+   "learningOutcome": "Students combine CRUD, persistence, search and UI design into a complete, well-tested application.",
+   "plan": [
+    "Define the note data: title, body, tags, dates",
+    "Wireframe the list and editor views",
+    "Choose the MVP and extension features"
+   ],
+   "testDebug": [
+    "Test long notes, empty titles and special characters",
+    "Test 200 notes for speed",
+    "Test importing an invalid file"
+   ],
+   "build": [
+    "Implement CRUD functions and storage",
+    "Build the list and editor views",
+    "Add tags, search and sorting",
+    "Add export and import as JSON"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 17,
+   "monthName": "REST APIs & Integration",
+   "week": 65,
+   "type": "class",
+   "sourcePage": 75,
+   "title": "REST Concepts — Resources, Endpoints and HTTP Methods",
+   "objective": "Explain REST principles and use GET, POST, PUT/PATCH and DELETE on a practice API.",
+   "whyItMatters": "REST is the common language between front-ends and back-ends across the internet.",
+   "concepts": [
+    "Resources and endpoints (/notes, /notes/5)",
+    "HTTP methods: GET, POST, PUT/PATCH, DELETE",
+    "Requests: headers, body, query parameters",
+    "Responses: status codes and JSON body",
+    "Stateless communication",
+    "Testing requests with the browser and DevTools"
+   ],
+   "guidedPractice": [
+    "Map CRUD operations to REST methods",
+    "Send GET and POST requests to a practice API with fetch",
+    "Read status codes 200, 201, 400 and 404"
+   ],
+   "liveCoding": {
+    "problem": "Use fetch to create, read, update and delete items on a practice REST API and log each response.",
+    "steps": [
+     "Read the practice API's documentation",
+     "GET a list of items",
+     "POST a new item and check the response",
+     "PUT/PATCH one item and DELETE another",
+     "Build a table of methods, URLs and status codes"
+    ],
+    "expectedOutput": "A console log showing the full lifecycle of one item through CRUD requests."
+   },
+   "assignment": "Design a REST API on paper for a school library (books and members): endpoints, methods and sample JSON.",
+   "learningOutcome": "Students can explain REST and send CRUD requests to an API using fetch."
+  },
+  {
+   "module": 3,
+   "month": 17,
+   "monthName": "REST APIs & Integration",
+   "week": 66,
+   "type": "class",
+   "sourcePage": 76,
+   "title": "Building a Tiny REST API with Python — Serving JSON",
+   "objective": "Use Python to build a small local API that stores and returns JSON data.",
+   "whyItMatters": "Building an API shows what happens on the other side of fetch and prepares you to serve AI models later.",
+   "concepts": [
+    "Server vs client roles",
+    "A minimal Flask app with routes",
+    "Returning JSON from a route",
+    "GET and POST routes with request data",
+    "Storing data in a JSON file",
+    "Running locally and testing in the browser"
+   ],
+   "guidedPractice": [
+    "Run a 'Hello API' and open it in the browser",
+    "Add a /notes route that returns a list of dictionaries",
+    "Test a POST route using a small fetch script"
+   ],
+   "liveCoding": {
+    "problem": "Build a local Notes API in Python with routes to list, add and delete notes stored in a JSON file.",
+    "steps": [
+     "Create the Flask app in a virtual environment",
+     "Write GET /notes returning saved notes",
+     "Write POST /notes that validates and saves data",
+     "Write DELETE /notes/<id>",
+     "Test each route in the browser and with fetch"
+    ],
+    "expectedOutput": "A local API that stores notes in a file and responds to fetch requests."
+   },
+   "assignment": "Add an endpoint that returns statistics (number of notes, longest note, most-used tag) as JSON.",
+   "learningOutcome": "Students can build and test a small Python API and explain how front-ends and back-ends communicate."
+  },
+  {
+   "module": 3,
+   "month": 17,
+   "monthName": "REST APIs & Integration",
+   "week": 67,
+   "type": "class",
+   "sourcePage": 77,
+   "title": "Connecting Your Front-End to Your Own API",
+   "objective": "Connect a web front-end to your Python API using fetch and handle CORS, loading and errors.",
+   "whyItMatters": "This front-end + back-end pattern underlies most modern web products.",
+   "concepts": [
+    "fetch with method, headers and a JSON body",
+    "CORS: why the browser blocks cross-origin requests",
+    "Handling loading, success and error states",
+    "Optimistic vs confirmed updates",
+    "Debugging in the Network tab",
+    "Configuration: the API base URL in one place"
+   ],
+   "guidedPractice": [
+    "Add CORS support to the Python API",
+    "Send a POST from the browser and inspect the request",
+    "Display an error banner when the server is off"
+   ],
+   "liveCoding": {
+    "problem": "Connect the Notes front-end to the Notes API so all CRUD actions work through the server.",
+    "steps": [
+     "Add CORS handling to the API",
+     "Create api.js with fetch helper functions",
+     "Replace localStorage calls with API calls",
+     "Add loading and error messages",
+     "Test with the server stopped"
+    ],
+    "expectedOutput": "A notes app running with a separate front-end and Python back-end."
+   },
+   "assignment": "Add search and sort through query parameters (/notes?search=ai&sort=date) on the server and use them from the front-end.",
+   "learningOutcome": "Students can connect a front-end to a self-built API and manage loading, errors and cross-origin issues."
+  },
+  {
+   "module": 3,
+   "month": 17,
+   "monthName": "REST APIs & Integration",
+   "week": 68,
+   "type": "class",
+   "sourcePage": 78,
+   "title": "Authentication Concepts and Security Basics",
+   "objective": "Explain login flows, password hashing and API-key safety, and apply basic security habits.",
+   "whyItMatters": "Any app with accounts must protect its users; most security failures come from simple mistakes.",
+   "concepts": [
+    "Authentication vs authorisation",
+    "Login flow: form → server → session or token",
+    "Hashing (concept): never store plain-text passwords",
+    "Real apps use tested libraries, not home-made security",
+    "API keys and secrets: never in public code",
+    "Input sanitising and simple injection ideas"
+   ],
+   "guidedPractice": [
+    "Draw a login flow with success and failure paths",
+    "Hash two passwords with hashlib and compare the outputs",
+    "Find and remove a fake API key from an example public repository"
+   ],
+   "liveCoding": {
+    "problem": "Prototype a login flow with a simulated user list and hashed passwords on the Python side (teaching demo).",
+    "steps": [
+     "Define user data without storing plain-text passwords",
+     "Write hash_password() and check_password() using hashlib",
+     "Build a login form and route",
+     "Return a success or a friendly failure message",
+     "Write a security checklist for your project"
+    ],
+    "expectedOutput": "A prototype login flow demonstrating hashing and safe error messages."
+   },
+   "assignment": "Audit one of your projects with a 10-point security checklist and fix any issues you find.",
+   "learningOutcome": "Students can describe authentication flows and apply basic security practices such as hashing and secret handling."
+  },
+  {
+   "module": 3,
+   "month": 18,
+   "monthName": "Functional Product Project",
+   "week": 69,
+   "type": "class",
+   "sourcePage": 79,
+   "title": "Testing, Debugging and Deployment Concepts — Getting Ready to Ship",
+   "objective": "Test applications systematically, write bug reports and understand how apps are deployed.",
+   "whyItMatters": "Shipping means users can run your app; testing and deployment turn a project into a product.",
+   "concepts": [
+    "Test plans: features, scenarios, expected results",
+    "Manual testing, edge cases and regression",
+    "Bug reports: steps, expected, actual",
+    "DevTools and error logs",
+    "Environments: local, staging, production",
+    "Hosting a static site (e.g., GitHub Pages) vs running a server"
+   ],
+   "guidedPractice": [
+    "Write a test plan of 12 scenarios for the Notes app",
+    "Report 3 bugs with reproducible steps",
+    "Publish a static front-end to GitHub Pages"
+   ],
+   "liveCoding": {
+    "problem": "Test one of your apps using a formal test plan and publish its front-end.",
+    "steps": [
+     "Write the test plan",
+     "Run every scenario and record the results",
+     "File bug reports for failures",
+     "Fix the top 3 bugs",
+     "Deploy the static version and test the live link"
+    ],
+    "expectedOutput": "A tested app with a live link and a documented test log."
+   },
+   "assignment": "Create a deployment checklist (README, secrets, tests, links, licence) and apply it to your project.",
+   "learningOutcome": "Students can test, debug and prepare an application for release and explain basic deployment options."
+  },
+  {
+   "module": 3,
+   "month": 18,
+   "monthName": "Functional Product Project",
+   "week": 70,
+   "type": "project",
+   "sourcePage": 80,
+   "title": "Product Sprint 1 — Plan and Build the Core",
+   "projectGoal": "Start your own multi-feature web application: define the product, design the flows and build the core features.",
+   "improve": "Use the feedback to fix the top usability issue.",
+   "present": "Give a 2-minute progress update and show the working core.",
+   "learningOutcome": "Students plan and build the core of a product using product thinking, architecture and state management.",
+   "plan": [
+    "Write the product brief and MVP list",
+    "Draw the user flow and wireframes",
+    "Define the data model and architecture"
+   ],
+   "testDebug": [
+    "Write a test plan of 10 scenarios",
+    "Test invalid input and empty states",
+    "Ask a peer to try the first version"
+   ],
+   "build": [
+    "Set up the project structure and Git repository",
+    "Implement the core data and state",
+    "Build the main screens",
+    "Commit at the end of each feature"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 18,
+   "monthName": "Functional Product Project",
+   "week": 71,
+   "type": "project",
+   "sourcePage": 81,
+   "title": "Product Sprint 2 — Test, Improve and Polish",
+   "projectGoal": "Complete the product: add persistence or an API, polish the UI, test thoroughly and prepare a demo.",
+   "improve": "Add one feature that makes the product noticeably more useful.",
+   "present": "Rehearse a 3-minute demo: problem, solution, live use and lessons learned.",
+   "learningOutcome": "Students iterate on a product using feedback, testing and refactoring and prepare for a professional demo.",
+   "plan": [
+    "Review feedback and choose the top improvements",
+    "Decide which extra features fit the time",
+    "Update the test plan"
+   ],
+   "testDebug": [
+    "Run the full test plan and log bugs",
+    "Fix critical bugs first",
+    "Retest on phone and desktop widths"
+   ],
+   "build": [
+    "Add persistence, API integration or a login concept",
+    "Improve UI consistency and responsiveness",
+    "Refactor the code and update the README",
+    "Deploy the front-end"
+   ]
+  },
+  {
+   "module": 3,
+   "month": 18,
+   "monthName": "Functional Product Project",
+   "week": 72,
+   "type": "assessment",
+   "sourcePage": 82,
+   "title": "Module 3 Assessment & Product Showcase — App Development & Product Thinking",
+   "assessmentFocus": "All of Module 3: product thinking, architecture, state, UI/UX, CRUD, persistence, APIs, authentication concepts and testing.",
+   "practicalTest": "Extend a starter application with a new CRUD feature, validation and persistence.",
+   "liveChallenge": "Demo your product and answer questions on design and architecture.",
+   "debuggingTask": "Find and fix bugs in an API-connected app, including a failed-request handler.",
+   "learningOutcome": "Students demonstrate they can design, build, test and explain a functional web application, ready for data and AI.",
+   "theoryReview": [
+    "Explain REST methods and status codes with examples",
+    "Describe CRUD, state and persistence in your own app",
+    "Identify 3 security risks and how to reduce them"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 15
+    },
+    {
+     "criterion": "Problem solving",
+     "weight": 15
+    },
+    {
+     "criterion": "Functionality",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 15
+    },
+    {
+     "criterion": "UX & product thinking",
+     "weight": 20
+    },
+    {
+     "criterion": "Presentation",
+     "weight": 15
+    }
+   ]
+  },
+  {
+   "module": 4,
+   "month": 19,
+   "monthName": "AI Fundamentals & Data Thinking",
+   "week": 73,
+   "type": "class",
+   "sourcePage": 84,
+   "title": "What AI Actually Means — AI, Machine Learning and Deep Learning",
+   "objective": "Distinguish AI, machine learning and deep learning and explain the difference between rules and learning.",
+   "whyItMatters": "Knowing what AI can and cannot do helps you build with it responsibly and spot hype.",
+   "concepts": [
+    "AI as a broad goal: machines doing tasks that need intelligence",
+    "Rule-based systems vs learning from examples",
+    "ML as a part of AI; deep learning as a part of ML",
+    "Training data → model → predictions",
+    "Examples: spam filters, recommendations, voice assistants",
+    "Limits of AI: errors and confident mistakes"
+   ],
+   "guidedPractice": [
+    "Sort 12 real-world systems into rules, ML or deep learning",
+    "Write rules for a simple spam filter and find where they fail",
+    "Play 'human classifier': label examples and describe your pattern"
+   ],
+   "liveCoding": {
+    "problem": "Build a rule-based Message Classifier in Python and record the messages it gets wrong.",
+    "steps": [
+     "Create 20 labelled example messages",
+     "Write rules using keywords and punctuation",
+     "Run the classifier on all messages",
+     "Count errors and list the failure types",
+     "Discuss how learning from data could improve it"
+    ],
+    "expectedOutput": "A rule-based spam / not-spam program with a recorded accuracy."
+   },
+   "assignment": "Choose an AI system you use and write a one-page explanation of what data it likely uses, what it predicts and where it might fail.",
+   "learningOutcome": "Students can distinguish rules from learning, place AI, ML and deep learning correctly and explain the limits of AI."
+  },
+  {
+   "module": 4,
+   "month": 19,
+   "monthName": "AI Fundamentals & Data Thinking",
+   "week": 74,
+   "type": "class",
+   "sourcePage": 85,
+   "title": "Data, Features and Labels — Structured vs Unstructured Data",
+   "objective": "Describe datasets in terms of rows, features and labels and distinguish structured from unstructured data.",
+   "whyItMatters": "Models learn only from data; choosing good features is often more important than choosing the algorithm.",
+   "concepts": [
+    "Rows = examples, columns = features",
+    "Label (target) vs features",
+    "Structured (tables) vs unstructured (text, images, audio)",
+    "Numeric, categorical and boolean features",
+    "Data collection methods and sampling",
+    "Bias in data: who and what is missing"
+   ],
+   "guidedPractice": [
+    "Identify features and labels in 4 example datasets",
+    "Design a table to predict whether a student passes",
+    "Spot missing groups in a sample dataset"
+   ],
+   "liveCoding": {
+    "problem": "Design a dataset structure for a Student Performance Predictor and collect 15 sample rows.",
+    "steps": [
+     "Decide what to predict (the label)",
+     "List possible features",
+     "Design the CSV columns",
+     "Collect or simulate 15 rows",
+     "Review the data for possible bias"
+    ],
+    "expectedOutput": "A CSV dataset with clear features and a label."
+   },
+   "assignment": "Design a dataset (columns, types and label) for one prediction problem and explain why each feature might matter.",
+   "learningOutcome": "Students can structure data as features and labels and recognise collection and bias issues."
+  },
+  {
+   "module": 4,
+   "month": 19,
+   "monthName": "AI Fundamentals & Data Thinking",
+   "week": 75,
+   "type": "class",
+   "sourcePage": 86,
+   "title": "Responsible AI — Bias, Privacy and Fairness",
+   "objective": "Analyse examples of AI bias and privacy risks and apply a responsible-AI checklist.",
+   "whyItMatters": "AI decisions affect real people; responsible builders test for harm before shipping.",
+   "concepts": [
+    "How bias enters: data, labels and design choices",
+    "Fairness: who benefits and who is harmed",
+    "Privacy: personal data, consent, anonymising",
+    "Transparency and explaining decisions",
+    "Human in the loop: when people must decide",
+    "Misinformation and over-trusting AI output"
+   ],
+   "guidedPractice": [
+    "Discuss 3 short case studies of biased or harmful AI outcomes",
+    "Rate a dataset for privacy risk and remove sensitive columns",
+    "Write a 6-point responsible-AI checklist"
+   ],
+   "liveCoding": {
+    "problem": "Audit a small sample dataset for bias and privacy issues and write recommendations.",
+    "steps": [
+     "Inspect the dataset's groups and columns",
+     "Count the representation of each group",
+     "Identify sensitive or unnecessary columns",
+     "Test a simple rule for uneven results across groups",
+     "Write 5 recommendations"
+    ],
+    "expectedOutput": "A short audit report with findings and fixes."
+   },
+   "assignment": "Apply your responsible-AI checklist to your planned capstone idea and note 3 risks and how you'll reduce them.",
+   "learningOutcome": "Students can identify bias and privacy risks and apply a checklist to responsible AI decisions."
+  },
+  {
+   "module": 4,
+   "month": 19,
+   "monthName": "AI Fundamentals & Data Thinking",
+   "week": 76,
+   "type": "project",
+   "sourcePage": 87,
+   "title": "Build Your Own Dataset — Collect, Structure and Question Data",
+   "projectGoal": "Design a survey, collect anonymous data with consent and turn it into a clean CSV dataset ready for analysis.",
+   "improve": "Add a derived column such as an age group or study-hours band.",
+   "present": "Present your question, method and first observations.",
+   "learningOutcome": "Students design data collection ethically and prepare a well-documented dataset for analysis.",
+   "plan": [
+    "Choose a question and a hypothesis to test",
+    "Design 6–8 survey questions and answer formats",
+    "Write a consent and privacy note"
+   ],
+   "testDebug": [
+    "Check for missing, duplicate and impossible values",
+    "Check whether the sample represents the class fairly",
+    "Verify the data type of each column"
+   ],
+   "build": [
+    "Create the survey form or sheet",
+    "Collect at least 30 responses",
+    "Export to CSV and check the structure",
+    "Write a data dictionary explaining each column"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 20,
+   "monthName": "Python for Data Analysis",
+   "week": 77,
+   "type": "class",
+   "sourcePage": 88,
+   "title": "Python for Data — Notebooks and pandas DataFrames",
+   "objective": "Use notebooks and pandas DataFrames to load, inspect and select data.",
+   "whyItMatters": "Notebooks and pandas are the standard first tools for data analysis.",
+   "concepts": [
+    "Google Colab or Jupyter: cells and outputs",
+    "Loading CSV with pandas.read_csv",
+    "DataFrame: rows, columns, index",
+    "head(), info(), describe(), shape",
+    "Selecting columns and filtering rows",
+    "Sorting and simple aggregation (groupby)"
+   ],
+   "guidedPractice": [
+    "Load your Month 19 dataset and print head() and info()",
+    "Filter rows where a value is above the average",
+    "Group by category and compute the mean"
+   ],
+   "liveCoding": {
+    "problem": "Analyse a dataset of study habits and marks: find averages by group and the top 5 rows.",
+    "steps": [
+     "Open a Colab notebook and upload the CSV",
+     "Inspect shape, columns and types",
+     "Filter rows using conditions",
+     "Group and aggregate by category",
+     "Write a text cell summarising 3 findings"
+    ],
+    "expectedOutput": "A notebook with clean outputs and written findings."
+   },
+   "assignment": "Load a second dataset and answer 5 questions using filtering, sorting and groupby.",
+   "learningOutcome": "Students can load, inspect, filter and summarise data with pandas in a notebook."
+  },
+  {
+   "module": 4,
+   "month": 20,
+   "monthName": "Python for Data Analysis",
+   "week": 78,
+   "type": "class",
+   "sourcePage": 89,
+   "title": "Cleaning and Preparing Data — Missing Values, Duplicates and Outliers",
+   "objective": "Detect and fix missing values, duplicates, wrong types and outliers in a dataset.",
+   "whyItMatters": "Models trained on messy data give unreliable answers; cleaning is a major part of real data work.",
+   "concepts": [
+    "Missing values: drop, fill with mean or median, or flag",
+    "Duplicates and inconsistent text ('Male' / 'male')",
+    "Converting data types",
+    "Outliers: spotting with min/max and sorting",
+    "Encoding categories as numbers (intro)",
+    "Documenting every cleaning decision"
+   ],
+   "guidedPractice": [
+    "Count missing values in each column",
+    "Standardise text categories with string methods",
+    "Decide what to do with 3 suspicious outliers and justify it"
+   ],
+   "liveCoding": {
+    "problem": "Clean a deliberately messy student dataset and produce a clean version with a change log.",
+    "steps": [
+     "Run info() and find missing values",
+     "Fix types and standardise text",
+     "Remove duplicates",
+     "Handle missing values with a stated rule",
+     "Save clean.csv and write the change log"
+    ],
+    "expectedOutput": "A clean CSV and a log explaining each change."
+   },
+   "assignment": "Clean another messy dataset and compare summary statistics before and after cleaning.",
+   "learningOutcome": "Students can clean data systematically and justify each cleaning decision."
+  },
+  {
+   "module": 4,
+   "month": 20,
+   "monthName": "Python for Data Analysis",
+   "week": 79,
+   "type": "class",
+   "sourcePage": 90,
+   "title": "Exploratory Data Analysis — Statistics and Visualisation That Tell a Story",
+   "objective": "Explore a dataset with statistics and charts to discover patterns and ask better questions.",
+   "whyItMatters": "EDA reveals patterns, errors and relationships before you build any model.",
+   "concepts": [
+    "Mean, median, mode and why they differ",
+    "Spread: range and standard deviation as 'typical distance'",
+    "Distributions: histograms",
+    "Comparisons: bar charts and box plots",
+    "Relationships: scatter plots and correlation (not causation)",
+    "Choosing the right chart for the question"
+   ],
+   "guidedPractice": [
+    "Compute the mean and median of a skewed dataset and explain the gap",
+    "Draw a histogram and a scatter plot with matplotlib",
+    "Interpret a correlation of 0.8 and of –0.1"
+   ],
+   "liveCoding": {
+    "problem": "Explore study hours vs marks: charts, correlation and three insights.",
+    "steps": [
+     "Compute summary statistics",
+     "Plot a histogram of marks",
+     "Draw a scatter plot of study hours vs marks",
+     "Calculate the correlation with pandas",
+     "Write 3 insights and 1 warning about causation"
+    ],
+    "expectedOutput": "A notebook with charts and interpreted findings."
+   },
+   "assignment": "Explore a dataset of your choice and produce 4 charts with one-sentence insights each.",
+   "learningOutcome": "Students can explore data with statistics and visualisation and interpret patterns cautiously."
+  },
+  {
+   "module": 4,
+   "month": 20,
+   "monthName": "Python for Data Analysis",
+   "week": 80,
+   "type": "project",
+   "sourcePage": 91,
+   "title": "Data Story — Analyse, Visualise and Explain a Dataset",
+   "projectGoal": "Analyse a dataset from start to finish: question, cleaning, exploration, charts and a clear written story.",
+   "improve": "Add a short 'limitations and next questions' section.",
+   "present": "Present the story in 3 minutes: question, evidence, conclusion.",
+   "learningOutcome": "Students carry out a complete analysis and communicate evidence-based conclusions.",
+   "plan": [
+    "Choose a dataset and write 3 questions",
+    "Plan the analysis steps",
+    "Decide which charts answer each question"
+   ],
+   "testDebug": [
+    "Verify 5 numbers manually",
+    "Check that every chart matches its claim",
+    "Ask a partner to explain your charts back to you"
+   ],
+   "build": [
+    "Load and clean the data",
+    "Compute the key statistics",
+    "Create 4 charts with titles and labels",
+    "Write the findings in the notebook"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 21,
+   "monthName": "Machine Learning Foundations",
+   "week": 81,
+   "type": "class",
+   "sourcePage": 92,
+   "title": "How Machines Learn — Supervised Learning, Train/Test Split and k-NN",
+   "objective": "Explain supervised learning and train a first k-nearest-neighbours model using a train/test split.",
+   "whyItMatters": "Splitting data into train and test sets shows whether a model learns patterns or just memorises.",
+   "concepts": [
+    "Supervised vs unsupervised learning",
+    "Features (X) and label (y)",
+    "Train/test split and why we need it",
+    "fit → predict → score workflow in scikit-learn",
+    "k-NN: predict by looking at the nearest examples",
+    "Distance between points (Pythagoras)"
+   ],
+   "guidedPractice": [
+    "Calculate the distance between 3 points by hand",
+    "Split a dataset 80/20 and inspect both parts",
+    "Predict a new point's label using k = 3 by hand"
+   ],
+   "liveCoding": {
+    "problem": "Train a k-NN model to classify a small flower or student-outcome dataset and measure test accuracy.",
+    "steps": [
+     "Load the dataset into X and y",
+     "Split into train and test sets",
+     "Create and fit KNeighborsClassifier",
+     "Predict on the test set",
+     "Calculate accuracy and try k = 1, 3, 5, 9"
+    ],
+    "expectedOutput": "A trained model with test accuracy printed for different k values."
+   },
+   "assignment": "Train k-NN on your own Month 19 dataset and write a paragraph comparing accuracy for 3 values of k.",
+   "learningOutcome": "Students can train and test a basic model with scikit-learn and explain train/test splitting."
+  },
+  {
+   "module": 4,
+   "month": 21,
+   "monthName": "Machine Learning Foundations",
+   "week": 82,
+   "type": "class",
+   "sourcePage": 93,
+   "title": "Clustering — Letting a Machine Find Groups Without Labels",
+   "objective": "Use k-means clustering to discover groups in unlabelled data and interpret the results.",
+   "whyItMatters": "Clustering powers customer segments, recommendations and pattern discovery when no labels exist.",
+   "concepts": [
+    "Unsupervised learning: no labels",
+    "k-means: centres and assignments",
+    "Choosing k and the 'elbow' idea",
+    "Scaling features so distance is fair",
+    "Visualising clusters with scatter plots",
+    "Interpreting clusters: naming the groups"
+   ],
+   "guidedPractice": [
+    "Run k-means by hand on 8 points for two rounds",
+    "Plot clusters in different colours with matplotlib",
+    "Compare the results for k = 2, 3 and 4"
+   ],
+   "liveCoding": {
+    "problem": "Cluster students by study time, screen time and marks into meaningful groups and name each group.",
+    "steps": [
+     "Load the data and choose 2–3 features",
+     "Scale the features",
+     "Fit KMeans for a chosen k",
+     "Plot the clusters and centres",
+     "Describe each cluster in plain language"
+    ],
+    "expectedOutput": "A scatter plot with coloured clusters and written group descriptions."
+   },
+   "assignment": "Cluster a dataset of your choice, test 3 values of k and justify your final choice.",
+   "learningOutcome": "Students can apply k-means, scale features and interpret clusters."
+  },
+  {
+   "module": 4,
+   "month": 21,
+   "monthName": "Machine Learning Foundations",
+   "week": 83,
+   "type": "revision",
+   "sourcePage": 94,
+   "title": "ML Foundations Lab — Debug a Broken ML Pipeline",
+   "learningOutcome": "Students consolidate the ML workflow, debug pipelines and explain each step clearly.",
+   "revisionTopics": [
+    "Features, labels and data types",
+    "Train/test split and data leakage",
+    "k-NN and the choice of k",
+    "Clustering and feature scaling",
+    "Reading notebooks and error messages"
+   ],
+   "practiceProblems": [
+    "Decide whether 5 scenarios are supervised or unsupervised",
+    "Spot the label and features in 5 datasets",
+    "Sketch the ML pipeline from data to prediction"
+   ],
+   "codingChallenges": [
+    "Fix a notebook with 5 planted ML mistakes (leakage, wrong labels, no scaling)",
+    "Improve a model's accuracy by changing k and features",
+    "Explain in words what each step of a pipeline does"
+   ],
+   "mockReview": [
+    "Peer review: explain a partner's pipeline back to them",
+    "Interview-style question: 'Why do we need a test set?'",
+    "Discuss when a model result should not be trusted"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 21,
+   "monthName": "Machine Learning Foundations",
+   "week": 84,
+   "type": "assessment",
+   "sourcePage": 95,
+   "title": "Checkpoint 6 — Data Analysis & Machine Learning Foundations",
+   "assessmentFocus": "Months 19–21: AI concepts, data thinking, pandas, cleaning, EDA, train/test and clustering.",
+   "practicalTest": "Clean a supplied dataset, explore it with 2 charts and train a k-NN model.",
+   "liveChallenge": "Interpret a chart and a model's accuracy and explain what to do next.",
+   "debuggingTask": "Fix a notebook that has a data-leakage error and a wrong data type.",
+   "learningOutcome": "Students show they can prepare data, train a basic model and interpret results before deeper ML topics.",
+   "theoryReview": [
+    "Explain AI vs ML vs deep learning with examples",
+    "Describe features, labels and why bias matters",
+    "Explain the train/test split and what k-means does"
+   ],
+   "rubric": [
+    {
+     "criterion": "Concept understanding",
+     "weight": 20
+    },
+    {
+     "criterion": "Data handling",
+     "weight": 20
+    },
+    {
+     "criterion": "Model workflow",
+     "weight": 20
+    },
+    {
+     "criterion": "Interpretation",
+     "weight": 20
+    },
+    {
+     "criterion": "Code quality",
+     "weight": 10
+    },
+    {
+     "criterion": "Communication",
+     "weight": 10
+    }
+   ]
+  },
+  {
+   "module": 4,
+   "month": 22,
+   "monthName": "Classification, Regression & Evaluation",
+   "week": 85,
+   "type": "class",
+   "sourcePage": 96,
+   "title": "Classification — Teaching a Machine to Predict Categories",
+   "objective": "Train a decision-tree classifier to predict categories and read what it learned.",
+   "whyItMatters": "Classification drives spam filters, screening tools, recommendations and fraud alerts.",
+   "concepts": [
+    "Classification: predicting a category",
+    "Decision trees: questions that split the data",
+    "Depth and complexity",
+    "Feature importance",
+    "Multi-class problems",
+    "Predicting a single new example"
+   ],
+   "guidedPractice": [
+    "Build a small decision tree on paper for a pass/fail dataset",
+    "Train DecisionTreeClassifier and print feature importances",
+    "Predict 3 new students and justify the results"
+   ],
+   "liveCoding": {
+    "problem": "Build a Student Performance Predictor that classifies pass/fail from study time, attendance and practice.",
+    "steps": [
+     "Load and clean the dataset",
+     "Choose the features and label",
+     "Train and test a decision tree",
+     "Print the feature importances",
+     "Predict a new student's outcome"
+    ],
+    "expectedOutput": "A working classifier and a ranked list of the most influential features."
+   },
+   "assignment": "Train a classifier on another dataset and explain the top two features in plain language.",
+   "learningOutcome": "Students can train a classifier, interpret feature importance and make predictions."
+  },
+  {
+   "module": 4,
+   "month": 22,
+   "monthName": "Classification, Regression & Evaluation",
+   "week": 86,
+   "type": "class",
+   "sourcePage": 97,
+   "title": "Regression — Predicting Numbers with a Line of Best Fit",
+   "objective": "Use linear regression to predict numeric values and measure prediction error.",
+   "whyItMatters": "Regression predicts prices, demand and scores; error measures tell you whether to trust it.",
+   "concepts": [
+    "Regression: predicting numbers",
+    "Line of best fit: y = m·x + c",
+    "Residuals: prediction error",
+    "Mean absolute error (MAE)",
+    "Predicting with one and several features",
+    "Extrapolation risk: predicting beyond known data"
+   ],
+   "guidedPractice": [
+    "Fit a line by eye on a scatter plot and estimate m and c",
+    "Train LinearRegression on a simple dataset",
+    "Compute MAE for 5 predictions by hand"
+   ],
+   "liveCoding": {
+    "problem": "Build a House/Price Prediction Demo that predicts price from area and rooms using sample data.",
+    "steps": [
+     "Load the dataset and plot area vs price",
+     "Split the data into train and test",
+     "Fit LinearRegression",
+     "Predict on the test data and compute MAE",
+     "Plot the line against the data"
+    ],
+    "expectedOutput": "A regression line and an error value students can interpret."
+   },
+   "assignment": "Predict a numeric outcome from your own data (for example marks from study hours) and explain the error in plain words.",
+   "learningOutcome": "Students can train a regression model, measure error and explain its limits."
+  },
+  {
+   "module": 4,
+   "month": 22,
+   "monthName": "Classification, Regression & Evaluation",
+   "week": 87,
+   "type": "class",
+   "sourcePage": 98,
+   "title": "Evaluating Models — Accuracy, Confusion Matrix, Precision and Recall",
+   "objective": "Evaluate classifiers using accuracy, a confusion matrix, precision and recall.",
+   "whyItMatters": "Accuracy alone can mislead; the right metric depends on which mistakes cost more.",
+   "concepts": [
+    "Accuracy and when it misleads (imbalanced data)",
+    "Confusion matrix: TP, FP, TN, FN",
+    "Precision: how many predicted positives were right",
+    "Recall: how many actual positives were found",
+    "The trade-off between precision and recall",
+    "Choosing a metric for a real scenario"
+   ],
+   "guidedPractice": [
+    "Fill in a confusion matrix from 20 predictions",
+    "Calculate precision and recall by hand",
+    "Decide which metric matters for spam, health screening and school alerts"
+   ],
+   "liveCoding": {
+    "problem": "Evaluate the Message Classifier: confusion matrix, precision and recall, and explain where it fails.",
+    "steps": [
+     "Train the classifier on labelled messages",
+     "Predict on the test set",
+     "Print the confusion matrix",
+     "Compute accuracy, precision and recall",
+     "Write one paragraph on which errors matter most"
+    ],
+    "expectedOutput": "A metric report with an interpretation, not just numbers."
+   },
+   "assignment": "Create a dataset where 95% of examples are one class and show why accuracy is misleading.",
+   "learningOutcome": "Students can compute and interpret classification metrics and choose one to fit a real problem."
+  },
+  {
+   "module": 4,
+   "month": 22,
+   "monthName": "Classification, Regression & Evaluation",
+   "week": 88,
+   "type": "class",
+   "sourcePage": 99,
+   "title": "Overfitting and Feature Engineering — Improving Models Honestly",
+   "objective": "Recognise overfitting and improve a model by creating and selecting better features.",
+   "whyItMatters": "A model that memorises the training data fails in real use; better features often help more than complex models.",
+   "concepts": [
+    "Overfitting vs underfitting",
+    "Comparing training and test scores",
+    "Controlling complexity (e.g., tree depth)",
+    "Feature engineering: creating useful features",
+    "Feature scaling and encoding categories",
+    "Avoiding data leakage"
+   ],
+   "guidedPractice": [
+    "Train trees of depth 1, 3, 10 and 30 and plot train vs test accuracy",
+    "Create a new feature (e.g., study hours per subject) and retest",
+    "Identify data leakage in 3 example setups"
+   ],
+   "liveCoding": {
+    "problem": "Improve the Student Performance Predictor by tuning depth and engineering two new features.",
+    "steps": [
+     "Record baseline train and test scores",
+     "Vary max_depth and plot both scores",
+     "Add two engineered features",
+     "Retrain and compare on the test set",
+     "Write which changes helped and why"
+    ],
+    "expectedOutput": "A before/after table showing an honest improvement on test data."
+   },
+   "assignment": "Improve one of your earlier models and document the experiments in a table.",
+   "learningOutcome": "Students can detect overfitting, engineer features and improve models without leaking test data."
+  },
+  {
+   "module": 4,
+   "month": 23,
+   "monthName": "AI Application Development",
+   "week": 89,
+   "type": "class",
+   "sourcePage": 100,
+   "title": "From Notebook to Application — Saving Models and Predicting on New Input",
+   "objective": "Save a trained model, load it in a separate program and build a reliable prediction function.",
+   "whyItMatters": "A model only becomes useful when other programs can use it for new inputs.",
+   "concepts": [
+    "Saving and loading models with joblib",
+    "Preprocessing must match training",
+    "A predict() function: input → validation → model → output",
+    "Returning probabilities and confidence",
+    "Handling unexpected inputs",
+    "Model versioning: which data, features and settings?"
+   ],
+   "guidedPractice": [
+    "Save and reload a trained model and check the predictions are identical",
+    "Write predict() with validated inputs",
+    "Show a confidence message next to a prediction"
+   ],
+   "liveCoding": {
+    "problem": "Turn the Student Performance Predictor into a Python module and command-line app that predicts for new students.",
+    "steps": [
+     "Save the model and the feature list",
+     "Create predictor.py with load_model() and predict()",
+     "Validate inputs before prediction",
+     "Show the prediction with its probability",
+     "Test with valid and invalid inputs"
+    ],
+    "expectedOutput": "A command-line tool that gives predictions for new inputs."
+   },
+   "assignment": "Build a CLI predictor for another model and document the required inputs and limitations.",
+   "learningOutcome": "Students can package a trained model and use it safely in a separate program."
+  },
+  {
+   "module": 4,
+   "month": 23,
+   "monthName": "AI Application Development",
+   "week": 90,
+   "type": "class",
+   "sourcePage": 101,
+   "title": "AI-Powered Web Apps — Serving Predictions and Using AI Services Responsibly",
+   "objective": "Expose a model through a small Python API, connect a web form and understand how hosted AI services are used safely.",
+   "whyItMatters": "Combining a model, an API and a friendly interface is how AI features reach users.",
+   "concepts": [
+    "Model API: POST /predict with JSON",
+    "Front-end form → API → result card",
+    "Loading, error and uncertainty messages",
+    "Hosted AI services: prompts, keys and usage limits",
+    "Keeping API keys on the server only",
+    "Human oversight and disclaimers for AI output"
+   ],
+   "guidedPractice": [
+    "Build a /predict route that returns JSON",
+    "Connect a web form to the route and display the result",
+    "Write a prompt for an AI study helper and list its risks"
+   ],
+   "liveCoding": {
+    "problem": "Build a web interface for your predictor with form input, a result card and clear error messages.",
+    "steps": [
+     "Create the Flask /predict route using your saved model",
+     "Build the form and result card in HTML/CSS",
+     "Send the input with fetch and show the result",
+     "Handle invalid input and server errors",
+     "Add a note explaining the model's limits"
+    ],
+    "expectedOutput": "A working AI-powered web page that returns predictions."
+   },
+   "assignment": "Add a 'why this result?' panel showing the top features behind each prediction.",
+   "learningOutcome": "Students can connect a model to a web interface and design honest, user-friendly AI features."
+  },
+  {
+   "module": 4,
+   "month": 23,
+   "monthName": "AI Application Development",
+   "week": 91,
+   "type": "project",
+   "sourcePage": 102,
+   "title": "Capstone Stages 1–2 — Problem Identification and User Research",
+   "projectGoal": "Choose a real problem worth solving with an AI or data-driven product and understand who it is for.",
+   "improve": "Refine the problem statement after feedback from your mentor and peers.",
+   "present": "Pitch the problem in 90 seconds: who, what pain, and why it matters.",
+   "learningOutcome": "Students learn to identify a real problem, define users and success criteria and check feasibility before building.",
+   "plan": [
+    "Brainstorm 5 problems from school, home or community",
+    "Pick one using impact, data availability and feasibility",
+    "Write a problem statement and a success measure"
+   ],
+   "testDebug": [
+    "Test the idea: is the problem real and specific?",
+    "Check that AI or ML is actually needed",
+    "Review privacy and fairness risks with your checklist"
+   ],
+   "build": [
+    "Interview or survey 3–5 potential users",
+    "Summarise needs, pain points and constraints",
+    "Check what data could be used, and whether it is ethical to use",
+    "Write a one-page problem definition"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 23,
+   "monthName": "AI Application Development",
+   "week": 92,
+   "type": "project",
+   "sourcePage": 103,
+   "title": "Capstone Stages 3–4 — Requirements, Feature Planning and Product Design",
+   "projectGoal": "Turn the chosen problem into a clear requirements list and a system design for the product.",
+   "improve": "Simplify the plan: cut features that cannot be finished well.",
+   "present": "Present the design and get one round of peer feedback.",
+   "learningOutcome": "Students can translate a problem into requirements, a system design and a realistic plan.",
+   "plan": [
+    "Write must-have, should-have and later features",
+    "Define success metrics (e.g., target accuracy, usability goals)",
+    "List the data needed and how it will be collected"
+   ],
+   "testDebug": [
+    "Walk through the design with a peer acting as the user",
+    "Check that every requirement is testable",
+    "Identify the 3 biggest risks and how to reduce them"
+   ],
+   "build": [
+    "Draw the system diagram: data → model → API → interface",
+    "Wireframe the main screens and user flow",
+    "Choose tools, folder structure and repository",
+    "Create a project plan with milestones"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 24,
+   "monthName": "Capstone Innovation Project",
+   "week": 93,
+   "type": "project",
+   "sourcePage": 104,
+   "title": "Capstone Stages 5–6 — Data Preparation and Core Implementation",
+   "projectGoal": "Prepare the dataset and build the working core of the product.",
+   "improve": "Fix the biggest data or logic issue found so far.",
+   "present": "Show the data summary and the first working core.",
+   "learningOutcome": "Students prepare real data and build the core of a working product with version control.",
+   "plan": [
+    "Confirm the dataset source, columns and label",
+    "Plan the cleaning steps and evaluation metric",
+    "Break the implementation into tasks for the week"
+   ],
+   "testDebug": [
+    "Check data quality: missing, duplicate, biased",
+    "Test core functions with normal and edge cases",
+    "Record baseline results"
+   ],
+   "build": [
+    "Load, clean and document the data",
+    "Create the notebook or module for the core logic",
+    "Build the first working version of the main feature",
+    "Commit work with clear messages"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 24,
+   "monthName": "Capstone Innovation Project",
+   "week": 94,
+   "type": "project",
+   "sourcePage": 105,
+   "title": "Capstone Stages 7–8 — AI/ML Integration and Application Interface",
+   "projectGoal": "Train and evaluate the model, then integrate it into an application with a clear interface.",
+   "improve": "Add an explanation or confidence display to each prediction.",
+   "present": "Demonstrate end to end: input → prediction → result.",
+   "learningOutcome": "Students integrate a trained model into a working application and connect it to a user interface.",
+   "plan": [
+    "Choose the model type and evaluation metric",
+    "Decide how predictions will be shown to users",
+    "Plan the API and interface connection"
+   ],
+   "testDebug": [
+    "Test predictions on new examples",
+    "Test invalid inputs and error handling",
+    "Compare results with your baseline"
+   ],
+   "build": [
+    "Train and evaluate the model",
+    "Save the model and create the prediction function",
+    "Build the API route and the interface",
+    "Connect the interface to the model"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 24,
+   "monthName": "Capstone Innovation Project",
+   "week": 95,
+   "type": "project",
+   "sourcePage": 106,
+   "title": "Capstone Stages 9–10 — Testing, Debugging and Improvement",
+   "projectGoal": "Test the product with real users, fix problems and improve the model and experience.",
+   "improve": "Implement the single change that most improves user experience or model reliability.",
+   "present": "Present your before/after evidence and what you learned.",
+   "learningOutcome": "Students test with real users, debug and improve a product using evidence.",
+   "plan": [
+    "Write a test plan: functionality, model, usability",
+    "Recruit 3 testers",
+    "List the metrics to compare before and after"
+   ],
+   "testDebug": [
+    "Retest all main scenarios",
+    "Check for overfitting with a held-out test set",
+    "Check the product against your fairness and privacy checklist"
+   ],
+   "build": [
+    "Run user tests and record issues",
+    "Fix priority bugs",
+    "Improve the model (features, parameters, data)",
+    "Polish the interface and error messages"
+   ]
+  },
+  {
+   "module": 4,
+   "month": 24,
+   "monthName": "Capstone Innovation Project",
+   "week": 96,
+   "type": "project",
+   "sourcePage": 107,
+   "title": "Capstone Stages 11–12 — Documentation and Demo Day",
+   "projectGoal": "Finalise documentation and present the completed capstone project at Demo Day.",
+   "improve": "Incorporate final peer feedback into the presentation.",
+   "present": "Demo Day: 5-minute demo, explanation of the model and Q&A.",
+   "learningOutcome": "Students complete, document and present a substantial AI-based capstone project and reflect on their learning.",
+   "plan": [
+    "Prepare the README, model notes and user guide",
+    "Draft a demo script and slides",
+    "Rehearse with a peer and time the talk"
+   ],
+   "testDebug": [
+    "Run the demo from a clean setup",
+    "Prepare for likely questions",
+    "Check that every claim matches the evidence"
+   ],
+   "build": [
+    "Finish the README with setup, usage and limits",
+    "Add a responsible-AI statement",
+    "Record a backup demo screenshot or video",
+    "Tag a final Git release"
+   ]
+  }
+ ]
+}

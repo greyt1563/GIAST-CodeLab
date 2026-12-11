@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fixes:
+    1. Closed the <nav> element.
+    2. <h4> after <h1> skipped levels: it is now <h2>.
+    3. <b> and <p> were closed in the wrong order (bad nesting).
+    4. The image had no alt text.
+    5. <li> items must be inside a <ul> or <ol>.
+    6. Two sections had id="about": ids must be unique, so the second is "join"
+       (the nav link #join now works).
+    7. The label was not connected to its input: added for="name".
+    8. The footer's <p> was never closed.
+  -->
+  <header>
+    <h1>Coding Club</h1>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#join">Join</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About us</h2>
+      <p>We meet every <b>Friday after school</b>.</p>
+      <img src="club.svg" alt="Coding Club logo" width="200" height="80">
+      <ul>
+        <li>Python</li>
+        <li>Web design</li>
+      </ul>
+    </section>
+
+    <section id="join">
+      <h2>Join the club</h2>
+      <form>
+        <label for="name">Name</label>
+        <input id="name" name="name" required>
+        <button type="submit">Join</button>
+      </form>
+    </section>
+  </main>
+  <footer><p>Coding Club 2026</p></footer>
+</body>
+</html>

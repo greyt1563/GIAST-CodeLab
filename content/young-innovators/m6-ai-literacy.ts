@@ -1,0 +1,480 @@
+import type { LessonContent } from '../../src/courses/types';
+import { bug, checklist, match, mc, q, quiz, sort, tf } from '../helpers';
+
+const NO_EXTERNAL_AI =
+  'Google Teachable Machine and other online AI tools are not used. GIAST CodeLab runs a small, transparent classifier inside the browser on preloaded example data. No camera, no uploads, no external AI service.';
+const NO_CANVA = 'Canva is not used; posters and plans are made with the built-in planner and checklist tools.';
+
+/** Young Innovators Module 6: AI Literacy & Responsible Computing (Weeks 44–50). Source: Young Innovators PDF pages 62–68. */
+export const lessons: LessonContent[] = [
+  {
+    week: 44,
+    platform: 'ai-literacy',
+    activityLabel: 'Categorisation (AI vs rule-based) + in-browser classifier + find the error',
+    adaptation: NO_EXTERNAL_AI,
+    explain: [
+      'Artificial Intelligence (AI) is a computer system that finds patterns in data and uses them to make predictions. There is no tiny brain inside the tablet: just maths and lots of examples.',
+      'Rule-based programs follow rules that a person wrote: "if the fruit is red and round, it is an apple." They do exactly what they are told, every time.',
+      'Machine learning programs learn their own rules from examples. Show them many labelled apples and bananas and they work out which features matter.',
+      'Not everything automatic is AI. A microwave timer is automation: it follows a fixed rule. A spam filter that learns from millions of emails is AI.',
+    ],
+    vocab: {
+      'Artificial Intelligence (AI)': 'Computer systems that find patterns in data to make predictions or decisions.',
+      'Machine Learning': 'A way for computers to learn rules from examples instead of being told the rules.',
+      Prediction: 'A best guess about something, based on patterns.',
+      'Rule-Based': 'A program that follows rules written by a person ("if this, do that").',
+      Automation: 'A machine doing a job automatically, by following fixed steps.',
+    },
+    guided: {
+      intro: 'Two ways to recognise an apple.',
+      steps: [
+        'Rule-based: "if colour = red AND shape = round → apple". Quick to write, but a green apple breaks it.',
+        'Machine learning: show the computer many labelled examples of apples and bananas.',
+        'The computer measures features (colour, length, curve) and finds the pattern by itself.',
+        'Try both below: first train the classifier, then test it on new fruit.',
+      ],
+    },
+    handsOn: {
+      intro: 'Train a fruit classifier: choose training examples, press Train, then test it on fruit it has never seen.',
+      activity: {
+        type: 'classifier',
+        dataset: 'fruit',
+        title: 'Fruit classifier',
+        prompt: 'Add examples to the training set, press Train, then test. Watch the confidence score.',
+        questions: [
+          q('What did the classifier need before it could make predictions?', ['Labelled examples', 'An internet connection', 'A camera'], 0),
+          q('If you only train it on red apples, a green apple might be…', ['misclassified', 'always correct', 'deleted'], 0),
+        ],
+      },
+    },
+    challenge: {
+      task: 'Sort 8 real technologies into "rule-based automation" or "AI that learns from data", and be ready to explain why.',
+      criteria: ['All 8 sorted.', 'I can give a reason for each.', 'I can explain the difference in one sentence.'],
+      activity: sort('Automation or AI?', 'Sort each technology.', ['Rule-based automation', 'AI (learns from data)'], [
+        ['Calculator', 0, 'It follows fixed maths rules.'],
+        ['Microwave timer', 0, 'It counts down by a fixed rule.'],
+        ['Email spam filter', 1, 'It learns from millions of labelled emails.'],
+        ['Face unlock on a phone', 1, 'It learned to recognise faces from examples.'],
+        ['Traffic light on a fixed timer', 0],
+        ['Video recommendations', 1, 'It predicts what you will like from viewing patterns.'],
+        ['Automatic door with a motion sensor', 0],
+        ['Voice assistant understanding speech', 1],
+      ]),
+    },
+    debug: {
+      intro: 'A rule-based apple detector fails on real apples.',
+      activity: bug(
+        'The green apple problem',
+        'Which rule causes green apples and sliced apples to be rejected?',
+        ['if shape = round', '    and colour = red', '    then say "apple"', 'else say "not an apple"'],
+        1,
+        ['The colour rule is too strict: apples can be red, green or yellow', 'The "say" block is wrong', 'The else branch is missing'],
+        'Rigid rules break on edge cases. A green apple is still an apple. Machine learning copes better when its examples include many kinds of apple.',
+      ),
+    },
+    check: quiz([
+      q('What does AI use to make predictions?', ['Patterns in data', 'Magic', 'A tiny brain'], 0),
+      q('A calculator is…', ['rule-based automation', 'machine learning', 'a robot'], 0),
+      q('Machine learning means…', ['learning rules from examples', 'writing every rule by hand', 'never making mistakes'], 0),
+    ]),
+    expected: 'A trained in-browser fruit classifier, tested on new examples, and a sorted list of 8 technologies with reasons.',
+  },
+  {
+    week: 45,
+    platform: 'ai-literacy',
+    activityLabel: 'Rule builder (decision tree) + classifier + find the error',
+    adaptation: 'The Scratch Creature Identifier is optional; the decision-tree builder runs in the browser.',
+    explain: [
+      'A feature is something you can observe or measure: number of legs, fur or no fur, can it fly?',
+      'Classification means putting things into categories by checking their features.',
+      'A decision tree asks one yes/no question at a time. Each answer leads to the next question until you reach a category.',
+      'Computers turn features into numbers: a feature vector. A cat could be [legs 4, fur 1, wings 0, meat-eater 1].',
+    ],
+    vocab: {
+      Feature: 'A property you can observe or measure, like size or colour.',
+      Classification: 'Sorting things into categories using their features.',
+      Category: 'A group that things can belong to.',
+      'Feature Vector': 'A list of numbers that describes one thing’s features.',
+      Extraction: 'Picking out the useful features from raw information.',
+    },
+    guided: {
+      intro: 'A feature matrix for four animals.',
+      steps: [
+        'Rows: eagle, dog, shark, frog. Columns: legs, fur, wings, lives in water.',
+        'Fill each cell with yes/no or a number.',
+        'Look for one feature that splits the group in two. "Has wings?" separates the eagle.',
+        'Keep asking questions until each animal is alone: that is your decision tree.',
+      ],
+    },
+    handsOn: {
+      intro: 'Alien Sorter: choose a feature question and see how well it splits the alien creatures into their two planets.',
+      activity: {
+        type: 'rule-builder',
+        title: 'Alien sorter',
+        prompt: 'Pick the feature that best separates Planet Zog aliens from Planet Blip aliens. Then test your rule.',
+        labels: ['Planet Zog', 'Planet Blip'],
+        features: ['has antennae', 'is green', 'has three eyes', 'can float'],
+        items: [
+          { name: 'Zib', emoji: '👽', features: { 'has antennae': true, 'is green': true, 'has three eyes': true, 'can float': false }, label: 'Planet Zog' },
+          { name: 'Quorp', emoji: '👾', features: { 'has antennae': true, 'is green': false, 'has three eyes': true, 'can float': true }, label: 'Planet Zog' },
+          { name: 'Mib', emoji: '🐙', features: { 'has antennae': false, 'is green': true, 'has three eyes': true, 'can float': false }, label: 'Planet Zog' },
+          { name: 'Yaz', emoji: '🦑', features: { 'has antennae': true, 'is green': true, 'has three eyes': true, 'can float': true }, label: 'Planet Zog' },
+          { name: 'Plip', emoji: '🐸', features: { 'has antennae': true, 'is green': true, 'has three eyes': false, 'can float': false }, label: 'Planet Blip' },
+          { name: 'Wob', emoji: '🐡', features: { 'has antennae': false, 'is green': false, 'has three eyes': false, 'can float': true }, label: 'Planet Blip' },
+          { name: 'Fen', emoji: '🦎', features: { 'has antennae': false, 'is green': true, 'has three eyes': false, 'can float': true }, label: 'Planet Blip' },
+          { name: 'Dax', emoji: '🐞', features: { 'has antennae': true, 'is green': false, 'has three eyes': false, 'can float': false }, label: 'Planet Blip' },
+        ],
+      },
+    },
+    challenge: {
+      task: 'Build an animal identifier with the classifier: train it on animals, then try to fool it. Optionally, build a Scratch "Creature Identifier" that asks 3 yes/no questions.',
+      criteria: ['My classifier gets most test animals right.', 'I found one animal that fools it.', 'I can explain which features it relies on.'],
+      activity: {
+        type: 'classifier',
+        dataset: 'animals',
+        title: 'Animal identifier',
+        prompt: 'Train on the labelled animals, then test. Is the dolphin right? Try switching features on and off, and adding the whale and the seal to the training set.',
+        questions: [
+          q('Why might a dolphin be classified as a fish?', ['It shares features like fins and living in water', 'Dolphins are fish', 'The computer is broken'], 0),
+          q('The classifier calls the dolphin a fish. What fixes it?', ['Add sea mammals (whale, seal) to the training examples', 'Use fewer examples', 'Switch off every feature'], 0, 'With examples of mammals that live in water, the "breathes air" feature finally matters.'),
+        ],
+      },
+    },
+    debug: {
+      intro: 'A creature identifier says a dolphin is a shark.',
+      activity: bug(
+        'Dolphin or shark?',
+        'Which question in the tree is not enough on its own?',
+        ['Q1: Does it live in water? yes → go to Q2', 'Q2: Does it have fins? yes → "shark"', 'Q2: no → "octopus"'],
+        1,
+        ['Add another question before "shark", such as "Does it breathe air?" (yes → dolphin)', 'Delete Q1', 'Answer "octopus" for everything'],
+        'Dolphins and sharks share two features. A feature that differs (breathing air, being a mammal) separates them.',
+      ),
+    },
+    check: quiz([
+      q('A feature is…', ['a property you can observe or measure', 'a category', 'a computer'], 0),
+      q('A good decision-tree question…', ['splits the group into two useful parts', 'has no answer', 'is the same for every item'], 0),
+      q('[4, 1, 0] could be a…', ['feature vector', 'password', 'sound'], 0),
+    ]),
+    expected: 'A working feature rule that sorts the aliens, plus an animal classifier you tested and tried to fool.',
+  },
+  {
+    week: 46,
+    platform: 'ai-literacy',
+    activityLabel: 'Biased-dataset classifier experiment + true/false + checklist audit',
+    adaptation: NO_EXTERNAL_AI,
+    explain: [
+      'An AI is only as good as its training data. If the examples are few, unbalanced or all the same, the AI learns a skewed picture of the world.',
+      'Bias means the system is unfair to some groups: it works well for some and badly for others.',
+      'Representation means every kind of thing the AI will meet appears in its training data.',
+      'Fixing bias usually means collecting more diverse examples and then testing the system on every group, not just the average.',
+    ],
+    vocab: {
+      'Training Data': 'The labelled examples an AI learns from.',
+      Bias: 'When a system is unfair because of skewed data or design.',
+      Fairness: 'Working equally well for everyone.',
+      Representation: 'Including every kind of example in the data.',
+      Dataset: 'A collection of data examples.',
+      Skew: 'When data leans too much towards one kind of example.',
+    },
+    guided: {
+      intro: 'The orange-cat problem.',
+      steps: [
+        'Train a "cat or dog" model where every cat example is orange.',
+        'Test it with a black cat: it says "dog".',
+        'Why? The model learned "orange = cat" instead of real cat features.',
+        'Add black, white and tabby cats to the training data and test again.',
+      ],
+    },
+    handsOn: {
+      intro: 'Bias Detector Experiment: first train on the unbalanced dataset, then the diverse one, and compare accuracy for every group.',
+      activity: {
+        type: 'classifier',
+        dataset: 'pets-biased',
+        title: 'Bias detector',
+        prompt: 'Train with Dataset A (unbalanced). Test. Then switch to Dataset B (diverse), train again and compare the accuracy table.',
+        questions: [
+          q('Which dataset gave fairer results across all pet colours?', ['Dataset B (diverse)', 'Dataset A (unbalanced)', 'They were the same'], 0),
+          q('What caused the mistakes with Dataset A?', ['Some kinds of pets were missing from the training data', 'The computer was too slow', 'The labels were in the wrong language'], 0),
+        ],
+      },
+    },
+    challenge: {
+      task: 'Audit a pretend automatic "team picker" that was trained only on last year’s team. Use the checklist to find hidden bias and write a fix plan.',
+      criteria: ['I found at least two sources of bias.', 'My fix plan adds more representative data.', 'I said how I would test fairness.'],
+      activity: checklist('Fairness audit', 'Tick each question once you have checked it for the team picker.', [
+        'Who is in the training data? Who is missing?',
+        'Is any group much bigger than the others?',
+        'Were the past decisions (labels) themselves fair?',
+        'Did we test accuracy separately for each group?',
+        'Can a person check and override the decision?',
+        'Fix plan: what new, more diverse examples will we add?',
+      ]),
+    },
+    debug: {
+      intro: 'Retrain a flawed model until it works for every group.',
+      activity: tf('Retraining choices', 'Will each action reduce the bias? True or false.', [
+        ['Add photos of black, white and tabby cats to the cat examples.', true, 'More representative data helps.'],
+        ['Add 100 more orange cats.', false, 'That makes the skew worse.'],
+        ['Test accuracy for each colour separately.', true, 'Average accuracy can hide unfairness.'],
+        ['Remove the black-cat test so the score looks better.', false, 'Hiding failures does not fix them.'],
+        ['Include cats photographed indoors and outdoors.', true],
+      ]),
+    },
+    check: quiz([
+      q('Training data is…', ['the examples an AI learns from', 'the AI’s answer', 'a type of computer'], 0),
+      q('An AI trained mostly on one group will often…', ['work worse for other groups', 'work perfectly for everyone', 'refuse to run'], 0),
+      q('A good way to reduce bias is…', ['more diverse, representative data and testing every group', 'less data', 'ignoring mistakes'], 0),
+    ]),
+    expected: 'An accuracy comparison between an unbalanced and a diverse dataset, and a fairness audit with a fix plan.',
+  },
+  {
+    week: 47,
+    platform: 'ai-literacy',
+    activityLabel: 'Fact-check true/false with reference card + MCQ + find the error',
+    adaptation: 'The "AI-generated" texts are pre-written practice examples inside the app. No AI tool is called.',
+    explain: [
+      'AI text tools predict likely words. They can sound very confident and still be wrong.',
+      'A hallucination is when an AI makes up something false and presents it as true.',
+      'Human-in-the-loop means a person checks AI output before trusting or sharing it.',
+      'Fact-check using trusted sources: encyclopedias, museum and science agency websites, and your teacher.',
+    ],
+    vocab: {
+      Hallucination: 'When an AI confidently states something false or made up.',
+      'Fact-Check': 'Checking a claim against a trusted source.',
+      Verification: 'Proving that something is true.',
+      'Human-in-the-Loop': 'A person checks and approves what the computer produces.',
+      'Trustworthy Source': 'A reliable place to check facts, such as a science museum or encyclopedia.',
+    },
+    guided: {
+      intro: 'Checking a paragraph about space.',
+      steps: [
+        'Read the paragraph slowly. Underline every claim (a sentence that could be true or false).',
+        'Check each claim on the reference card.',
+        'Mark: ✓ verified, ✗ false, ? cannot check yet.',
+        'Never share a ? or ✗ claim as fact.',
+      ],
+    },
+    handsOn: {
+      intro: 'Fact-Checker Detective: this practice paragraph was written to look like AI output. Use the reference card to check each claim.',
+      activity: tf(
+        'Space fact sheet',
+        'Read each claim from the "AI fact sheet". Check it against the reference card. Is it true or false?',
+        [
+          ['Mars is often called the Red Planet.', true, 'Reference card: Mars is the Red Planet (iron-rich dust).'],
+          ['The Moon makes its own light.', false, 'Reference card: the Moon reflects sunlight.'],
+          ['Jupiter is the largest planet in our Solar System.', true],
+          ['The Sun is a planet.', false, 'Reference card: the Sun is a star.'],
+          ['Earth takes about 365 days to go around the Sun.', true],
+          ['There are 12 planets in our Solar System.', false, 'Reference card: there are 8 planets.'],
+        ],
+        [
+          'Reference card (checked facts):',
+          'Our Solar System has 8 planets.',
+          'The Sun is a star.',
+          'Jupiter is the largest planet.',
+          'Mars is called the Red Planet because of iron-rich dust.',
+          'The Moon does not make light; it reflects light from the Sun.',
+          'Earth orbits the Sun in about 365¼ days.',
+        ],
+      ),
+    },
+    challenge: {
+      task: 'Make a "Fact-Checking Guide for Kids": 4 questions to ask before trusting or sharing computer-generated text.',
+      criteria: ['4 clear questions.', 'At least one names a trusted source.', 'Written so a younger student can follow it.'],
+      activity: { type: 'planner', title: 'My fact-checking guide', prompt: 'Write your 4 questions.', fields: [{ label: 'Question 1', hint: 'e.g. Who made this, a person or a computer?' }, { label: 'Question 2', hint: 'e.g. Can I find it in a trusted source?' }, { label: 'Question 3', hint: 'e.g. Does it sound too surprising to be true?' }, { label: 'Question 4', hint: 'e.g. Did I ask a teacher or parent?' }] },
+    },
+    debug: {
+      intro: 'A computer-generated summary confuses correlation with causation.',
+      activity: bug(
+        'Ice cream and sunburn',
+        'Find the sentence with the faulty reasoning.',
+        ['Fact: ice cream sales go up in summer.', 'Fact: sunburns go up in summer.', 'Conclusion: eating ice cream causes sunburn.'],
+        2,
+        ['Both rise because of hot, sunny weather; one does not cause the other', 'Ice cream sales go down in summer', 'Sunburns only happen in winter'],
+        'Two things happening together (correlation) does not prove one causes the other (causation). A hidden cause, sunny weather, explains both.',
+      ),
+    },
+    check: quiz([
+      q('An AI hallucination is…', ['a confident but false answer', 'a dream', 'a correct answer'], 0),
+      q('Before sharing an AI answer you should…', ['check it with a trusted source', 'share it right away', 'add more emojis'], 0),
+      q('Human-in-the-loop means…', ['a person checks the computer’s output', 'the computer checks itself', 'no one checks'], 0),
+    ]),
+    expected: 'A fact-checked practice fact sheet and a 4-question fact-checking guide.',
+  },
+  {
+    week: 48,
+    platform: 'ai-literacy',
+    activityLabel: 'Privacy categorisation + privacy court MCQ + redaction find-the-error',
+    adaptation: 'Privacy scenarios use made-up example people. The app never asks students for real personal information.',
+    explain: [
+      'Personally Identifiable Information (PII) is anything that can identify you or find you: full name, home address, phone number, school name, birthday, passwords, photos showing where you live.',
+      'Your digital footprint is the trail of everything you post, like, search and share. It can last a very long time.',
+      'Apps ask for permissions (camera, contacts, location). Only allow what the app really needs. A torch app does not need your contacts!',
+      'Golden rule: if you are unsure, do not share. Ask a trusted adult.',
+    ],
+    vocab: {
+      Privacy: 'Keeping your personal information safe and under your control.',
+      'Personally Identifiable Information (PII)': 'Information that can identify or locate you.',
+      'Digital Footprint': 'The trail of information you leave online.',
+      Permission: 'What an app is allowed to access on your device.',
+      'Cyber Safety': 'Staying safe and smart online.',
+    },
+    guided: {
+      intro: 'Reading an app install screen.',
+      steps: [
+        'A simple torch app asks for: camera flash, contacts, GPS location, microphone.',
+        'Camera flash: needed to make light. OK.',
+        'Contacts, GPS, microphone: not needed for a torch. Red flag!',
+        'Decision: do not install, or deny the extra permissions, and tell an adult.',
+      ],
+    },
+    handsOn: {
+      intro: 'Green Safe or Red Hazard? Sort each piece of information.',
+      activity: sort('Safe to share?', 'Sort each item.', ['Green: usually OK to share', 'Red: private (PII)'], [
+        ['Your favourite colour', 0],
+        ['Your home address', 1, 'It shows where you live.'],
+        ['Your password', 1, 'Never share passwords, except with a parent.'],
+        ['A gaming nickname that is not your real name', 0],
+        ['Your full date of birth', 1],
+        ['Your opinion about a book', 0],
+        ['A photo of you in your school uniform', 1, 'The uniform shows which school you go to.'],
+        ['Your phone number', 1],
+      ]),
+    },
+    challenge: {
+      task: 'Design your "Cyber Defense Shield": your 5 golden rules for protecting your personal information.',
+      criteria: ['5 rules.', 'Each rule is a clear action.', 'At least one rule is about app permissions or passwords.'],
+      activity: { type: 'planner', title: 'My Cyber Defense Shield', prompt: 'Write your 5 golden rules.', fields: [1, 2, 3, 4, 5].map((n) => ({ label: `Rule ${n}`, hint: n === 1 ? 'e.g. I never share my home address online.' : 'Start with "I will…" or "I never…"' })) },
+    },
+    debug: {
+      intro: 'Privacy Court and redaction: decide each case, then find the dangerous detail.',
+      activity: mc('Privacy Court', 'You are the judge. Choose the safest decision.', [
+        q('A quiz website asks for your full name and birthday to tell you your "superhero name".', ['Do not enter it; it is a common trick to collect PII', 'Enter it, it is just for fun', 'Enter your friend’s details instead'], 0),
+        q('Choosing a gaming handle:', ['RocketTurtle42', 'Priya_Sharma_Class4B', 'LivesOn12MapleStreet'], 0, 'Handles should not reveal your real name, school or address.'),
+        q('Sample post: "Home alone at 14 Lake Road till 6! Call me 98765…" Which part is most dangerous?', ['The address, the phone number and saying you are home alone', 'The word "home"', 'The exclamation mark'], 0),
+        q('A drawing app wants your location.', ['Deny: a drawing app does not need location', 'Allow everything', 'Uninstall your browser'], 0),
+      ]),
+    },
+    check: quiz([
+      q('Which is PII?', ['Your home address', 'Your favourite animal', 'The weather'], 0),
+      q('A digital footprint is…', ['the trail you leave online', 'a shoe size', 'a type of virus'], 0),
+      q('Strong passphrase example:', ['TurtleRocketWafflePencil!', '123456', 'password'], 0),
+    ]),
+    expected: 'A sorted list of safe vs private information, decided privacy cases and your 5-rule Cyber Defense Shield.',
+  },
+  {
+    week: 49,
+    platform: 'ai-literacy',
+    activityLabel: 'Kind-feedback matching + attribution find-the-error + planner',
+    adaptation: NO_CANVA,
+    explain: [
+      'Digital citizenship means using technology kindly, safely and responsibly.',
+      'Words on a screen can hurt as much as spoken words. Before you post, ask: is it true, is it kind, is it helpful?',
+      'Copyright protects people’s creative work. When you remix a project, music or drawing, you must give attribution: say who made it and where it came from.',
+      'Helpful feedback is specific and suggests an improvement: "Adding contrast would make the text easier to read."',
+    ],
+    vocab: {
+      Citizenship: 'Being a responsible member of a community, including online.',
+      Empathy: 'Understanding how someone else feels.',
+      Copyright: 'The legal right of creators to control their work.',
+      Attribution: 'Giving credit to the person who made something.',
+      Remix: 'A new version made from someone else’s work.',
+      'Code of Conduct': 'Agreed rules for how a group behaves.',
+    },
+    guided: {
+      intro: 'Crediting a remix properly.',
+      steps: [
+        'Open your project notes (in Scratch: "Notes and Credits").',
+        'Write: "Remixed from [project name] by [creator]".',
+        'List any music, sprites or code you used and who made them.',
+        'Say what you changed: "I added levels and a new character."',
+      ],
+    },
+    handsOn: {
+      intro: 'Constructive Critique Workshop: match each harsh comment with a helpful rewrite.',
+      activity: match('From harsh to helpful', 'Match each harsh comment to a kind, useful version.', [
+        ['"Your game is ugly."', '"Brighter colours on the player would make it stand out."'],
+        ['"This is too hard, it’s rubbish."', '"Level 1 was tricky; maybe start the enemies slower?"'],
+        ['"I can’t read anything."', '"Bigger text with more contrast would be easier to read."'],
+        ['"Boring."', '"Adding a sound when you score could make it more exciting!"'],
+      ], 'Harsh', 'Helpful'),
+    },
+    challenge: {
+      task: 'Plan a "Responsible Digital Citizen" poster (or write it in the planner) covering kindness, attribution and balance.',
+      criteria: ['Covers kindness, attribution and screen-time balance.', 'Has at least one example for each.', 'Could be shown to a younger class.'],
+      activity: { type: 'planner', title: 'Responsible Digital Citizen poster', prompt: 'Plan each section of your poster.', fields: [{ label: 'Title', hint: 'e.g. Be a Super Digital Citizen' }, { label: 'Kindness', hint: 'One rule and one example', long: true }, { label: 'Attribution', hint: 'How to credit creators', long: true }, { label: 'Balance', hint: 'Healthy screen-time habits', long: true }] },
+    },
+    debug: {
+      intro: 'A remixed Scratch project has missing credits.',
+      activity: bug(
+        'Missing credits',
+        'Which line of the project notes breaks the attribution rule?',
+        ['Title: Space Dodge Remix', 'Remixed from "Space Dodge" by user starcoder7', 'Music: "Galaxy Loop" (I found it online)', 'My changes: added 3 levels and a shield power-up'],
+        2,
+        ['Name the music’s creator and where it came from, e.g. "Galaxy Loop by A. Rivera, Scratch sound library"', 'Delete the title', 'Remove "My changes"'],
+        '"I found it online" does not credit anyone. Name the creator and the source.',
+      ),
+    },
+    check: quiz([
+      q('Attribution means…', ['giving credit to the creator', 'deleting a project', 'copying without asking'], 0),
+      q('Helpful feedback is…', ['specific and suggests an improvement', 'short and rude', 'only praise'], 0),
+      q('Before posting, ask: is it…', ['true, kind and helpful?', 'long?', 'popular?'], 0),
+    ]),
+    expected: 'Five rewritten helpful comments, a fixed credits list and a planned Responsible Digital Citizen poster.',
+  },
+  {
+    week: 50,
+    platform: 'ai-literacy',
+    activityLabel: 'Empathy-map planner + accessibility find-the-error + idea organiser',
+    explain: [
+      'Technology for good means using computing to solve real problems for real people and places.',
+      'Stakeholders are everyone affected by a solution: the user, their family, teachers, the environment.',
+      'An empathy map helps you understand a user: what do they say, think, do and feel?',
+      'Accessibility means designing so everyone can use your idea, including people who cannot see, hear or move easily.',
+    ],
+    vocab: {
+      'Social Good': 'Helping people, communities or the planet.',
+      'Empathy Map': 'A chart of what a user says, thinks, does and feels.',
+      Stakeholder: 'Anyone affected by a project.',
+      Accessibility: 'Making something usable by everyone, including people with disabilities.',
+      'Innovation Blueprint': 'A plan that explains a new invention: problem, user, solution and impact.',
+    },
+    guided: {
+      intro: 'Three youth-built ideas.',
+      steps: [
+        'An ocean clean-up tracker: who uses it, and what problem does it solve?',
+        'A reminder app for elderly neighbours: what must it do to be easy to use?',
+        'A reading helper for dyslexic students: which features help most?',
+        'For each: name the user, the problem, and how we would know it helped.',
+      ],
+    },
+    handsOn: {
+      intro: 'Stakeholder Empathy Map: choose one community member and fill in the map.',
+      activity: { type: 'planner', title: 'Empathy map', prompt: 'Choose a user, e.g. a visually impaired student or an animal shelter worker.', fields: [{ label: 'User', hint: 'Who are they?' }, { label: 'Says', hint: 'Something they might say about the problem' }, { label: 'Thinks', hint: 'What worries them?' }, { label: 'Does', hint: 'What do they do today?' }, { label: 'Feels', hint: 'How do they feel?' }, { label: 'Needs', hint: 'What do they really need?', long: true }] },
+    },
+    challenge: {
+      task: 'Choose an authentic community problem and develop a "Technology for Good" invention blueprint: problem, user, code helper and impact.',
+      criteria: ['Real problem and real user.', 'At least 3 ideas compared.', 'Impact and accessibility considered.'],
+      activity: { type: 'idea-organiser', title: 'Tech for Good blueprint', prompt: 'Write at least 3 solution ideas and score them.', minIdeas: 3, criteria: ['Helps the user', 'Accessible to everyone', 'We can build it'] },
+    },
+    debug: {
+      intro: 'An invention concept has an accidental barrier.',
+      activity: bug(
+        'Hidden barrier',
+        'The "Bus Alert" helps students know when the school bus arrives. Which feature excludes some users?',
+        ['Shows the bus on a map', 'Plays a beep when the bus is 2 minutes away (no other alert)', 'Large text with high contrast', 'Works on a shared classroom tablet'],
+        1,
+        ['Add a visual flash and a vibration as well as the beep', 'Make the beep louder', 'Remove the map'],
+        'Relying only on sound leaves out deaf or hard-of-hearing students. Offer more than one way to get the alert.',
+      ),
+    },
+    check: quiz([
+      q('A stakeholder is…', ['anyone affected by the project', 'only the coder', 'a type of steak'], 0),
+      q('Accessible design…', ['works for people with different abilities', 'only works with a mouse', 'uses tiny text'], 0),
+      q('An empathy map records what the user…', ['says, thinks, does and feels', 'eats', 'buys'], 0),
+    ]),
+    extension: 'Link your blueprint to one United Nations Sustainable Development Goal (for example Clean Water, Good Health, or Life on Land) and explain the connection.',
+    expected: 'An empathy map for a real user and a Technology for Good blueprint with three compared ideas.',
+  },
+];

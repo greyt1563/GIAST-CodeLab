@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner: Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Study Planner</h1>
+    <button type="button">+ Add</button>
+  </header>
+  <main>
+    <section aria-labelledby="next-h">
+      <h2 id="next-h">Next up</h2>
+      <ul class="list">
+        <li><span class="grow">Maths worksheet</span><span class="muted">due Fri</span></li>
+        <li><span class="grow">Science notes</span><span class="muted">due Mon</span></li>
+      </ul>
+      <p class="card muted" hidden>No tasks yet: add your first one with “+ Add”.</p>
+    </section>
+    <section class="card" aria-labelledby="subj-h">
+      <h2 id="subj-h">Subjects</h2>
+      <p>Maths 2 · Science 1</p>
+    </section>
+  </main>
+</body>
+</html>

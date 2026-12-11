@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; background: #1d2433; display: flex; justify-content: center; padding: 24px; margin: 0; }
+.calc { background: #2c3446; padding: 16px; border-radius: 16px; width: min(100%, 300px); }
+#display { display: block; background: #e8ecf4; color: #1d2433; font-size: 2rem; text-align: right; padding: 8px 12px; border-radius: 8px; min-height: 2.6rem; overflow-x: auto; }
+.keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
+button { font: inherit; font-size: 1.3rem; padding: 12px 0; border: 0; border-radius: 10px; background: #e8ecf4; cursor: pointer; }
+button:focus-visible { outline: 3px solid #ffd166; }
+.op { background: #b9a5ff; }
+.eq { background: #7bd389; }
+.clear { grid-column: span 4; background: #ff9b8f; }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add habit (redesigned)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Problems fixed:
+       1 hierarchy: one short, large heading   2 low contrast text (#bbb on white) → dark text
+       3 tiny text and 1px tap targets → 16px text, 44px buttons   4 spans → real <button>s (keyboard)
+       5 20 colour choices → 6 swatches (Hick's law)   6 no feedback → success / error message
+       7 "delete everything" beside Save → removed from this screen   8 labels connected to inputs -->
+  <main class="screen">
+    <h1>New habit</h1>
+    <form id="habit-form" novalidate>
+      <label for="name">Habit name</label>
+      <input id="name" maxlength="40" placeholder="e.g. Read 20 minutes" aria-describedby="msg">
+      <fieldset>
+        <legend>Colour</legend>
+        <div class="swatches">
+          <label><input type="radio" name="colour" value="#c62828" checked> Red</label>
+          <label><input type="radio" name="colour" value="#ef6c00"> Orange</label>
+          <label><input type="radio" name="colour" value="#2e7d32"> Green</label>
+          <label><input type="radio" name="colour" value="#00838f"> Teal</label>
+          <label><input type="radio" name="colour" value="#1565c0"> Blue</label>
+          <label><input type="radio" name="colour" value="#6a1b9a"> Purple</label>
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button type="submit" class="primary">Save habit</button>
+        <button type="reset" class="secondary">Cancel</button>
+      </div>
+      <p id="msg" role="status"></p>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

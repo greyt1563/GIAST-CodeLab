@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My capstone app</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 id="app-title">My capstone app</h1>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#predict" aria-current="page">Predict</a>
+      <a href="#history">History</a>
+      <a href="#about">About the model</a>
+    </nav>
+  </header>
+  <main>
+    <section id="view-predict">
+      <p id="question" class="muted"></p>
+      <form id="predict-form" class="card form-grid" novalidate></form>
+      <p id="error" class="error" role="alert" hidden></p>
+      <section id="result" class="card result" hidden aria-live="polite"></section>
+    </section>
+    <section id="view-history" hidden>
+      <h2>History</h2>
+      <p class="muted">Saved in this browser only. Nothing is uploaded.</p>
+      <ul id="history-list" class="list"></ul>
+      <button type="button" class="secondary" id="clear-history">Clear history</button>
+    </section>
+    <section id="view-about" hidden>
+      <h2>About the model</h2>
+      <div id="model-card" class="card"></div>
+    </section>
+  </main>
+  <script src="model.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

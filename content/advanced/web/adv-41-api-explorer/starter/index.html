@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>API explorer</h1>
+    <p class="note">🧪 Practice data from CodeLab's <strong>mock API</strong> (not a real service). The request and status appear in the Console.</p>
+    <form id="form">
+      <label for="endpoint">Endpoint</label>
+      <select id="endpoint">
+        <option value="/posts/1">GET /posts/1</option>
+        <option value="/users">GET /users</option>
+        <option value="/weather?city=Paris">GET /weather?city=Paris</option>
+        <option value="/countries/KE">GET /countries/KE</option>
+        <option value="/posts/999">GET /posts/999 (does not exist)</option>
+        <option value="/error">GET /error (server problem)</option>
+      </select>
+      <button type="submit">Send request</button>
+    </form>
+    <p id="status"></p>
+    <pre id="json"></pre>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

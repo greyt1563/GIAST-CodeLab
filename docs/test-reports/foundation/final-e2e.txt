@@ -1,0 +1,60 @@
+
+Running 50 tests using 2 workers
+
+[1/50] tests\e2e\foundation.spec.ts:27:1 › there are 64 Foundation lesson routes
+[2/50] tests\e2e\activities.spec.ts:4:1 › grid rover (LB Week 2): solve the puzzle and see progress saved after reload
+[3/50] tests\e2e\foundation.spec.ts:33:3 › all 64 Foundation lessons render with a session plan, deep link and refresh (part 1/2)
+[4/50] tests\e2e\activities.spec.ts:17:1 › multiple choice check saves the answer across reloads
+[5/50] tests\e2e\activities.spec.ts:26:1 › simulation draws on the canvas and responds to Start
+[6/50] tests\e2e\activities.spec.ts:39:1 › Python lessons still offer the optional Colab notebook download
+[7/50] tests\e2e\activities.spec.ts:46:1 › keyboard: skip link moves focus to main content
+[8/50] tests\e2e\activities.spec.ts:55:1 › no requests leave the site (no analytics, fonts or CDNs) on main pages
+[9/50] tests\e2e\foundation.spec.ts:33:3 › all 64 Foundation lessons render with a session plan, deep link and refresh (part 2/2)
+[10/50] tests\e2e\foundation.spec.ts:53:1 › course → grade → month → lesson navigation
+[11/50] tests\e2e\foundation.spec.ts:68:1 › Week 6: input() asks questions and the answers reach the program
+[12/50] tests\e2e\perf.spec.ts:5:1 › Python Lab first-load and restart time
+[13/50] tests\e2e\foundation.spec.ts:84:1 › input() also works in replay mode (no SharedArrayBuffer)
+tests\e2e\perf.spec.ts:5:1 › Python Lab first-load and restart time
+{"coldMs":5121,"restartMs":7578,"total":15479504}
+
+[14/50] tests\e2e\python.spec.ts:35:3 › Python Lab › runs real Python and draws with turtle; no student code leaves the browser
+[15/50] tests\e2e\foundation.spec.ts:102:1 › the page is cross-origin isolated so input() can use the fast shared mode
+[16/50] tests\e2e\foundation.spec.ts:107:1 › CodeLab Browser GUI: a Tkinter-style form works and unsupported options give a clear error
+[17/50] tests\e2e\python.spec.ts:55:3 › Python Lab › shows tracebacks with line numbers and child-friendly help
+[18/50] tests\e2e\foundation.spec.ts:131:1 › Week 53: Snake is playable with the keyboard, pauses, ends at the wall and restarts
+[19/50] tests\e2e\python.spec.ts:73:3 › Python Lab › timeout stops an infinite loop, then a fresh Python works (recovery)
+[20/50] tests\e2e\foundation.spec.ts:186:1 › Week 62: JPG → PNG converts locally with no upload
+[21/50] tests\e2e\foundation.spec.ts:205:1 › Week 63: the cartoonifier makes a PNG on this device
+[22/50] tests\e2e\foundation.spec.ts:214:1 › Week 64: the duplicate finder reports duplicates and never deletes
+[23/50] tests\e2e\foundation.spec.ts:233:1 › Week 61: the internet check only asks this same website, and practice mode is labelled as simulated
+[24/50] tests\e2e\foundation.spec.ts:248:1 › Week 35: the Git simulation commits and pushes locally
+[25/50] tests\e2e\responsive.spec.ts:11:5 › phone viewport › home shows the GIAST logo and fits the screen
+[26/50] tests\e2e\responsive.spec.ts:21:5 › phone viewport › Python Lab runs and draws
+[27/50] tests\e2e\python.spec.ts:87:3 › Python Lab › Stop ends a running program immediately; output floods are cut
+[28/50] tests\e2e\responsive.spec.ts:11:5 › tablet viewport › home shows the GIAST logo and fits the screen
+[29/50] tests\e2e\responsive.spec.ts:21:5 › tablet viewport › Python Lab runs and draws
+[30/50] tests\e2e\routes.spec.ts:4:1 › there are 172 lesson URLs (39 Logic Bloom + 69 Young Innovators + 64 Foundation)
+[31/50] tests\e2e\routes.spec.ts:11:1 › every lesson URL returns 200 on a direct request (deep link)
+[32/50] tests\e2e\routes.spec.ts:19:1 › static pages and an unknown URL
+[33/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 1/4)
+[34/50] tests\e2e\python.spec.ts:103:3 › Python Lab › autosaves, restores after reload, resets to starter, exports and imports .py
+[35/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 2/4)
+[36/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 3/4)
+[37/50] tests\e2e\python.spec.ts:145:3 › Python Lab › Ctrl+Enter runs only from inside the editor; Tab indents inside the editor
+[38/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 58 loads its own starter, runs it and draws
+[39/50] tests\e2e\routes.spec.ts:27:3 › all lessons render with their title and no errors (part 4/4)
+[40/50] tests\e2e\routes.spec.ts:42:1 › in-app navigation: course → module → lesson → next → back to module
+[41/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 59 loads its own starter, runs it and draws
+[42/50] tests\e2e\routes.spec.ts:54:1 › notebook downloads are served for Weeks 58-63
+[43/50] tests\e2e\routes.spec.ts:65:1 › licence files and the AGPL source archive are served
+[44/50] tests\e2e\scratch.spec.ts:25:1 › Scratch workflow: starter, run/stop, autosave, restore, export, import, delete
+[45/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 60 loads its own starter, runs it and draws
+[46/50] tests\e2e\scratch.spec.ts:114:1 › every starter project loads in the real Scratch VM, runs and re-exports
+[47/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 61 loads its own starter, runs it and draws
+[48/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 62 loads its own starter, runs it and draws
+[49/50] tests\e2e\python.spec.ts:170:5 › Python lessons (Young Innovators Weeks 58-63) › Week 63 loads its own starter, runs it and draws
+[50/50] tests\e2e\python.spec.ts:184:3 › Python lessons (Young Innovators Weeks 58-63) › Scratch-only lessons do not load the Python runtime
+  Slow test file: tests\e2e\python.spec.ts (6.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  50 passed (8.3m)
+EXIT=0

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saved study tasks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Study tasks (saved)</h1></header>
+  <main>
+    <form id="add" class="row card">
+      <label>Task <input id="task" maxlength="60" required></label>
+      <button type="submit">Add</button>
+    </form>
+    <ul id="list" class="list"></ul>
+    <section class="card" aria-labelledby="backup-h">
+      <h2 id="backup-h">Backup</h2>
+      <div class="row">
+        <button type="button" id="export">Export JSON</button>
+        <button type="button" id="import" class="secondary">Import JSON</button>
+        <button type="button" id="break" class="secondary">Simulate corrupted save</button>
+      </div>
+      <label>Backup text <textarea id="backup" rows="6" spellcheck="false"></textarea></label>
+      <p id="msg" role="status"></p>
+    </section>
+  </main>
+  <script src="storage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

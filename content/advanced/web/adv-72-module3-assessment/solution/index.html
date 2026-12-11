@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 3 assessment: class supplies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Class supplies</h1></header>
+  <main>
+    <form id="add" class="row card" novalidate>
+      <label>Item <input id="name" maxlength="40"></label>
+      <button type="submit" id="add-btn">Add</button>
+    </form>
+    <label><input type="checkbox" id="hide-done"> Hide packed items</label>
+    <p id="msg" role="status"></p>
+    <ul id="items" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

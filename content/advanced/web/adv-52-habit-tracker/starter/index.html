@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Habit Tracker</h1>
+    <button type="button" id="sample" class="secondary">Load a sample week</button>
+  </header>
+  <main>
+    <form id="add" class="row card" novalidate>
+      <label>New habit <input id="habit-name" maxlength="40"></label>
+      <button type="submit">Add</button>
+      <p id="add-error" class="error" role="alert"></p>
+    </form>
+    <section class="card" aria-labelledby="week-h">
+      <h2 id="week-h">This week</h2>
+      <p id="week-text"></p>
+      <div class="bar" aria-hidden="true"><span id="week-bar" style="width: 0%"></span></div>
+    </section>
+    <ul id="habit-list" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

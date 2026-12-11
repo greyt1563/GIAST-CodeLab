@@ -1,0 +1,23 @@
+PRODUCT SPRINT 1: BRIEF (example: Reading Log)
+
+Product name: Reading Log
+Problem statement: Students aged 13–14 forget what they have read and how much, so they cannot see progress
+                   towards the school reading challenge.
+Target user: a Year 8/9 student doing a reading challenge, mostly on a phone.
+MVP features (ranked):
+  1. Add a book (title, pages, status: reading / finished)
+  2. Mark a book finished
+  3. See total pages read and books finished
+  4. Filter: all / reading / finished
+Later (sprint 2): a reading goal with a progress bar, export/import, dark mode, rating.
+Screens and user flow: one screen: add form → list (filter tabs) → summary at the top.
+Data model: { "id": 3, "title": "Holes", "pages": 233, "status": "finished", "added": "2026-03-02" }
+Architecture: state {version, books, filter} → render(); load/save with a version; validate() before add.
+Test plan:
+  1. Add "Wonder", 315 → appears as reading        6. Pages 0 or -5 → error
+  2. Empty title → error                            7. Same title twice (any capitals) → error
+  3. Pages "abc" → error                            8. Finish a book → totals update
+  4. Filter finished → only finished books          9. ▶ Run again → data still there (saved)
+  5. 📱 375 → no sideways scrolling                 10. Keyboard only → every action works
+Commit plan: "Add book form with validation" · "Render list and summary" · "Finish and filter" · "Save to localStorage"
+Peer feedback: "I didn't notice the filter buttons" → made the active filter coloured (aria-pressed).

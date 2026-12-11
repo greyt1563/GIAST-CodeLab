@@ -1,0 +1,11 @@
+PRODUCT SPRINT 2: TEST, IMPROVE AND POLISH   (this starter is the Reading Log from Sprint 1;
+use YOUR OWN product from Sprint 1 if you have it: ⬇ Download it there and "Open files…" here)
+
+1. Feedback I received (top 3):
+2. Improvements I chose for this sprint (and why):
+3. Extra feature that makes it noticeably more useful:
+4. Updated test plan results (phone AND desktop):
+5. Bugs found → fixed (critical first):
+6. Refactoring done:
+7. README updated?        Deployed front-end link:
+8. 3-minute demo plan: problem (30 s) · solution (30 s) · live use (90 s) · lessons learned (30 s)

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkpoint 3: club page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- DEBUGGING TASK (3 bugs):
+       A. The page has no styling at all. Why? (Look at the <link> and the file tabs.)
+       B. On a phone (📱 375) the page scrolls sideways. Find the CSS that causes it.
+       C. The "Top 3" list in the console is wrong. Fix the JavaScript logic.
+  -->
+  <header class="bar">
+    <strong>Coding Club</strong>
+    <nav><a href="#members">Members</a> <a href="#join">Join</a></nav>
+  </header>
+  <main>
+    <section id="members">
+      <h1>Members</h1>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="join">
+      <h2>Join</h2>
+      <form>
+        <label for="name">First name</label>
+        <input id="name" name="name" required>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+        <button type="submit">Join</button>
+      </form>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

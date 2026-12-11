@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>REST lifecycle</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>REST: one note’s life</h1></header>
+  <main>
+    <p>This page sends real fetch requests to CodeLab’s practice REST API (mock data, inside the sandbox):
+      <code>https://api.example.com/notes</code>. Watch the Console and the table below.</p>
+    <div class="row">
+      <button type="button" id="run">Run the lifecycle</button>
+      <button type="button" id="reset" class="secondary">Reset practice data</button>
+    </div>
+    <table class="card" id="log-table">
+      <caption>Requests sent</caption>
+      <thead><tr><th scope="col">Method</th><th scope="col">URL</th><th scope="col">Status</th><th scope="col">Result</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding club sign-up</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <!-- TESTING TASK: do NOT read script.js first. Follow TESTPLAN.txt, run every scenario,
+       record PASS/FAIL, and write a bug report (steps, expected, actual) for each failure.
+       Then fix the top 3 bugs and run the whole plan again (regression test). -->
+  <header class="top"><h1>Coding club sign-up</h1></header>
+  <main>
+    <form id="join" class="row card" novalidate>
+      <label>First name <input id="name" maxlength="60"></label>
+      <label>Age <input id="age" type="number" min="11" max="16"></label>
+      <button type="submit">Join</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <label>Sort <select id="sort"><option value="name">Name</option><option value="age">Age (youngest first)</option></select></label>
+    <p id="count" role="status"></p>
+    <ul id="members" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

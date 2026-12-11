@@ -1,0 +1,43 @@
+{
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "ColabTurtlePlus": "2.2.1",
+    "nbclient": "0.11.0",
+    "nbformat": "5.11.1",
+    "ipykernel": "7.4.0",
+    "where": "local Jupyter kernel (NOT Google Colab)"
+  },
+  "results": {
+    "yi-58-meet-python.ipynb": {
+      "ok": true,
+      "svgCells": 5,
+      "problems": []
+    },
+    "yi-59-shapes-and-angles.ipynb": {
+      "ok": true,
+      "svgCells": 5,
+      "problems": []
+    },
+    "yi-60-reusable-functions.ipynb": {
+      "ok": true,
+      "svgCells": 4,
+      "problems": []
+    },
+    "yi-61-parameters-and-spirals.ipynb": {
+      "ok": true,
+      "svgCells": 5,
+      "problems": []
+    },
+    "yi-62-python-mini-challenge.ipynb": {
+      "ok": true,
+      "svgCells": 5,
+      "problems": []
+    },
+    "yi-63-creative-gallery.ipynb": {
+      "ok": true,
+      "svgCells": 3,
+      "problems": []
+    }
+  }
+}

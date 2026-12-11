@@ -1,0 +1,15 @@
+HABIT TRACKER: ARCHITECTURE
+
+Data the app stores:   a list of habits: { id, name, created }
+Actions users can take: add a habit (later: complete, delete)
+
+Layers
+  DATA       storage.js  loadHabits(), saveHabits(habits)       only file that touches localStorage
+  LOGIC      habits.js   createHabit(name), addHabit(habits, name)   no DOM code, easy to test
+  INTERFACE  ui.js       renderHabits(listEl, habits)            only file that creates elements
+  CONNECT    main.js     listens for events and calls the others
+
+Data flow
+  user submits form → main.js → habits.addHabit() → storage.saveHabits() → ui.renderHabits()
+
+YOUR TASK: draw this flow as boxes and arrows, then fill in every TODO so the flow works.

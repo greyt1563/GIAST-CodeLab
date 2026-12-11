@@ -1,0 +1,5 @@
+
+> giast-codelab@1.0.0 typecheck
+> tsc --noEmit -p tsconfig.json
+
+typecheck exit 0

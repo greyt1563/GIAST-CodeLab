@@ -1,0 +1,9 @@
+body { font-family: system-ui, sans-serif; background: #f4f6fb; margin: 0; }
+main { max-width: 520px; margin: 24px auto; background: #fff; padding: 20px 24px; border-radius: 12px; }
+form { display: grid; gap: 6px; }
+label, legend { font-weight: 600; margin-top: 8px; }
+input, select, button { font: inherit; padding: 6px 8px; border: 1px solid #99a; border-radius: 6px; }
+input:invalid:not(:placeholder-shown), input:user-invalid { border-color: #c62828; }
+fieldset { border: 1px solid #ccd; border-radius: 8px; }
+button { margin-top: 12px; background: #3949ab; color: #fff; border: 0; cursor: pointer; }
+.choice { font-weight: 400; display: flex; gap: 6px; align-items: center; }

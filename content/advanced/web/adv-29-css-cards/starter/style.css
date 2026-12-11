@@ -1,0 +1,44 @@
+/* Week 29: CSS fundamentals.
+   1. Colour palette in CSS variables (:root). Use them with var(--name). */
+:root {
+  --brand: #3949ab;
+  --text: #1d2433;
+  --bg: #f4f6fb;
+  /* YOUR TURN: add --card (white) and --accent (any colour with good contrast) */
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.site-header {
+  background: var(--brand);
+  color: white;
+  padding: 24px;
+}
+
+/* 2. The box model: content + padding + border + margin.
+   This card is 300px wide + 2 × 20px padding + 2 × 4px border = 348px.
+   YOUR TURN: add box-sizing: border-box; and work out the new total width. */
+.card {
+  width: 300px;
+  padding: 20px;
+  border: 4px solid var(--brand);
+  margin: 16px;
+  background: white;
+}
+
+/* 3. Specificity: which colour does the featured card's heading get, and why?
+   (element < class < id). Predict, then check with Inspect. */
+h2 { color: green; }
+.card h2 { color: var(--brand); }
+#featured h2 { color: crimson; }
+
+/* YOUR TURN
+   4. Style .button: padding, a rounded border-radius, no underline, the brand colour.
+   5. Add a visible focus style: .button:focus-visible { outline: 3px solid ...; }
+*/

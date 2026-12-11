@@ -1,0 +1,5 @@
+body { font-family: system-ui, sans-serif; background: #eef0f7; display: flex; justify-content: center; padding: 32px 12px; margin: 0; }
+.card { background: white; color: #1d2433; border-radius: 16px; padding: 20px 28px; width: min(100%, 360px); box-shadow: 0 6px 20px rgb(0 0 0 / 0.08); }
+.card.dark { background: #1d2433; color: #e8ecf4; }
+.highlight { background: #fff3c4; color: #1d2433; }
+button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 2px solid #5b3cc4; background: none; color: inherit; cursor: pointer; }

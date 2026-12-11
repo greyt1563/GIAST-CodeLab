@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pass Predictor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Pass Predictor</h1>
+    <label><input type="checkbox" id="server-off"> Switch the server off</label>
+  </header>
+  <main>
+    <p class="card note">
+      A learning project. This model was trained on 48 <strong>invented</strong> students and was right for
+      8 of 12 test students (67%). It knows nothing about you. Never use it to make real decisions about people.
+    </p>
+    <form id="predict-form" class="card form-grid" novalidate>
+      <label>Study hours per week <input id="study_hours" inputmode="decimal" placeholder="e.g. 4.5"></label>
+      <label>Attendance (%) <input id="attendance" inputmode="numeric" placeholder="0–100"></label>
+      <label>Practice quizzes (0–10) <input id="practice" inputmode="numeric" placeholder="0–10"></label>
+      <button type="submit" id="go">Predict</button>
+    </form>
+    <p id="status" class="muted" role="status" aria-live="polite"></p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <section id="result" class="card result" hidden aria-live="polite"></section>
+  </main>
+  <!-- model.js is the model you saved in Week 89; server.js plays the part of the Python /predict API. -->
+  <script src="model.js"></script>
+  <script src="server.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

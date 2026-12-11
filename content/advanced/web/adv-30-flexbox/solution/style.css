@@ -1,0 +1,37 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f4f6fb; color: #1d2433; }
+a { color: inherit; }
+
+.nav-bar {
+  background: #1d2433;
+  color: white;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between; /* main axis: left and right ends */
+  align-items: center;            /* cross axis: vertically centred */
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.logo { font-weight: 800; text-decoration: none; }
+nav { display: flex; gap: 4px; }
+nav a { text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+nav a:hover, nav a:focus-visible { background: #3949ab; }
+
+main { padding: 0 20px 20px; }
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.card { background: white; border-radius: 12px; padding: 12px 16px; flex: 1 1 200px; }
+
+.login-area {
+  height: 220px;
+  background: #e8eaf6;
+  margin-top: 20px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.login-box { background: white; padding: 20px 32px; border-radius: 12px; font-weight: 700; }

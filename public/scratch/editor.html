@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GIAST CodeLab Scratch editor</title>
+  <!-- Scratch resolves some media (block icons, extension assets) relative to the page, so the
+       document base is the copied GUI folder. -->
+  <base href="gui/" />
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="../editor.css" />
+</head>
+<body>
+  <div id="giast-scratch-loading" role="status">Loading the Scratch editor…</div>
+  <div id="giast-scratch-root"></div>
+  <!-- Sets window.GIAST_SCRATCH_PUBLIC_PATH (kept in a file so the CSP needs no inline scripts). -->
+  <script src="../public-path.js"></script>
+  <script src="../config.js"></script>
+  <script src="./scratch-gui-standalone.js"></script>
+  <script src="../editor-host.js"></script>
+</body>
+</html>

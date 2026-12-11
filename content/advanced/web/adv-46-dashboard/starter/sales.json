@@ -1,0 +1,11 @@
+[
+  { "month": "Jan", "category": "Books", "amount": 420 },
+  { "month": "Jan", "category": "Games", "amount": 610 },
+  { "month": "Jan", "category": "Music", "amount": 230 },
+  { "month": "Feb", "category": "Books", "amount": 380 },
+  { "month": "Feb", "category": "Games", "amount": 720 },
+  { "month": "Feb", "category": "Music", "amount": 260 },
+  { "month": "Mar", "category": "Books", "amount": 510 },
+  { "month": "Mar", "category": "Games", "amount": 690 },
+  { "month": "Mar", "category": "Music", "amount": 300 }
+]

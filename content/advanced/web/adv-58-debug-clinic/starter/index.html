@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading tracker (buggy)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Reading tracker</h1></header>
+  <main>
+    <!-- DEBUG CLINIC: this app has 6 planted bugs. None of them shows an error in the Console:
+         you must TEST to find them. Trace the state on paper through 5 actions.
+         Hints: adding, totals, ticking, deleting, the counter text, the "Finished" filter. -->
+    <form id="add" class="row card">
+      <label>Book <input id="title" maxlength="60"></label>
+      <label>Pages <input id="pages" type="number" min="1"></label>
+      <button type="submit">Add</button>
+    </form>
+    <div class="row">
+      <button type="button" class="secondary" data-filter="all">All</button>
+      <button type="button" class="secondary" data-filter="finished">Finished</button>
+      <button type="button" class="secondary" data-filter="reading">Reading</button>
+    </div>
+    <p id="summary" role="status"></p>
+    <ul id="books" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+200 text/plain; charset=utf-8 /healthz
+200 text/html; charset=utf-8 /
+200 text/html; charset=utf-8 /courses/logic-bloom/modules/code-explorers/week-01
+200 text/html; charset=utf-8 /courses/young-innovators/modules/capstone-showcase/week-69
+200 text/html; charset=utf-8 /source
+200 text/html; charset=utf-8 /source/
+200 text/html; charset=utf-8 /no/such/page
+404 text/html; charset=utf-8 /assets/missing.js
+404 text/html; charset=utf-8 /.env
+404 text/html; charset=utf-8 /.git/config
+200 application/x-ipynb+json /notebooks/yi-58-meet-python.ipynb
+200 application/zip /source/giast-codelab-source.zip
+200 text/markdown /licenses/THIRD_PARTY_NOTICES.md
+200 application/javascript; charset=utf-8 /scratch/gui/scratch-gui-standalone.js
+200 application/x.scratch.sb3 /assets/starters/lb-07-meet-scratch.sb3
+container health: healthy
+image size: 280MB

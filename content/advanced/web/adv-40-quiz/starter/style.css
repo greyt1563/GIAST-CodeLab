@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; background: linear-gradient(135deg, #5b3cc4, #1f6feb); min-height: 100vh; margin: 0; display: flex; justify-content: center; align-items: flex-start; padding: 24px 12px; }
+.quiz { background: white; color: #1d2433; border-radius: 16px; padding: 20px 24px; width: min(100%, 520px); }
+.choices { display: grid; gap: 8px; margin: 12px 0; }
+.choices button, #start-btn, #next-btn, #again-btn { font: inherit; padding: 10px 12px; border-radius: 10px; border: 2px solid #c9cfe0; background: white; cursor: pointer; text-align: left; }
+.choices button.correct { background: #d8f5e0; border-color: #2e8540; }
+.choices button.wrong { background: #fde2df; border-color: #b3261e; }
+.progress { color: #4a5468; margin: 0; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }

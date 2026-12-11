@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Notes</h1></header>
+  <main>
+    <form id="editor" class="card" novalidate>
+      <input type="hidden" id="note-id">
+      <p><label>Title <input id="title" maxlength="80"></label></p>
+      <p><label>Note <textarea id="body" rows="4" maxlength="2000"></textarea></label></p>
+      <p><label>Tags (comma separated) <input id="tags" maxlength="80" placeholder="school, ideas"></label></p>
+      <div class="row">
+        <button type="submit" id="save">Save note</button>
+        <button type="button" id="new" class="secondary">New note</button>
+      </div>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <div class="row">
+      <label>Search <input id="search" type="search"></label>
+      <label>Sort
+        <select id="sort"><option value="updated">Recently edited</option><option value="title">Title A–Z</option></select>
+      </label>
+    </div>
+    <p id="count" class="muted" role="status"></p>
+    <ul id="notes" class="list"></ul>
+  </main>
+  <script src="notes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

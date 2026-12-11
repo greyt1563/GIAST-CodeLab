@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Expense Tracker</h1>
+    <button type="button" id="sample" class="secondary">Load sample month</button>
+  </header>
+  <main>
+    <form id="add" class="row card" novalidate>
+      <label>Amount ($) <input id="amount" inputmode="decimal"></label>
+      <label>Category
+        <select id="category"><option>Food</option><option>Transport</option><option>Fun</option><option>School</option></select>
+      </label>
+      <label>Date <input id="date" type="date"></label>
+      <button type="submit">Add</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <section class="card" aria-labelledby="sum-h">
+      <h2 id="sum-h">Summary</h2>
+      <p id="total"></p>
+      <div id="categories"></div>
+      <p id="budget-msg" role="status"></p>
+    </section>
+    <ul id="list" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

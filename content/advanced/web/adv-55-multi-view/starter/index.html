@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Planner shell</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>Study Planner</h1>
+    <nav class="tabs" aria-label="Main">
+      <a href="#/home">Home</a>
+      <a href="#/add">Add task</a>
+      <a href="#/stats">Stats</a>
+    </nav>
+  </header>
+  <main>
+    <section data-view="home" hidden>
+      <h2>Home</h2>
+      <ul id="task-list" class="list"></ul>
+    </section>
+    <section data-view="add" hidden>
+      <h2>Add task</h2>
+      <form id="add" class="row">
+        <label>Title <input id="title" maxlength="60" required></label>
+        <button type="submit">Add</button>
+      </form>
+    </section>
+    <section data-view="stats" hidden>
+      <h2>Stats</h2>
+      <p id="stats"></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

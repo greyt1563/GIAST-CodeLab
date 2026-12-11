@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop registration</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Robotics Workshop: registration</h1>
+    <!-- In the preview, submitted forms are not sent anywhere: the console lists the field names instead. -->
+    <form action="/register" method="post">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required>
+
+      <!-- YOUR TURN
+        1. Add an email field (type="email", required) with a matching <label for="...">.
+        2. Add an age field: type="number", min="11", max="16", required.
+        3. Add a <select> for the batch: Saturday morning / Saturday afternoon / Sunday.
+        4. Put two radio buttons (laptop: "I will bring one" / "I need to borrow one") in a <fieldset> with a <legend>.
+        5. Add a required consent checkbox: "A parent or guardian agrees to this registration".
+        6. Press Register with empty and wrong values. What does the browser say?
+      -->
+
+      <button type="submit">Register</button>
+    </form>
+  </main>
+</body>
+</html>

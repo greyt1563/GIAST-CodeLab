@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacts Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Contacts</h1></header>
+  <main>
+    <form id="contact-form" class="row card" novalidate>
+      <input type="hidden" id="edit-id">
+      <label>Name <input id="name" maxlength="50"></label>
+      <label>Phone <input id="phone" maxlength="20" inputmode="tel"></label>
+      <label>Email <input id="email" type="email" maxlength="80"></label>
+      <button type="submit" id="submit">Add contact</button>
+      <button type="button" id="cancel" class="secondary" hidden>Cancel edit</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <label>Search <input id="search" type="search" placeholder="Name, phone or email"></label>
+    <p id="count" class="muted" role="status"></p>
+    <ul id="contacts" class="list"></ul>
+  </main>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

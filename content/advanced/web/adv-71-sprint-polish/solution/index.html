@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading Log</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <h1>📚 Reading Log</h1>
+    <button type="button" id="theme" class="secondary" aria-pressed="false">🌙 Dark</button>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="goal-h">
+      <h2 id="goal-h">Reading goal</h2>
+      <p id="summary" role="status"></p>
+      <div class="bar" aria-hidden="true"><span id="goal-bar" style="width: 0%"></span></div>
+      <label>Goal (pages) <input id="goal" type="number" min="100" max="20000" step="100"></label>
+    </section>
+    <form id="add" class="row card" novalidate>
+      <label>Title <input id="title" maxlength="80"></label>
+      <label>Pages <input id="pages" type="number" min="1" max="5000" inputmode="numeric"></label>
+      <button type="submit">Add book</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <div id="filters" class="row" role="group" aria-label="Show"></div>
+    <ul id="list" class="list"></ul>
+    <details class="card">
+      <summary>Backup (export / import)</summary>
+      <div class="row"><button type="button" id="export">Export</button><button type="button" id="import" class="secondary">Import</button></div>
+      <label>Backup text <textarea id="backup" rows="5" spellcheck="false"></textarea></label>
+      <p id="backup-msg" role="status"></p>
+    </details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

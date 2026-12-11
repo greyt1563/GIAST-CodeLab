@@ -1,0 +1,5632 @@
+{
+ "generatedAt": "2026-12-11",
+ "scope": "Production npm dependencies from package-lock.json (devDependencies such as Vite, Vitest and Playwright are build tools and are not shipped).",
+ "total": 552,
+ "licenseCounts": {
+  "MIT": 422,
+  "Apache-2.0": 22,
+  "Apache 2.0": 1,
+  "MIT-0": 3,
+  "AGPL-3.0-only": 11,
+  "Apache-2.0 AND MIT": 1,
+  "BSD-3-Clause": 17,
+  "(MIT OR Apache-2.0)": 2,
+  "Apache License, Version 2.0": 1,
+  "ISC": 20,
+  "MIT (from licence file)": 1,
+  "UNKNOWN": 2,
+  "BSD": 3,
+  "BSD-2-Clause": 27,
+  "(MPL-2.0 OR Apache-2.0)": 1,
+  "CC0-1.0": 4,
+  "BlueOak-1.0.0": 6,
+  "(MIT OR GPL-3.0-or-later)": 1,
+  "(MIT AND Zlib)": 1,
+  "MPL-2.0": 1,
+  "Apache-2.0 (from licence file)": 1,
+  "CC-BY-3.0": 1,
+  "(Unlicense OR Apache-2.0)": 1,
+  "0BSD": 2
+ },
+ "agpl": [
+  {
+   "name": "@scratch/scratch-gui",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-gui/-/scratch-gui-16.0.1.tgz"
+  },
+  {
+   "name": "@scratch/scratch-paint",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-paint/-/scratch-paint-16.0.1.tgz"
+  },
+  {
+   "name": "@scratch/scratch-render",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-render/-/scratch-render-16.0.1.tgz"
+  },
+  {
+   "name": "@scratch/scratch-storage",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-storage/-/scratch-storage-16.0.1.tgz"
+  },
+  {
+   "name": "@scratch/scratch-svg-renderer",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-svg-renderer/-/scratch-svg-renderer-16.0.1.tgz"
+  },
+  {
+   "name": "@scratch/scratch-vm",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-vm/-/scratch-vm-16.0.1.tgz"
+  },
+  {
+   "name": "@scratch/task-herder",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@scratch/task-herder/-/task-herder-16.0.1.tgz"
+  },
+  {
+   "name": "scratch-audio",
+   "version": "2.0.276",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-audio",
+   "tarball": "https://registry.npmjs.org/scratch-audio/-/scratch-audio-2.0.276.tgz"
+  },
+  {
+   "name": "scratch-l10n",
+   "version": "6.2.20",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-l10n",
+   "tarball": "https://registry.npmjs.org/scratch-l10n/-/scratch-l10n-6.2.20.tgz"
+  },
+  {
+   "name": "scratch-parser",
+   "version": "6.0.1",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-parser",
+   "tarball": "https://registry.npmjs.org/scratch-parser/-/scratch-parser-6.0.1.tgz"
+  },
+  {
+   "name": "scratch-sb1-converter",
+   "version": "2.0.286",
+   "license": "AGPL-3.0-only",
+   "repository": "https://github.com/scratchfoundation/scratch-sb1-converter",
+   "tarball": "https://registry.npmjs.org/scratch-sb1-converter/-/scratch-sb1-converter-2.0.286.tgz"
+  }
+ ],
+ "packages": [
+  {
+   "name": "@acemir/cssom",
+   "version": "0.9.33",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/acemir/CSSOM",
+   "tarball": "https://registry.npmjs.org/@acemir/cssom/-/cssom-0.9.33.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@asamuzakjp/css-color",
+   "version": "3.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/asamuzaK/cssColor",
+   "tarball": "https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-3.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@asamuzakjp/css-color",
+   "version": "5.1.11",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/asamuzaK/cssColor",
+   "tarball": "https://registry.npmjs.org/@asamuzakjp/css-color/-/css-color-5.1.11.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@asamuzakjp/dom-selector",
+   "version": "6.8.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/asamuzaK/domSelector",
+   "tarball": "https://registry.npmjs.org/@asamuzakjp/dom-selector/-/dom-selector-6.8.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@asamuzakjp/generational-cache",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/asamuzaK/generationalCache",
+   "tarball": "https://registry.npmjs.org/@asamuzakjp/generational-cache/-/generational-cache-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@asamuzakjp/nwsapi",
+   "version": "2.3.9",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/dperini/nwsapi",
+   "tarball": "https://registry.npmjs.org/@asamuzakjp/nwsapi/-/nwsapi-2.3.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@babel/runtime",
+   "version": "7.29.17",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/babel/babel",
+   "tarball": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.29.17.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@blockly/continuous-toolbox",
+   "version": "7.0.9",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/RaspberryPiFoundation/blockly-samples",
+   "tarball": "https://registry.npmjs.org/@blockly/continuous-toolbox/-/continuous-toolbox-7.0.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@blockly/field-colour",
+   "version": "6.0.12",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/RaspberryPiFoundation/blockly-samples",
+   "tarball": "https://registry.npmjs.org/@blockly/field-colour/-/field-colour-6.0.12.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@blockly/field-grid-dropdown",
+   "version": "6.0.10",
+   "license": "Apache 2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/RaspberryPiFoundation/blockly-samples",
+   "tarball": "https://registry.npmjs.org/@blockly/field-grid-dropdown/-/field-grid-dropdown-6.0.10.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "@bramus/specificity",
+   "version": "2.4.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/bramus/specificity",
+   "tarball": "https://registry.npmjs.org/@bramus/specificity/-/specificity-2.4.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/autocomplete",
+   "version": "6.20.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/autocomplete",
+   "tarball": "https://registry.npmjs.org/@codemirror/autocomplete/-/autocomplete-6.20.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/commands",
+   "version": "6.11.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/commands",
+   "tarball": "https://registry.npmjs.org/@codemirror/commands/-/commands-6.11.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/lang-css",
+   "version": "6.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/codemirror/lang-css",
+   "tarball": "https://registry.npmjs.org/@codemirror/lang-css/-/lang-css-6.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/lang-html",
+   "version": "6.4.12",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/lang-html",
+   "tarball": "https://registry.npmjs.org/@codemirror/lang-html/-/lang-html-6.4.12.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/lang-javascript",
+   "version": "6.2.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/codemirror/lang-javascript",
+   "tarball": "https://registry.npmjs.org/@codemirror/lang-javascript/-/lang-javascript-6.2.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/lang-python",
+   "version": "6.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/codemirror/lang-python",
+   "tarball": "https://registry.npmjs.org/@codemirror/lang-python/-/lang-python-6.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/language",
+   "version": "6.13.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/language",
+   "tarball": "https://registry.npmjs.org/@codemirror/language/-/language-6.13.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/lint",
+   "version": "6.9.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/lint",
+   "tarball": "https://registry.npmjs.org/@codemirror/lint/-/lint-6.9.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/search",
+   "version": "6.7.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/search",
+   "tarball": "https://registry.npmjs.org/@codemirror/search/-/search-6.7.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/state",
+   "version": "6.7.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/state",
+   "tarball": "https://registry.npmjs.org/@codemirror/state/-/state-6.7.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/streamparser",
+   "version": "6.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/streamparser",
+   "tarball": "https://registry.npmjs.org/@codemirror/streamparser/-/streamparser-6.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@codemirror/view",
+   "version": "6.44.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/codemirror/view",
+   "tarball": "https://registry.npmjs.org/@codemirror/view/-/view-6.44.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/color-helpers",
+   "version": "5.1.0",
+   "license": "MIT-0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/color-helpers/-/color-helpers-5.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/color-helpers",
+   "version": "6.1.3",
+   "license": "MIT-0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/color-helpers/-/color-helpers-6.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-calc",
+   "version": "2.1.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-calc/-/css-calc-2.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-calc",
+   "version": "3.4.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-calc/-/css-calc-3.4.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-color-parser",
+   "version": "3.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-color-parser/-/css-color-parser-3.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-color-parser",
+   "version": "4.2.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-color-parser/-/css-color-parser-4.2.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-parser-algorithms",
+   "version": "3.0.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-parser-algorithms/-/css-parser-algorithms-3.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-parser-algorithms",
+   "version": "4.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-parser-algorithms/-/css-parser-algorithms-4.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-syntax-patches-for-csstree",
+   "version": "1.1.17",
+   "license": "MIT-0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-syntax-patches-for-csstree/-/css-syntax-patches-for-csstree-1.1.17.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-tokenizer",
+   "version": "3.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-tokenizer/-/css-tokenizer-3.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@csstools/css-tokenizer",
+   "version": "4.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstools/postcss-plugins",
+   "tarball": "https://registry.npmjs.org/@csstools/css-tokenizer/-/css-tokenizer-4.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/aix-ppc64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/aix-ppc64/-/aix-ppc64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/android-arm",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/android-arm/-/android-arm-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/android-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/android-arm64/-/android-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/android-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/android-x64/-/android-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/darwin-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/darwin-arm64/-/darwin-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/darwin-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/darwin-x64/-/darwin-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/freebsd-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/freebsd-arm64/-/freebsd-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/freebsd-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/freebsd-x64/-/freebsd-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-arm",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-arm/-/linux-arm-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-arm64/-/linux-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-ia32",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-ia32/-/linux-ia32-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-loong64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-loong64/-/linux-loong64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-mips64el",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-mips64el/-/linux-mips64el-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-ppc64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-ppc64/-/linux-ppc64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-riscv64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-riscv64/-/linux-riscv64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-s390x",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-s390x/-/linux-s390x-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/linux-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/netbsd-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/netbsd-arm64/-/netbsd-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/netbsd-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/netbsd-x64/-/netbsd-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/openbsd-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/openbsd-arm64/-/openbsd-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/openbsd-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/openbsd-x64/-/openbsd-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/openharmony-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/openharmony-arm64/-/openharmony-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/sunos-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/sunos-x64/-/sunos-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/win32-arm64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/win32-arm64/-/win32-arm64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/win32-ia32",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@esbuild/win32-ia32/-/win32-ia32-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@esbuild/win32-x64",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/evanw/esbuild",
+   "tarball": "https://registry.npmjs.org/@esbuild/win32-x64/-/win32-x64-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@exodus/bytes",
+   "version": "1.16.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ExodusOSS/bytes",
+   "tarball": "https://registry.npmjs.org/@exodus/bytes/-/bytes-1.16.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@floating-ui/core",
+   "version": "1.8.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/floating-ui/floating-ui",
+   "tarball": "https://registry.npmjs.org/@floating-ui/core/-/core-1.8.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@floating-ui/dom",
+   "version": "1.8.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/floating-ui/floating-ui",
+   "tarball": "https://registry.npmjs.org/@floating-ui/dom/-/dom-1.8.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@floating-ui/react-dom",
+   "version": "2.1.9",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/floating-ui/floating-ui",
+   "tarball": "https://registry.npmjs.org/@floating-ui/react-dom/-/react-dom-2.1.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@floating-ui/utils",
+   "version": "0.2.12",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/floating-ui/floating-ui",
+   "tarball": "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.12.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/ecma402-abstract",
+   "version": "2.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/ecma402-abstract/-/ecma402-abstract-2.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/fast-memoize",
+   "version": "2.2.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/fast-memoize/-/fast-memoize-2.2.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/icu-messageformat-parser",
+   "version": "2.9.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/icu-messageformat-parser/-/icu-messageformat-parser-2.9.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/icu-skeleton-parser",
+   "version": "1.8.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/icu-skeleton-parser/-/icu-skeleton-parser-1.8.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/intl",
+   "version": "2.10.15",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/intl/-/intl-2.10.15.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/intl-displaynames",
+   "version": "6.8.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/intl-displaynames/-/intl-displaynames-6.8.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/intl-listformat",
+   "version": "7.7.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/intl-listformat/-/intl-listformat-7.7.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@formatjs/intl-localematcher",
+   "version": "0.5.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/@formatjs/intl-localematcher/-/intl-localematcher-0.5.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/common",
+   "version": "1.5.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/lezer/common",
+   "tarball": "https://registry.npmjs.org/@lezer/common/-/common-1.5.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/css",
+   "version": "1.3.9",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/lezer/css",
+   "tarball": "https://registry.npmjs.org/@lezer/css/-/css-1.3.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/highlight",
+   "version": "1.2.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/lezer/highlight",
+   "tarball": "https://registry.npmjs.org/@lezer/highlight/-/highlight-1.2.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/html",
+   "version": "1.3.13",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lezer-parser/html",
+   "tarball": "https://registry.npmjs.org/@lezer/html/-/html-1.3.13.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/javascript",
+   "version": "1.5.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/lezer/javascript",
+   "tarball": "https://registry.npmjs.org/@lezer/javascript/-/javascript-1.5.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/lr",
+   "version": "1.4.13",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/lezer/lr",
+   "tarball": "https://registry.npmjs.org/@lezer/lr/-/lr-1.4.13.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@lezer/python",
+   "version": "1.1.21",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/lezer/python",
+   "tarball": "https://registry.npmjs.org/@lezer/python/-/python-1.1.21.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@marijn/find-cluster-break",
+   "version": "1.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/marijn/find-cluster-break",
+   "tarball": "https://registry.npmjs.org/@marijn/find-cluster-break/-/find-cluster-break-1.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@mediapipe/face_detection",
+   "version": "0.4.1646425229",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://google.github.io/mediapipe/solutions/holistic",
+   "tarball": "https://registry.npmjs.org/@mediapipe/face_detection/-/face_detection-0.4.1646425229.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@microbit/microbit-universal-hex",
+   "version": "0.2.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/microbit-foundation/microbit-universal-hex",
+   "tarball": "https://registry.npmjs.org/@microbit/microbit-universal-hex/-/microbit-universal-hex-0.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/primitive",
+   "version": "1.1.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.1.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-arrow",
+   "version": "1.1.12",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-arrow/-/react-arrow-1.1.12.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-collection",
+   "version": "1.1.12",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-collection/-/react-collection-1.1.12.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-compose-refs",
+   "version": "1.1.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-context",
+   "version": "1.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-context-menu",
+   "version": "2.3.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-context-menu/-/react-context-menu-2.3.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-direction",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-direction/-/react-direction-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-dismissable-layer",
+   "version": "1.1.16",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.1.16.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-focus-guards",
+   "version": "1.1.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-focus-scope",
+   "version": "1.1.13",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.1.13.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-id",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-menu",
+   "version": "2.1.21",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-menu/-/react-menu-2.1.21.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-popper",
+   "version": "1.3.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-popper/-/react-popper-1.3.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-portal",
+   "version": "1.1.14",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.1.14.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-presence",
+   "version": "1.1.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-primitive",
+   "version": "2.1.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.1.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-roving-focus",
+   "version": "1.1.16",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-roving-focus/-/react-roving-focus-1.1.16.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-slot",
+   "version": "1.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-callback-ref",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-controllable-state",
+   "version": "1.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-effect-event",
+   "version": "0.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-is-hydrated",
+   "version": "0.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-is-hydrated/-/react-use-is-hydrated-0.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-layout-effect",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-rect",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-rect/-/react-use-rect-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/react-use-size",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/react-use-size/-/react-use-size-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@radix-ui/rect",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radix-ui/primitives",
+   "tarball": "https://registry.npmjs.org/@radix-ui/rect/-/rect-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/paper",
+   "version": "0.11.20221201200345",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/paperjs/paper.js",
+   "tarball": "https://registry.npmjs.org/@scratch/paper/-/paper-0.11.20221201200345.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-blocks",
+   "version": "16.0.1",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-blocks/-/scratch-blocks-16.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-gui",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-gui/-/scratch-gui-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-paint",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-paint/-/scratch-paint-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-render",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-render/-/scratch-render-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-storage",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-storage/-/scratch-storage-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-svg-renderer",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-svg-renderer/-/scratch-svg-renderer-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/scratch-vm",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-editor",
+   "tarball": "https://registry.npmjs.org/@scratch/scratch-vm/-/scratch-vm-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@scratch/task-herder",
+   "version": "16.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/@scratch/task-herder/-/task-herder-16.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow-models/face-detection",
+   "version": "1.0.3",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs-models",
+   "tarball": "https://registry.npmjs.org/@tensorflow-models/face-detection/-/face-detection-1.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs",
+   "version": "4.22.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs/-/tfjs-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs-backend-cpu",
+   "version": "4.22.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs-backend-cpu/-/tfjs-backend-cpu-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs-backend-webgl",
+   "version": "4.22.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs-backend-webgl/-/tfjs-backend-webgl-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs-converter",
+   "version": "4.22.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs-converter/-/tfjs-converter-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs-core",
+   "version": "4.22.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs-core/-/tfjs-core-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs-data",
+   "version": "4.22.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs-data/-/tfjs-data-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@tensorflow/tfjs-layers",
+   "version": "4.22.0",
+   "license": "Apache-2.0 AND MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tensorflow/tfjs",
+   "tarball": "https://registry.npmjs.org/@tensorflow/tfjs-layers/-/tfjs-layers-4.22.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@transifex/api",
+   "version": "8.1.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/transifex/transifex-javascript",
+   "tarball": "https://registry.npmjs.org/@transifex/api/-/api-8.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/emscripten",
+   "version": "1.41.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/emscripten/-/emscripten-1.41.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/hoist-non-react-statics",
+   "version": "3.3.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/hoist-non-react-statics/-/hoist-non-react-statics-3.3.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/long",
+   "version": "4.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/long/-/long-4.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/node",
+   "version": "22.20.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/node/-/node-22.20.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/node-fetch",
+   "version": "2.6.13",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/node-fetch/-/node-fetch-2.6.13.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/node-hid",
+   "version": "1.3.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/node-hid/-/node-hid-1.3.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/offscreencanvas",
+   "version": "2019.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/offscreencanvas/-/offscreencanvas-2019.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/offscreencanvas",
+   "version": "2019.7.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/offscreencanvas/-/offscreencanvas-2019.7.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/prop-types",
+   "version": "15.7.15",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/prop-types/-/prop-types-15.7.15.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/react",
+   "version": "18.3.32",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/react/-/react-18.3.32.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/react-dom",
+   "version": "18.3.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/react-dom/-/react-dom-18.3.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/seedrandom",
+   "version": "2.4.34",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/seedrandom/-/seedrandom-2.4.34.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/trusted-types",
+   "version": "2.0.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/usb",
+   "version": "1.5.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/usb/-/usb-1.5.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/use-sync-external-store",
+   "version": "0.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/use-sync-external-store/-/use-sync-external-store-0.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@types/w3c-web-usb",
+   "version": "1.0.14",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped",
+   "tarball": "https://registry.npmjs.org/@types/w3c-web-usb/-/w3c-web-usb-1.0.14.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@vernier/godirect",
+   "version": "1.8.3",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/VernierST/godirect-js",
+   "tarball": "https://registry.npmjs.org/@vernier/godirect/-/godirect-1.8.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "@webgpu/types",
+   "version": "0.1.38",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/gpuweb/types",
+   "tarball": "https://registry.npmjs.org/@webgpu/types/-/types-0.1.38.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "acorn",
+   "version": "7.4.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/acornjs/acorn",
+   "tarball": "https://registry.npmjs.org/acorn/-/acorn-7.4.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "agent-base",
+   "version": "7.1.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/TooTallNate/proxy-agents",
+   "tarball": "https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ajv",
+   "version": "6.15.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ajv-validator/ajv",
+   "tarball": "https://registry.npmjs.org/ajv/-/ajv-6.15.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ansi-regex",
+   "version": "5.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chalk/ansi-regex",
+   "tarball": "https://registry.npmjs.org/ansi-regex/-/ansi-regex-5.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ansi-styles",
+   "version": "4.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chalk/ansi-styles",
+   "tarball": "https://registry.npmjs.org/ansi-styles/-/ansi-styles-4.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "argparse",
+   "version": "1.0.10",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodeca/argparse",
+   "tarball": "https://registry.npmjs.org/argparse/-/argparse-1.0.10.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "aria-hidden",
+   "version": "1.2.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/aria-hidden",
+   "tarball": "https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "arraybuffer-loader",
+   "version": "1.0.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/pine/arraybuffer-loader",
+   "tarball": "https://registry.npmjs.org/arraybuffer-loader/-/arraybuffer-loader-1.0.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "async",
+   "version": "3.2.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/caolan/async",
+   "tarball": "https://registry.npmjs.org/async/-/async-3.2.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "asynckit",
+   "version": "0.4.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/alexindigo/asynckit",
+   "tarball": "https://registry.npmjs.org/asynckit/-/asynckit-0.4.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "atob",
+   "version": "2.1.2",
+   "license": "(MIT OR Apache-2.0)",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://git.coolaj86.com/coolaj86/atob.js",
+   "tarball": "https://registry.npmjs.org/atob/-/atob-2.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "audio-context",
+   "version": "1.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/audiojs/audio-context",
+   "tarball": "https://registry.npmjs.org/audio-context/-/audio-context-1.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "balance-text",
+   "version": "3.3.1",
+   "license": "Apache License, Version 2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/adobe-webplatform/balance-text",
+   "tarball": "https://registry.npmjs.org/balance-text/-/balance-text-3.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "balanced-match",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/balanced-match",
+   "tarball": "https://registry.npmjs.org/balanced-match/-/balanced-match-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "balanced-match",
+   "version": "4.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/balanced-match",
+   "tarball": "https://registry.npmjs.org/balanced-match/-/balanced-match-4.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "base64-js",
+   "version": "0.0.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/beatgammit/base64-js",
+   "tarball": "https://registry.npmjs.org/base64-js/-/base64-js-0.0.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "base64-js",
+   "version": "1.5.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/beatgammit/base64-js",
+   "tarball": "https://registry.npmjs.org/base64-js/-/base64-js-1.5.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "base64-loader",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/antelle/base64-loader",
+   "tarball": "https://registry.npmjs.org/base64-loader/-/base64-loader-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "bidi-js",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lojjic/bidi-js",
+   "tarball": "https://registry.npmjs.org/bidi-js/-/bidi-js-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "big.js",
+   "version": "5.2.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/MikeMcl/big.js",
+   "tarball": "https://registry.npmjs.org/big.js/-/big.js-5.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "bl",
+   "version": "1.2.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/rvagg/bl",
+   "tarball": "https://registry.npmjs.org/bl/-/bl-1.2.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "blockly",
+   "version": "12.5.1",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/RaspberryPiFoundation/blockly",
+   "tarball": "https://registry.npmjs.org/blockly/-/blockly-12.5.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "boolbase",
+   "version": "1.0.0",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/boolbase",
+   "tarball": "https://registry.npmjs.org/boolbase/-/boolbase-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "bowser",
+   "version": "1.9.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ded/bowser",
+   "tarball": "https://registry.npmjs.org/bowser/-/bowser-1.9.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "brace-expansion",
+   "version": "1.1.22",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/brace-expansion",
+   "tarball": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-1.1.22.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "brace-expansion",
+   "version": "5.1.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/brace-expansion",
+   "tarball": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "brfs",
+   "version": "1.6.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/brfs",
+   "tarball": "https://registry.npmjs.org/brfs/-/brfs-1.6.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "btoa",
+   "version": "1.2.1",
+   "license": "(MIT OR Apache-2.0)",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://git.coolaj86.com/coolaj86/btoa.js",
+   "tarball": "https://registry.npmjs.org/btoa/-/btoa-1.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "buffer",
+   "version": "6.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/buffer",
+   "tarball": "https://registry.npmjs.org/buffer/-/buffer-6.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "buffer-equal",
+   "version": "0.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/node-buffer-equal",
+   "tarball": "https://registry.npmjs.org/buffer-equal/-/buffer-equal-0.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "buffer-from",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/LinusU/buffer-from",
+   "tarball": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "call-bind-apply-helpers",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/call-bind-apply-helpers",
+   "tarball": "https://registry.npmjs.org/call-bind-apply-helpers/-/call-bind-apply-helpers-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "canvas-toBlob",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/eligrey/canvas-toBlob.js",
+   "tarball": "https://registry.npmjs.org/canvas-toBlob/-/canvas-toBlob-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "chalk",
+   "version": "4.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chalk/chalk",
+   "tarball": "https://registry.npmjs.org/chalk/-/chalk-4.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "classnames",
+   "version": "2.5.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/JedWatson/classnames",
+   "tarball": "https://registry.npmjs.org/classnames/-/classnames-2.5.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "cliui",
+   "version": "7.0.4",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/yargs/cliui",
+   "tarball": "https://registry.npmjs.org/cliui/-/cliui-7.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "clsx",
+   "version": "1.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lukeed/clsx",
+   "tarball": "https://registry.npmjs.org/clsx/-/clsx-1.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "codemirror",
+   "version": "6.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/codemirror/basic-setup",
+   "tarball": "https://registry.npmjs.org/codemirror/-/codemirror-6.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "color-convert",
+   "version": "0.5.3",
+   "license": "MIT (from licence file)",
+   "licenseDeclaredInPackageJson": false,
+   "repository": "http://github.com/harthur/color-convert",
+   "tarball": "https://registry.npmjs.org/color-convert/-/color-convert-0.5.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "color-convert",
+   "version": "2.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Qix-/color-convert",
+   "tarball": "https://registry.npmjs.org/color-convert/-/color-convert-2.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "color-name",
+   "version": "1.1.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/colorjs/color-name",
+   "tarball": "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "colors",
+   "version": "0.6.2",
+   "license": "UNKNOWN",
+   "licenseDeclaredInPackageJson": false,
+   "repository": "http://github.com/Marak/colors.js",
+   "tarball": "https://registry.npmjs.org/colors/-/colors-0.6.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "combined-stream",
+   "version": "1.0.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/felixge/node-combined-stream",
+   "tarball": "https://registry.npmjs.org/combined-stream/-/combined-stream-1.0.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "commander",
+   "version": "11.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tj/commander.js",
+   "tarball": "https://registry.npmjs.org/commander/-/commander-11.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "commander",
+   "version": "2.1.0",
+   "license": "UNKNOWN",
+   "licenseDeclaredInPackageJson": false,
+   "repository": "https://github.com/visionmedia/commander.js",
+   "tarball": "https://registry.npmjs.org/commander/-/commander-2.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "computed-style-to-inline-style",
+   "version": "3.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lukehorvat/computed-style-to-inline-style",
+   "tarball": "https://registry.npmjs.org/computed-style-to-inline-style/-/computed-style-to-inline-style-3.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "concat-map",
+   "version": "0.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/node-concat-map",
+   "tarball": "https://registry.npmjs.org/concat-map/-/concat-map-0.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "concat-stream",
+   "version": "1.6.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/maxogden/concat-stream",
+   "tarball": "https://registry.npmjs.org/concat-stream/-/concat-stream-1.6.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "convert-source-map",
+   "version": "1.9.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/thlorenz/convert-source-map",
+   "tarball": "https://registry.npmjs.org/convert-source-map/-/convert-source-map-1.9.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "cookie",
+   "version": "0.6.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jshttp/cookie",
+   "tarball": "https://registry.npmjs.org/cookie/-/cookie-0.6.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "cookie",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jshttp/cookie",
+   "tarball": "https://registry.npmjs.org/cookie/-/cookie-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "core-js",
+   "version": "2.6.12",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/zloirock/core-js",
+   "tarball": "https://registry.npmjs.org/core-js/-/core-js-2.6.12.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "core-js",
+   "version": "3.29.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/zloirock/core-js",
+   "tarball": "https://registry.npmjs.org/core-js/-/core-js-3.29.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "core-js",
+   "version": "3.51.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/zloirock/core-js",
+   "tarball": "https://registry.npmjs.org/core-js/-/core-js-3.51.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "core-util-is",
+   "version": "1.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/core-util-is",
+   "tarball": "https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "crelt",
+   "version": "1.0.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/marijn/crelt",
+   "tarball": "https://registry.npmjs.org/crelt/-/crelt-1.0.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "css-mediaquery",
+   "version": "0.1.2",
+   "license": "BSD",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ericf/css-mediaquery",
+   "tarball": "https://registry.npmjs.org/css-mediaquery/-/css-mediaquery-0.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "css-select",
+   "version": "6.0.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/css-select",
+   "tarball": "https://registry.npmjs.org/css-select/-/css-select-6.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "css-tree",
+   "version": "2.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstree/csstree",
+   "tarball": "https://registry.npmjs.org/css-tree/-/css-tree-2.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "css-tree",
+   "version": "3.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/csstree/csstree",
+   "tarball": "https://registry.npmjs.org/css-tree/-/css-tree-3.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "css-vendor",
+   "version": "0.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/cssinjs/css-vendor",
+   "tarball": "https://registry.npmjs.org/css-vendor/-/css-vendor-0.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "css-what",
+   "version": "7.0.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/css-what",
+   "tarball": "https://registry.npmjs.org/css-what/-/css-what-7.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "csso",
+   "version": "5.0.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/css/csso",
+   "tarball": "https://registry.npmjs.org/csso/-/csso-5.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "cssstyle",
+   "version": "4.6.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/cssstyle",
+   "tarball": "https://registry.npmjs.org/cssstyle/-/cssstyle-4.6.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "cssstyle",
+   "version": "6.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/cssstyle",
+   "tarball": "https://registry.npmjs.org/cssstyle/-/cssstyle-6.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "csstype",
+   "version": "3.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/frenic/csstype",
+   "tarball": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dapjs",
+   "version": "2.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ARMmbed/dapjs",
+   "tarball": "https://registry.npmjs.org/dapjs/-/dapjs-2.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "data-urls",
+   "version": "5.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/data-urls",
+   "tarball": "https://registry.npmjs.org/data-urls/-/data-urls-5.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "data-urls",
+   "version": "7.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/data-urls",
+   "tarball": "https://registry.npmjs.org/data-urls/-/data-urls-7.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "debug",
+   "version": "2.6.9",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/visionmedia/debug",
+   "tarball": "https://registry.npmjs.org/debug/-/debug-2.6.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "debug",
+   "version": "4.4.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/debug-js/debug",
+   "tarball": "https://registry.npmjs.org/debug/-/debug-4.4.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "decimal.js",
+   "version": "10.6.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/MikeMcl/decimal.js",
+   "tarball": "https://registry.npmjs.org/decimal.js/-/decimal.js-10.6.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "decode-html",
+   "version": "2.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/intesso/decode-html",
+   "tarball": "https://registry.npmjs.org/decode-html/-/decode-html-2.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "decode-uri-component",
+   "version": "0.2.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/SamVerschueren/decode-uri-component",
+   "tarball": "https://registry.npmjs.org/decode-uri-component/-/decode-uri-component-0.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "deep-is",
+   "version": "0.1.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/thlorenz/deep-is",
+   "tarball": "https://registry.npmjs.org/deep-is/-/deep-is-0.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "delayed-stream",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/felixge/node-delayed-stream",
+   "tarball": "https://registry.npmjs.org/delayed-stream/-/delayed-stream-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "detect-node-es",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/thekashey/detect-node",
+   "tarball": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "diff-match-patch",
+   "version": "1.0.5",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/JackuB/diff-match-patch",
+   "tarball": "https://registry.npmjs.org/diff-match-patch/-/diff-match-patch-1.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dom-helpers",
+   "version": "5.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/react-bootstrap/dom-helpers",
+   "tarball": "https://registry.npmjs.org/dom-helpers/-/dom-helpers-5.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dom-serializer",
+   "version": "0.2.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/cheeriojs/dom-renderer",
+   "tarball": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-0.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dom-serializer",
+   "version": "2.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/cheeriojs/dom-serializer",
+   "tarball": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dom-walk",
+   "version": "0.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Raynos/dom-walk",
+   "tarball": "https://registry.npmjs.org/dom-walk/-/dom-walk-0.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "domelementtype",
+   "version": "1.3.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/domelementtype",
+   "tarball": "https://registry.npmjs.org/domelementtype/-/domelementtype-1.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "domelementtype",
+   "version": "2.3.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/domelementtype",
+   "tarball": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "domelementtype",
+   "version": "2.3.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/domelementtype",
+   "tarball": "https://registry.npmjs.org/domelementtype/-/domelementtype-2.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "domhandler",
+   "version": "2.4.2",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/DomHandler",
+   "tarball": "https://registry.npmjs.org/domhandler/-/domhandler-2.4.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "domhandler",
+   "version": "5.0.3",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/domhandler",
+   "tarball": "https://registry.npmjs.org/domhandler/-/domhandler-5.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dompurify",
+   "version": "3.5.1",
+   "license": "(MPL-2.0 OR Apache-2.0)",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/cure53/DOMPurify",
+   "tarball": "https://registry.npmjs.org/dompurify/-/dompurify-3.5.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "domutils",
+   "version": "1.7.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/FB55/domutils",
+   "tarball": "https://registry.npmjs.org/domutils/-/domutils-1.7.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "domutils",
+   "version": "3.2.2",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/domutils",
+   "tarball": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "driver.js",
+   "version": "1.14.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nilbuild/driver.js",
+   "tarball": "https://registry.npmjs.org/driver.js/-/driver.js-1.14.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "dunder-proto",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/es-shims/dunder-proto",
+   "tarball": "https://registry.npmjs.org/dunder-proto/-/dunder-proto-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "duplexer2",
+   "version": "0.1.4",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/deoxxa/duplexer2",
+   "tarball": "https://registry.npmjs.org/duplexer2/-/duplexer2-0.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "emoji-regex",
+   "version": "8.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mathiasbynens/emoji-regex",
+   "tarball": "https://registry.npmjs.org/emoji-regex/-/emoji-regex-8.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "emojis-list",
+   "version": "3.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/kikobeats/emojis-list",
+   "tarball": "https://registry.npmjs.org/emojis-list/-/emojis-list-3.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "entities",
+   "version": "1.1.2",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/entities",
+   "tarball": "https://registry.npmjs.org/entities/-/entities-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "entities",
+   "version": "2.2.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/entities",
+   "tarball": "https://registry.npmjs.org/entities/-/entities-2.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "entities",
+   "version": "4.5.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/entities",
+   "tarball": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "entities",
+   "version": "6.0.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/entities",
+   "tarball": "https://registry.npmjs.org/entities/-/entities-6.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "entities",
+   "version": "9.0.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/entities",
+   "tarball": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "es-define-property",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/es-define-property",
+   "tarball": "https://registry.npmjs.org/es-define-property/-/es-define-property-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "es-errors",
+   "version": "1.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/es-errors",
+   "tarball": "https://registry.npmjs.org/es-errors/-/es-errors-1.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "es-object-atoms",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/es-object-atoms",
+   "tarball": "https://registry.npmjs.org/es-object-atoms/-/es-object-atoms-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "es-set-tostringtag",
+   "version": "2.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/es-shims/es-set-tostringtag",
+   "tarball": "https://registry.npmjs.org/es-set-tostringtag/-/es-set-tostringtag-2.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "es6-object-assign",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/rubennorte/es6-object-assign",
+   "tarball": "https://registry.npmjs.org/es6-object-assign/-/es6-object-assign-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "esbuild",
+   "version": "0.28.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/evanw/esbuild",
+   "tarball": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "escalade",
+   "version": "3.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lukeed/escalade",
+   "tarball": "https://registry.npmjs.org/escalade/-/escalade-3.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "escodegen",
+   "version": "1.9.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/estools/escodegen",
+   "tarball": "https://registry.npmjs.org/escodegen/-/escodegen-1.9.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "escodegen",
+   "version": "2.1.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/estools/escodegen",
+   "tarball": "https://registry.npmjs.org/escodegen/-/escodegen-2.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "esprima",
+   "version": "3.1.3",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jquery/esprima",
+   "tarball": "https://registry.npmjs.org/esprima/-/esprima-3.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "esprima",
+   "version": "4.0.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jquery/esprima",
+   "tarball": "https://registry.npmjs.org/esprima/-/esprima-4.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "estraverse",
+   "version": "4.3.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/estools/estraverse",
+   "tarball": "https://registry.npmjs.org/estraverse/-/estraverse-4.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "estraverse",
+   "version": "5.3.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/estools/estraverse",
+   "tarball": "https://registry.npmjs.org/estraverse/-/estraverse-5.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "esutils",
+   "version": "2.0.3",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/estools/esutils",
+   "tarball": "https://registry.npmjs.org/esutils/-/esutils-2.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "exenv",
+   "version": "1.2.2",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/JedWatson/exenv",
+   "tarball": "https://registry.npmjs.org/exenv/-/exenv-1.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "falafel",
+   "version": "2.2.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/node-falafel",
+   "tarball": "https://registry.npmjs.org/falafel/-/falafel-2.2.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "fast-deep-equal",
+   "version": "3.1.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/epoberezkin/fast-deep-equal",
+   "tarball": "https://registry.npmjs.org/fast-deep-equal/-/fast-deep-equal-3.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "fast-json-stable-stringify",
+   "version": "2.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/epoberezkin/fast-json-stable-stringify",
+   "tarball": "https://registry.npmjs.org/fast-json-stable-stringify/-/fast-json-stable-stringify-2.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "fast-levenshtein",
+   "version": "2.0.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/hiddentao/fast-levenshtein",
+   "tarball": "https://registry.npmjs.org/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "fastestsmallesttextencoderdecoder",
+   "version": "1.0.22",
+   "license": "CC0-1.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/anonyco/FastestSmallestTextEncoderDecoder",
+   "tarball": "https://registry.npmjs.org/fastestsmallesttextencoderdecoder/-/fastestsmallesttextencoderdecoder-1.0.22.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "findup",
+   "version": "0.1.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Filirom1/findup",
+   "tarball": "https://registry.npmjs.org/findup/-/findup-0.1.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "form-data",
+   "version": "4.0.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/form-data/form-data",
+   "tarball": "https://registry.npmjs.org/form-data/-/form-data-4.0.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "format-message",
+   "version": "6.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/format-message/format-message",
+   "tarball": "https://registry.npmjs.org/format-message/-/format-message-6.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "format-message-formats",
+   "version": "6.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/format-message/format-message",
+   "tarball": "https://registry.npmjs.org/format-message-formats/-/format-message-formats-6.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "format-message-interpret",
+   "version": "6.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/format-message/format-message",
+   "tarball": "https://registry.npmjs.org/format-message-interpret/-/format-message-interpret-6.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "format-message-parse",
+   "version": "6.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/format-message/format-message",
+   "tarball": "https://registry.npmjs.org/format-message-parse/-/format-message-parse-6.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "from2",
+   "version": "2.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/hughsk/from2",
+   "tarball": "https://registry.npmjs.org/from2/-/from2-2.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "from2-array",
+   "version": "0.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/binocarlos/from2-array",
+   "tarball": "https://registry.npmjs.org/from2-array/-/from2-array-0.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "fs.realpath",
+   "version": "1.0.0",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/fs.realpath",
+   "tarball": "https://registry.npmjs.org/fs.realpath/-/fs.realpath-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "fsevents",
+   "version": "2.3.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": null,
+   "tarball": "https://registry.npmjs.org/fsevents/-/fsevents-2.3.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "function-bind",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Raynos/function-bind",
+   "tarball": "https://registry.npmjs.org/function-bind/-/function-bind-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "get-caller-file",
+   "version": "2.0.5",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/stefanpenner/get-caller-file",
+   "tarball": "https://registry.npmjs.org/get-caller-file/-/get-caller-file-2.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "get-float-time-domain-data",
+   "version": "0.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mohayonao/get-float-time-domain-data",
+   "tarball": "https://registry.npmjs.org/get-float-time-domain-data/-/get-float-time-domain-data-0.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "get-intrinsic",
+   "version": "1.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/get-intrinsic",
+   "tarball": "https://registry.npmjs.org/get-intrinsic/-/get-intrinsic-1.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "get-nonce",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/get-nonce",
+   "tarball": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "get-proto",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/get-proto",
+   "tarball": "https://registry.npmjs.org/get-proto/-/get-proto-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "get-user-media-promise",
+   "version": "1.1.4",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nfriedly/get-user-media-promise",
+   "tarball": "https://registry.npmjs.org/get-user-media-promise/-/get-user-media-promise-1.1.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "glob",
+   "version": "13.0.6",
+   "license": "BlueOak-1.0.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/node-glob",
+   "tarball": "https://registry.npmjs.org/glob/-/glob-13.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "glob",
+   "version": "7.2.3",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/node-glob",
+   "tarball": "https://registry.npmjs.org/glob/-/glob-7.2.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "global",
+   "version": "4.4.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Raynos/global",
+   "tarball": "https://registry.npmjs.org/global/-/global-4.4.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "gopd",
+   "version": "1.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ljharb/gopd",
+   "tarball": "https://registry.npmjs.org/gopd/-/gopd-1.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "grapheme-breaker",
+   "version": "0.3.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/devongovett/grapheme-breaker",
+   "tarball": "https://registry.npmjs.org/grapheme-breaker/-/grapheme-breaker-0.3.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "has",
+   "version": "1.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tarruda/has",
+   "tarball": "https://registry.npmjs.org/has/-/has-1.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "has-flag",
+   "version": "4.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/has-flag",
+   "tarball": "https://registry.npmjs.org/has-flag/-/has-flag-4.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "has-symbols",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inspect-js/has-symbols",
+   "tarball": "https://registry.npmjs.org/has-symbols/-/has-symbols-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "has-tostringtag",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inspect-js/has-tostringtag",
+   "tarball": "https://registry.npmjs.org/has-tostringtag/-/has-tostringtag-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "hasown",
+   "version": "2.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inspect-js/hasOwn",
+   "tarball": "https://registry.npmjs.org/hasown/-/hasown-2.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "hoist-non-react-statics",
+   "version": "3.3.2",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mridgway/hoist-non-react-statics",
+   "tarball": "https://registry.npmjs.org/hoist-non-react-statics/-/hoist-non-react-statics-3.3.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "hosted-git-info",
+   "version": "2.8.9",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/hosted-git-info",
+   "tarball": "https://registry.npmjs.org/hosted-git-info/-/hosted-git-info-2.8.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "html-encoding-sniffer",
+   "version": "4.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/html-encoding-sniffer",
+   "tarball": "https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-4.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "html-encoding-sniffer",
+   "version": "6.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/html-encoding-sniffer",
+   "tarball": "https://registry.npmjs.org/html-encoding-sniffer/-/html-encoding-sniffer-6.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "htmlparser2",
+   "version": "3.10.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/htmlparser2",
+   "tarball": "https://registry.npmjs.org/htmlparser2/-/htmlparser2-3.10.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "http-proxy-agent",
+   "version": "7.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/TooTallNate/proxy-agents",
+   "tarball": "https://registry.npmjs.org/http-proxy-agent/-/http-proxy-agent-7.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "https-proxy-agent",
+   "version": "7.0.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/TooTallNate/proxy-agents",
+   "tarball": "https://registry.npmjs.org/https-proxy-agent/-/https-proxy-agent-7.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "hull.js",
+   "version": "0.2.10",
+   "license": "BSD",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/AndriiHeonia/hull",
+   "tarball": "https://registry.npmjs.org/hull.js/-/hull.js-0.2.10.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "hyphenate-style-name",
+   "version": "1.1.0",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/rexxars/hyphenate-style-name",
+   "tarball": "https://registry.npmjs.org/hyphenate-style-name/-/hyphenate-style-name-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "iconv-lite",
+   "version": "0.6.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ashtuchkin/iconv-lite",
+   "tarball": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ieee754",
+   "version": "1.2.1",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/ieee754",
+   "tarball": "https://registry.npmjs.org/ieee754/-/ieee754-1.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ify-loader",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/hughsk/ify-loader",
+   "tarball": "https://registry.npmjs.org/ify-loader/-/ify-loader-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "immediate",
+   "version": "3.0.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/calvinmetcalf/immediate",
+   "tarball": "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "immutable",
+   "version": "3.8.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/immutable-js/immutable-js",
+   "tarball": "https://registry.npmjs.org/immutable/-/immutable-3.8.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "inflight",
+   "version": "1.0.6",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/inflight",
+   "tarball": "https://registry.npmjs.org/inflight/-/inflight-1.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "inherits",
+   "version": "2.0.4",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/inherits",
+   "tarball": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "intl",
+   "version": "1.2.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/andyearnshaw/Intl.js",
+   "tarball": "https://registry.npmjs.org/intl/-/intl-1.2.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "intl-messageformat",
+   "version": "10.7.7",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/intl-messageformat/-/intl-messageformat-10.7.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "is-core-module",
+   "version": "2.18.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inspect-js/is-core-module",
+   "tarball": "https://registry.npmjs.org/is-core-module/-/is-core-module-2.18.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "is-fullwidth-code-point",
+   "version": "3.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/is-fullwidth-code-point",
+   "tarball": "https://registry.npmjs.org/is-fullwidth-code-point/-/is-fullwidth-code-point-3.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "is-function",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/grncdr/js-is-function",
+   "tarball": "https://registry.npmjs.org/is-function/-/is-function-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "is-in-browser",
+   "version": "1.1.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tuxsudo/is-in-browser",
+   "tarball": "https://registry.npmjs.org/is-in-browser/-/is-in-browser-1.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "is-potential-custom-element-name",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mathiasbynens/is-potential-custom-element-name",
+   "tarball": "https://registry.npmjs.org/is-potential-custom-element-name/-/is-potential-custom-element-name-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isarray",
+   "version": "2.0.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/isarray",
+   "tarball": "https://registry.npmjs.org/isarray/-/isarray-2.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "isomorphic-dompurify",
+   "version": "2.36.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/kkomelin/isomorphic-dompurify",
+   "tarball": "https://registry.npmjs.org/isomorphic-dompurify/-/isomorphic-dompurify-2.36.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "js-base64",
+   "version": "2.6.4",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/dankogai/js-base64",
+   "tarball": "https://registry.npmjs.org/js-base64/-/js-base64-2.6.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "js-md5",
+   "version": "0.7.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/emn178/js-md5",
+   "tarball": "https://registry.npmjs.org/js-md5/-/js-md5-0.7.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "js-tokens",
+   "version": "4.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lydell/js-tokens",
+   "tarball": "https://registry.npmjs.org/js-tokens/-/js-tokens-4.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "jsdom",
+   "version": "26.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/jsdom",
+   "tarball": "https://registry.npmjs.org/jsdom/-/jsdom-26.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "jsdom",
+   "version": "28.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/jsdom",
+   "tarball": "https://registry.npmjs.org/jsdom/-/jsdom-28.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "json-parse-even-better-errors",
+   "version": "2.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/json-parse-even-better-errors",
+   "tarball": "https://registry.npmjs.org/json-parse-even-better-errors/-/json-parse-even-better-errors-2.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "json-schema-traverse",
+   "version": "0.4.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/epoberezkin/json-schema-traverse",
+   "tarball": "https://registry.npmjs.org/json-schema-traverse/-/json-schema-traverse-0.4.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "json5",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/json5/json5",
+   "tarball": "https://registry.npmjs.org/json5/-/json5-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "jszip",
+   "version": "3.10.2",
+   "license": "(MIT OR GPL-3.0-or-later)",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Stuk/jszip",
+   "tarball": "https://registry.npmjs.org/jszip/-/jszip-3.10.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "keymirror",
+   "version": "0.1.1",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/STRML/keyMirror",
+   "tarball": "https://registry.npmjs.org/keymirror/-/keymirror-0.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "levn",
+   "version": "0.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/gkz/levn",
+   "tarball": "https://registry.npmjs.org/levn/-/levn-0.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lie",
+   "version": "3.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/calvinmetcalf/lie",
+   "tarball": "https://registry.npmjs.org/lie/-/lie-3.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "linebreak",
+   "version": "0.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/devongovett/linebreaker",
+   "tarball": "https://registry.npmjs.org/linebreak/-/linebreak-0.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "loader-utils",
+   "version": "1.4.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/webpack/loader-utils",
+   "tarball": "https://registry.npmjs.org/loader-utils/-/loader-utils-1.4.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash._getnative",
+   "version": "3.9.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash._getnative/-/lodash._getnative-3.9.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.bindall",
+   "version": "4.4.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.bindall/-/lodash.bindall-4.4.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.debounce",
+   "version": "3.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.debounce/-/lodash.debounce-3.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.debounce",
+   "version": "4.0.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.debounce/-/lodash.debounce-4.0.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.defaultsdeep",
+   "version": "4.6.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.defaultsdeep/-/lodash.defaultsdeep-4.6.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.omit",
+   "version": "4.18.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.omit/-/lodash.omit-4.18.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.throttle",
+   "version": "3.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.throttle/-/lodash.throttle-3.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.throttle",
+   "version": "4.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.throttle/-/lodash.throttle-4.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lodash.throttle",
+   "version": "4.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lodash/lodash",
+   "tarball": "https://registry.npmjs.org/lodash.throttle/-/lodash.throttle-4.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "long",
+   "version": "4.0.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/dcodeIO/long.js",
+   "tarball": "https://registry.npmjs.org/long/-/long-4.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lookup-closest-locale",
+   "version": "6.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/format-message/format-message",
+   "tarball": "https://registry.npmjs.org/lookup-closest-locale/-/lookup-closest-locale-6.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "loose-envify",
+   "version": "1.4.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/zertosh/loose-envify",
+   "tarball": "https://registry.npmjs.org/loose-envify/-/loose-envify-1.4.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lru-cache",
+   "version": "10.4.3",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/node-lru-cache",
+   "tarball": "https://registry.npmjs.org/lru-cache/-/lru-cache-10.4.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "lru-cache",
+   "version": "11.6.0",
+   "license": "BlueOak-1.0.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/isaacs/node-lru-cache",
+   "tarball": "https://registry.npmjs.org/lru-cache/-/lru-cache-11.6.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "magic-string",
+   "version": "0.22.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/rich-harris/magic-string",
+   "tarball": "https://registry.npmjs.org/magic-string/-/magic-string-0.22.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "map-limit",
+   "version": "0.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/hughsk/map-limit",
+   "tarball": "https://registry.npmjs.org/map-limit/-/map-limit-0.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "matchmediaquery",
+   "version": "0.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ncochard/matchmediaquery",
+   "tarball": "https://registry.npmjs.org/matchmediaquery/-/matchmediaquery-0.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "math-intrinsics",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/es-shims/math-intrinsics",
+   "tarball": "https://registry.npmjs.org/math-intrinsics/-/math-intrinsics-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "mdn-data",
+   "version": "2.0.28",
+   "license": "CC0-1.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mdn/data",
+   "tarball": "https://registry.npmjs.org/mdn-data/-/mdn-data-2.0.28.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "mdn-data",
+   "version": "2.27.1",
+   "license": "CC0-1.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mdn/data",
+   "tarball": "https://registry.npmjs.org/mdn-data/-/mdn-data-2.27.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "merge-source-map",
+   "version": "1.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/keik/merge-source-map",
+   "tarball": "https://registry.npmjs.org/merge-source-map/-/merge-source-map-1.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "microee",
+   "version": "0.0.6",
+   "license": "BSD",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mixu/microee",
+   "tarball": "https://registry.npmjs.org/microee/-/microee-0.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "mime-db",
+   "version": "1.52.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jshttp/mime-db",
+   "tarball": "https://registry.npmjs.org/mime-db/-/mime-db-1.52.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "mime-types",
+   "version": "2.1.35",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jshttp/mime-types",
+   "tarball": "https://registry.npmjs.org/mime-types/-/mime-types-2.1.35.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "min-document",
+   "version": "2.19.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Raynos/min-document",
+   "tarball": "https://registry.npmjs.org/min-document/-/min-document-2.19.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "minilog",
+   "version": "3.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mixu/minilog",
+   "tarball": "https://registry.npmjs.org/minilog/-/minilog-3.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "minimatch",
+   "version": "10.2.6",
+   "license": "BlueOak-1.0.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/minimatch",
+   "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "minimatch",
+   "version": "3.1.5",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/minimatch",
+   "tarball": "https://registry.npmjs.org/minimatch/-/minimatch-3.1.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "minimist",
+   "version": "1.2.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/minimistjs/minimist",
+   "tarball": "https://registry.npmjs.org/minimist/-/minimist-1.2.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "minipass",
+   "version": "7.1.3",
+   "license": "BlueOak-1.0.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/minipass",
+   "tarball": "https://registry.npmjs.org/minipass/-/minipass-7.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "mkdirp",
+   "version": "3.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/node-mkdirp",
+   "tarball": "https://registry.npmjs.org/mkdirp/-/mkdirp-3.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ms",
+   "version": "2.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/zeit/ms",
+   "tarball": "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ms",
+   "version": "2.1.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/vercel/ms",
+   "tarball": "https://registry.npmjs.org/ms/-/ms-2.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "multipipe",
+   "version": "0.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/juliangruber/multipipe",
+   "tarball": "https://registry.npmjs.org/multipipe/-/multipipe-0.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "node-fetch",
+   "version": "2.6.13",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/bitinn/node-fetch",
+   "tarball": "https://registry.npmjs.org/node-fetch/-/node-fetch-2.6.13.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "normalize-package-data",
+   "version": "2.5.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/normalize-package-data",
+   "tarball": "https://registry.npmjs.org/normalize-package-data/-/normalize-package-data-2.5.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "npm-normalize-package-bin",
+   "version": "1.0.1",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/npm-normalize-package-bin",
+   "tarball": "https://registry.npmjs.org/npm-normalize-package-bin/-/npm-normalize-package-bin-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "nth-check",
+   "version": "2.1.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fb55/nth-check",
+   "tarball": "https://registry.npmjs.org/nth-check/-/nth-check-2.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "nwsapi",
+   "version": "2.2.28",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/dperini/nwsapi",
+   "tarball": "https://registry.npmjs.org/nwsapi/-/nwsapi-2.2.28.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "object-assign",
+   "version": "4.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/object-assign",
+   "tarball": "https://registry.npmjs.org/object-assign/-/object-assign-4.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "object-inspect",
+   "version": "1.4.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/object-inspect",
+   "tarball": "https://registry.npmjs.org/object-inspect/-/object-inspect-1.4.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "omggif",
+   "version": "1.0.10",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/deanm/omggif",
+   "tarball": "https://registry.npmjs.org/omggif/-/omggif-1.0.10.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "once",
+   "version": "1.3.3",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/once",
+   "tarball": "https://registry.npmjs.org/once/-/once-1.3.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "optionator",
+   "version": "0.8.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/gkz/optionator",
+   "tarball": "https://registry.npmjs.org/optionator/-/optionator-0.8.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "pako",
+   "version": "0.2.9",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodeca/pako",
+   "tarball": "https://registry.npmjs.org/pako/-/pako-0.2.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "pako",
+   "version": "1.0.11",
+   "license": "(MIT AND Zlib)",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodeca/pako",
+   "tarball": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "papaparse",
+   "version": "5.7.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mholt/PapaParse",
+   "tarball": "https://registry.npmjs.org/papaparse/-/papaparse-5.7.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "parse-color",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/parse-color",
+   "tarball": "https://registry.npmjs.org/parse-color/-/parse-color-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "parse-headers",
+   "version": "2.0.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/kesla/parse-headers",
+   "tarball": "https://registry.npmjs.org/parse-headers/-/parse-headers-2.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "parse5",
+   "version": "7.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inikulin/parse5",
+   "tarball": "https://registry.npmjs.org/parse5/-/parse5-7.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "parse5",
+   "version": "8.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inikulin/parse5",
+   "tarball": "https://registry.npmjs.org/parse5/-/parse5-8.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "path-is-absolute",
+   "version": "1.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/path-is-absolute",
+   "tarball": "https://registry.npmjs.org/path-is-absolute/-/path-is-absolute-1.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "path-parse",
+   "version": "1.0.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jbgutierrez/path-parse",
+   "tarball": "https://registry.npmjs.org/path-parse/-/path-parse-1.0.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "path-scurry",
+   "version": "2.0.2",
+   "license": "BlueOak-1.0.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/path-scurry",
+   "tarball": "https://registry.npmjs.org/path-scurry/-/path-scurry-2.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "picocolors",
+   "version": "1.1.1",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/alexeyraspopov/picocolors",
+   "tarball": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "pify",
+   "version": "4.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/pify",
+   "tarball": "https://registry.npmjs.org/pify/-/pify-4.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "prelude-ls",
+   "version": "1.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/gkz/prelude-ls",
+   "tarball": "https://registry.npmjs.org/prelude-ls/-/prelude-ls-1.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "process",
+   "version": "0.11.10",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/shtylman/node-process",
+   "tarball": "https://registry.npmjs.org/process/-/process-0.11.10.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "process-nextick-args",
+   "version": "2.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/calvinmetcalf/process-nextick-args",
+   "tarball": "https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "prop-types",
+   "version": "15.8.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/prop-types",
+   "tarball": "https://registry.npmjs.org/prop-types/-/prop-types-15.8.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "punycode",
+   "version": "2.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mathiasbynens/punycode.js",
+   "tarball": "https://registry.npmjs.org/punycode/-/punycode-2.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "pyodide",
+   "version": "314.0.8",
+   "license": "MPL-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/pyodide/pyodide",
+   "tarball": "https://registry.npmjs.org/pyodide/-/pyodide-314.0.8.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "query-string",
+   "version": "5.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/query-string",
+   "tarball": "https://registry.npmjs.org/query-string/-/query-string-5.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "quote-stream",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/quote-stream",
+   "tarball": "https://registry.npmjs.org/quote-stream/-/quote-stream-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "raw-loader",
+   "version": "0.5.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/webpack/raw-loader",
+   "tarball": "https://registry.npmjs.org/raw-loader/-/raw-loader-0.5.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "react",
+   "version": "18.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/react",
+   "tarball": "https://registry.npmjs.org/react/-/react-18.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-dom",
+   "version": "18.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/react",
+   "tarball": "https://registry.npmjs.org/react-dom/-/react-dom-18.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-draggable",
+   "version": "3.3.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mzabriskie/react-draggable",
+   "tarball": "https://registry.npmjs.org/react-draggable/-/react-draggable-3.3.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-ga",
+   "version": "3.3.1",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/react-ga/react-ga",
+   "tarball": "https://registry.npmjs.org/react-ga/-/react-ga-3.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-intl",
+   "version": "6.8.9",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/formatjs/formatjs",
+   "tarball": "https://registry.npmjs.org/react-intl/-/react-intl-6.8.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-intl-redux",
+   "version": "2.4.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ratson/react-intl-redux",
+   "tarball": "https://registry.npmjs.org/react-intl-redux/-/react-intl-redux-2.4.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-is",
+   "version": "16.13.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/react",
+   "tarball": "https://registry.npmjs.org/react-is/-/react-is-16.13.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-is",
+   "version": "18.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/react",
+   "tarball": "https://registry.npmjs.org/react-is/-/react-is-18.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-lifecycles-compat",
+   "version": "3.0.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/reactjs/react-lifecycles-compat",
+   "tarball": "https://registry.npmjs.org/react-lifecycles-compat/-/react-lifecycles-compat-3.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-modal",
+   "version": "3.16.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/reactjs/react-modal",
+   "tarball": "https://registry.npmjs.org/react-modal/-/react-modal-3.16.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-popover",
+   "version": "0.5.10",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/littlebits/react-popover",
+   "tarball": "https://registry.npmjs.org/react-popover/-/react-popover-0.5.10.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-redux",
+   "version": "8.1.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "github:reduxjs/react-redux",
+   "tarball": "https://registry.npmjs.org/react-redux/-/react-redux-8.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-remove-scroll",
+   "version": "2.7.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/react-remove-scroll",
+   "tarball": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-remove-scroll-bar",
+   "version": "2.3.9",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/react-remove-scroll-bar",
+   "tarball": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-responsive",
+   "version": "9.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/contra/react-responsive",
+   "tarball": "https://registry.npmjs.org/react-responsive/-/react-responsive-9.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-router",
+   "version": "7.18.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/remix-run/react-router",
+   "tarball": "https://registry.npmjs.org/react-router/-/react-router-7.18.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-router-dom",
+   "version": "7.18.7",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/remix-run/react-router",
+   "tarball": "https://registry.npmjs.org/react-router-dom/-/react-router-dom-7.18.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-style-proptype",
+   "version": "3.2.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/brigand/react-style-proptype",
+   "tarball": "https://registry.npmjs.org/react-style-proptype/-/react-style-proptype-3.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-style-singleton",
+   "version": "2.2.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/react-style-singleton",
+   "tarball": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-tabs",
+   "version": "5.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/reactjs/react-tabs",
+   "tarball": "https://registry.npmjs.org/react-tabs/-/react-tabs-5.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-tooltip",
+   "version": "4.5.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ReactTooltip/react-tooltip",
+   "tarball": "https://registry.npmjs.org/react-tooltip/-/react-tooltip-4.5.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-virtualized",
+   "version": "9.22.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/bvaughn/react-virtualized",
+   "tarball": "https://registry.npmjs.org/react-virtualized/-/react-virtualized-9.22.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "react-visibility-sensor",
+   "version": "5.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/joshwnj/react-visibility-sensor",
+   "tarball": "https://registry.npmjs.org/react-visibility-sensor/-/react-visibility-sensor-5.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "read-package-json",
+   "version": "2.1.2",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/read-package-json",
+   "tarball": "https://registry.npmjs.org/read-package-json/-/read-package-json-2.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "2.3.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "readable-stream",
+   "version": "3.6.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/readable-stream",
+   "tarball": "https://registry.npmjs.org/readable-stream/-/readable-stream-3.6.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "redux",
+   "version": "4.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "github:reduxjs/redux",
+   "tarball": "https://registry.npmjs.org/redux/-/redux-4.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "redux-throttle",
+   "version": "0.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mathieudutour/redux-throttle",
+   "tarball": "https://registry.npmjs.org/redux-throttle/-/redux-throttle-0.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "regenerator-runtime",
+   "version": "0.13.11",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/regenerator/tree/main/packages/runtime",
+   "tarball": "https://registry.npmjs.org/regenerator-runtime/-/regenerator-runtime-0.13.11.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "require-directory",
+   "version": "2.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/troygoode/node-require-directory",
+   "tarball": "https://registry.npmjs.org/require-directory/-/require-directory-2.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "require-from-string",
+   "version": "2.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/floatdrop/require-from-string",
+   "tarball": "https://registry.npmjs.org/require-from-string/-/require-from-string-2.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "resolve",
+   "version": "1.22.14",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://github.com/browserify/resolve",
+   "tarball": "https://registry.npmjs.org/resolve/-/resolve-1.22.14.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "rimraf",
+   "version": "3.0.2",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/isaacs/rimraf",
+   "tarball": "https://registry.npmjs.org/rimraf/-/rimraf-3.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "rrweb-cssom",
+   "version": "0.8.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/rrweb-io/CSSOM",
+   "tarball": "https://registry.npmjs.org/rrweb-cssom/-/rrweb-cssom-0.8.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safe-buffer",
+   "version": "5.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/feross/safe-buffer",
+   "tarball": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "safer-buffer",
+   "version": "2.1.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/ChALkeR/safer-buffer",
+   "tarball": "https://registry.npmjs.org/safer-buffer/-/safer-buffer-2.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "sax",
+   "version": "1.6.1",
+   "license": "BlueOak-1.0.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/isaacs/sax-js",
+   "tarball": "https://registry.npmjs.org/sax/-/sax-1.6.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "saxes",
+   "version": "6.0.0",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lddubeau/saxes",
+   "tarball": "https://registry.npmjs.org/saxes/-/saxes-6.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "scheduler",
+   "version": "0.23.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/facebook/react",
+   "tarball": "https://registry.npmjs.org/scheduler/-/scheduler-0.23.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "scratch-audio",
+   "version": "2.0.276",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-audio",
+   "tarball": "https://registry.npmjs.org/scratch-audio/-/scratch-audio-2.0.276.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "scratch-l10n",
+   "version": "6.2.20",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-l10n",
+   "tarball": "https://registry.npmjs.org/scratch-l10n/-/scratch-l10n-6.2.20.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "scratch-parser",
+   "version": "6.0.1",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-parser",
+   "tarball": "https://registry.npmjs.org/scratch-parser/-/scratch-parser-6.0.1.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "scratch-render-fonts",
+   "version": "1.0.260",
+   "license": "Apache-2.0 (from licence file)",
+   "licenseDeclaredInPackageJson": false,
+   "repository": "https://github.com/scratchfoundation/scratch-render-fonts",
+   "tarball": "https://registry.npmjs.org/scratch-render-fonts/-/scratch-render-fonts-1.0.260.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "scratch-sb1-converter",
+   "version": "2.0.286",
+   "license": "AGPL-3.0-only",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-sb1-converter",
+   "tarball": "https://registry.npmjs.org/scratch-sb1-converter/-/scratch-sb1-converter-2.0.286.tgz",
+   "copyleft": true,
+   "reviewNeeded": false
+  },
+  {
+   "name": "scratch-translate-extension-languages",
+   "version": "1.0.7",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/scratchfoundation/scratch-translate-extension-languages",
+   "tarball": "https://registry.npmjs.org/scratch-translate-extension-languages/-/scratch-translate-extension-languages-1.0.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "seedrandom",
+   "version": "3.0.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/davidbau/seedrandom",
+   "tarball": "https://registry.npmjs.org/seedrandom/-/seedrandom-3.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "semver",
+   "version": "5.7.3",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/node-semver",
+   "tarball": "https://registry.npmjs.org/semver/-/semver-5.7.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "set-cookie-parser",
+   "version": "2.7.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nfriedly/set-cookie-parser",
+   "tarball": "https://registry.npmjs.org/set-cookie-parser/-/set-cookie-parser-2.7.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "setimmediate",
+   "version": "1.0.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/YuzuJS/setImmediate",
+   "tarball": "https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "shallow-copy",
+   "version": "0.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/shallow-copy",
+   "tarball": "https://registry.npmjs.org/shallow-copy/-/shallow-copy-0.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "shallow-equal",
+   "version": "1.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/moroshko/shallow-equal",
+   "tarball": "https://registry.npmjs.org/shallow-equal/-/shallow-equal-1.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "source-map",
+   "version": "0.5.7",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/mozilla/source-map",
+   "tarball": "https://registry.npmjs.org/source-map/-/source-map-0.5.7.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "source-map",
+   "version": "0.6.1",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/mozilla/source-map",
+   "tarball": "https://registry.npmjs.org/source-map/-/source-map-0.6.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "source-map-js",
+   "version": "1.3.0",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/7rulnik/source-map-js",
+   "tarball": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "spdx-correct",
+   "version": "3.2.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jslicense/spdx-correct.js",
+   "tarball": "https://registry.npmjs.org/spdx-correct/-/spdx-correct-3.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "spdx-exceptions",
+   "version": "2.5.0",
+   "license": "CC-BY-3.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/kemitchell/spdx-exceptions.json",
+   "tarball": "https://registry.npmjs.org/spdx-exceptions/-/spdx-exceptions-2.5.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": true
+  },
+  {
+   "name": "spdx-expression-parse",
+   "version": "3.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jslicense/spdx-expression-parse.js",
+   "tarball": "https://registry.npmjs.org/spdx-expression-parse/-/spdx-expression-parse-3.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "spdx-license-ids",
+   "version": "3.0.24",
+   "license": "CC0-1.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jslicense/spdx-license-ids",
+   "tarball": "https://registry.npmjs.org/spdx-license-ids/-/spdx-license-ids-3.0.24.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "sprintf-js",
+   "version": "1.0.3",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/alexei/sprintf.js",
+   "tarball": "https://registry.npmjs.org/sprintf-js/-/sprintf-js-1.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "startaudiocontext",
+   "version": "1.2.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/tambien/StartAudioContext",
+   "tarball": "https://registry.npmjs.org/startaudiocontext/-/startaudiocontext-1.2.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "static-eval",
+   "version": "2.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/browserify/static-eval",
+   "tarball": "https://registry.npmjs.org/static-eval/-/static-eval-2.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "static-module",
+   "version": "2.2.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/static-module",
+   "tarball": "https://registry.npmjs.org/static-module/-/static-module-2.2.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "strict-uri-encode",
+   "version": "1.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/kevva/strict-uri-encode",
+   "tarball": "https://registry.npmjs.org/strict-uri-encode/-/strict-uri-encode-1.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string_decoder",
+   "version": "1.4.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/string_decoder",
+   "tarball": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.4.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "string-width",
+   "version": "4.2.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/sindresorhus/string-width",
+   "tarball": "https://registry.npmjs.org/string-width/-/string-width-4.2.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "strip-ansi",
+   "version": "6.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chalk/strip-ansi",
+   "tarball": "https://registry.npmjs.org/strip-ansi/-/strip-ansi-6.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "style-mod",
+   "version": "4.1.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://code.haverbeke.berlin/marijn/style-mod",
+   "tarball": "https://registry.npmjs.org/style-mod/-/style-mod-4.1.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "supports-color",
+   "version": "7.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chalk/supports-color",
+   "tarball": "https://registry.npmjs.org/supports-color/-/supports-color-7.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "supports-preserve-symlinks-flag",
+   "version": "1.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inspect-js/node-supports-preserve-symlinks-flag",
+   "tarball": "https://registry.npmjs.org/supports-preserve-symlinks-flag/-/supports-preserve-symlinks-flag-1.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "svgo",
+   "version": "4.1.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/svg/svgo",
+   "tarball": "https://registry.npmjs.org/svgo/-/svgo-4.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "symbol-tree",
+   "version": "3.2.4",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/js-symbol-tree",
+   "tarball": "https://registry.npmjs.org/symbol-tree/-/symbol-tree-3.2.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "text-encoding",
+   "version": "0.7.0",
+   "license": "(Unlicense OR Apache-2.0)",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/inexorabletash/text-encoding",
+   "tarball": "https://registry.npmjs.org/text-encoding/-/text-encoding-0.7.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "through2",
+   "version": "2.0.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/rvagg/through2",
+   "tarball": "https://registry.npmjs.org/through2/-/through2-2.0.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tiny-inflate",
+   "version": "1.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/devongovett/tiny-inflate",
+   "tarball": "https://registry.npmjs.org/tiny-inflate/-/tiny-inflate-1.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tldts",
+   "version": "6.1.86",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/remusao/tldts",
+   "tarball": "https://registry.npmjs.org/tldts/-/tldts-6.1.86.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tldts",
+   "version": "7.6.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/remusao/tldts",
+   "tarball": "https://registry.npmjs.org/tldts/-/tldts-7.6.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tldts-core",
+   "version": "6.1.86",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/remusao/tldts",
+   "tarball": "https://registry.npmjs.org/tldts-core/-/tldts-core-6.1.86.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tldts-core",
+   "version": "7.6.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "ssh://git@github.com/remusao/tldts",
+   "tarball": "https://registry.npmjs.org/tldts-core/-/tldts-core-7.6.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "to-style",
+   "version": "1.3.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/radubrehar/toStyle",
+   "tarball": "https://registry.npmjs.org/to-style/-/to-style-1.3.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tough-cookie",
+   "version": "5.1.2",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/salesforce/tough-cookie",
+   "tarball": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-5.1.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tough-cookie",
+   "version": "6.1.0",
+   "license": "BSD-3-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/salesforce/tough-cookie",
+   "tarball": "https://registry.npmjs.org/tough-cookie/-/tough-cookie-6.1.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tr46",
+   "version": "0.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Sebmaster/tr46.js",
+   "tarball": "https://registry.npmjs.org/tr46/-/tr46-0.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tr46",
+   "version": "5.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/tr46",
+   "tarball": "https://registry.npmjs.org/tr46/-/tr46-5.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tr46",
+   "version": "6.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/tr46",
+   "tarball": "https://registry.npmjs.org/tr46/-/tr46-6.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "transformation-matrix",
+   "version": "1.15.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chrvadala/transformation-matrix",
+   "tarball": "https://registry.npmjs.org/transformation-matrix/-/transformation-matrix-1.15.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tslib",
+   "version": "2.4.0",
+   "license": "0BSD",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Microsoft/tslib",
+   "tarball": "https://registry.npmjs.org/tslib/-/tslib-2.4.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tslib",
+   "version": "2.9.1",
+   "license": "0BSD",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Microsoft/tslib",
+   "tarball": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tslog",
+   "version": "4.11.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/fullstack-build/tslog",
+   "tarball": "https://registry.npmjs.org/tslog/-/tslog-4.11.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "tsx",
+   "version": "4.23.15",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/privatenumber/tsx",
+   "tarball": "https://registry.npmjs.org/tsx/-/tsx-4.23.15.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "twgl.js",
+   "version": "4.24.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/greggman/twgl.js",
+   "tarball": "https://registry.npmjs.org/twgl.js/-/twgl.js-4.24.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "type-check",
+   "version": "0.3.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/gkz/type-check",
+   "tarball": "https://registry.npmjs.org/type-check/-/type-check-0.3.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "typedarray",
+   "version": "0.0.6",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/substack/typedarray",
+   "tarball": "https://registry.npmjs.org/typedarray/-/typedarray-0.0.6.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "typescript",
+   "version": "5.9.3",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/microsoft/TypeScript",
+   "tarball": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "undici",
+   "version": "7.30.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/undici",
+   "tarball": "https://registry.npmjs.org/undici/-/undici-7.30.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "undici-types",
+   "version": "6.21.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/nodejs/undici",
+   "tarball": "https://registry.npmjs.org/undici-types/-/undici-types-6.21.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "unicode-trie",
+   "version": "0.3.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/devongovett/unicode-trie",
+   "tarball": "https://registry.npmjs.org/unicode-trie/-/unicode-trie-0.3.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "uri-js",
+   "version": "4.4.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "http://github.com/garycourt/uri-js",
+   "tarball": "https://registry.npmjs.org/uri-js/-/uri-js-4.4.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "use-callback-ref",
+   "version": "1.3.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/use-callback-ref/",
+   "tarball": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "use-sidecar",
+   "version": "1.1.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/theKashey/use-sidecar",
+   "tarball": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "use-sync-external-store",
+   "version": "1.7.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/react/react",
+   "tarball": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "util-deprecate",
+   "version": "1.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/TooTallNate/util-deprecate",
+   "tarball": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "uuid",
+   "version": "7.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/uuidjs/uuid",
+   "tarball": "https://registry.npmjs.org/uuid/-/uuid-7.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "uuid",
+   "version": "8.3.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/uuidjs/uuid",
+   "tarball": "https://registry.npmjs.org/uuid/-/uuid-8.3.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "validate-npm-package-license",
+   "version": "3.0.4",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/kemitchell/validate-npm-package-license.js",
+   "tarball": "https://registry.npmjs.org/validate-npm-package-license/-/validate-npm-package-license-3.0.4.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "vlq",
+   "version": "0.2.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Rich-Harris/vlq",
+   "tarball": "https://registry.npmjs.org/vlq/-/vlq-0.2.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "w3c-keyname",
+   "version": "2.2.8",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/marijnh/w3c-keyname",
+   "tarball": "https://registry.npmjs.org/w3c-keyname/-/w3c-keyname-2.2.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "w3c-xmlserializer",
+   "version": "5.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/w3c-xmlserializer",
+   "tarball": "https://registry.npmjs.org/w3c-xmlserializer/-/w3c-xmlserializer-5.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "warning",
+   "version": "4.0.3",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/BerkeleyTrue/warning",
+   "tarball": "https://registry.npmjs.org/warning/-/warning-4.0.3.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "wav-encoder",
+   "version": "1.3.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/mohayonao/wav-encoder",
+   "tarball": "https://registry.npmjs.org/wav-encoder/-/wav-encoder-1.3.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "webidl-conversions",
+   "version": "3.0.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/webidl-conversions",
+   "tarball": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-3.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "webidl-conversions",
+   "version": "7.0.0",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/webidl-conversions",
+   "tarball": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-7.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "webidl-conversions",
+   "version": "8.0.1",
+   "license": "BSD-2-Clause",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/webidl-conversions",
+   "tarball": "https://registry.npmjs.org/webidl-conversions/-/webidl-conversions-8.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "whatwg-encoding",
+   "version": "3.1.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/whatwg-encoding",
+   "tarball": "https://registry.npmjs.org/whatwg-encoding/-/whatwg-encoding-3.1.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "whatwg-mimetype",
+   "version": "4.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/whatwg-mimetype",
+   "tarball": "https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-4.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "whatwg-mimetype",
+   "version": "5.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/whatwg-mimetype",
+   "tarball": "https://registry.npmjs.org/whatwg-mimetype/-/whatwg-mimetype-5.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "whatwg-url",
+   "version": "14.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/whatwg-url",
+   "tarball": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-14.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "whatwg-url",
+   "version": "16.0.1",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/whatwg-url",
+   "tarball": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-16.0.1.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "whatwg-url",
+   "version": "5.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/whatwg-url",
+   "tarball": "https://registry.npmjs.org/whatwg-url/-/whatwg-url-5.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "word-wrap",
+   "version": "1.2.5",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jonschlinkert/word-wrap",
+   "tarball": "https://registry.npmjs.org/word-wrap/-/word-wrap-1.2.5.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "wrap-ansi",
+   "version": "7.0.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/chalk/wrap-ansi",
+   "tarball": "https://registry.npmjs.org/wrap-ansi/-/wrap-ansi-7.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "wrappy",
+   "version": "1.0.2",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/npm/wrappy",
+   "tarball": "https://registry.npmjs.org/wrappy/-/wrappy-1.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "ws",
+   "version": "8.23.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/websockets/ws",
+   "tarball": "https://registry.npmjs.org/ws/-/ws-8.23.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "xhr",
+   "version": "2.6.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/naugtur/xhr",
+   "tarball": "https://registry.npmjs.org/xhr/-/xhr-2.6.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "xml-name-validator",
+   "version": "5.0.0",
+   "license": "Apache-2.0",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/jsdom/xml-name-validator",
+   "tarball": "https://registry.npmjs.org/xml-name-validator/-/xml-name-validator-5.0.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "xmlchars",
+   "version": "2.2.0",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/lddubeau/xmlchars",
+   "tarball": "https://registry.npmjs.org/xmlchars/-/xmlchars-2.2.0.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "xtend",
+   "version": "4.0.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/Raynos/xtend",
+   "tarball": "https://registry.npmjs.org/xtend/-/xtend-4.0.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "y18n",
+   "version": "5.0.8",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/yargs/y18n",
+   "tarball": "https://registry.npmjs.org/y18n/-/y18n-5.0.8.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "yargs",
+   "version": "16.2.2",
+   "license": "MIT",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/yargs/yargs",
+   "tarball": "https://registry.npmjs.org/yargs/-/yargs-16.2.2.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  },
+  {
+   "name": "yargs-parser",
+   "version": "20.2.9",
+   "license": "ISC",
+   "licenseDeclaredInPackageJson": true,
+   "repository": "https://github.com/yargs/yargs-parser",
+   "tarball": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-20.2.9.tgz",
+   "copyleft": false,
+   "reviewNeeded": false
+  }
+ ]
+}

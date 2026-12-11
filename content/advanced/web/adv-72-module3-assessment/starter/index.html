@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 3 assessment: class supplies</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- MODULE 3 ASSESSMENT
+       DEBUGGING TASK: this API-connected app has 2 bugs. Use the Console (every request is logged).
+         1 the failed-request handler: try adding an item with an empty name
+         2 after Delete, the list does not match the server
+       PRACTICAL TEST: add a new CRUD feature: RENAME an item (PATCH /items/:id) with validation,
+         and remember the "hide done items" choice between visits (persistence).
+       Data: CodeLab practice API https://api.example.com/items (mock data inside the sandbox). -->
+  <header class="top"><h1>Class supplies</h1></header>
+  <main>
+    <form id="add" class="row card" novalidate>
+      <label>Item <input id="name" maxlength="40"></label>
+      <button type="submit" id="add-btn">Add</button>
+    </form>
+    <p id="msg" role="status"></p>
+    <ul id="items" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

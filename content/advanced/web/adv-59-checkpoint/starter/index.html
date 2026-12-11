@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkpoint 4: task list</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- CHECKPOINT 4 DEBUGGING TASK: 3 bugs.
+       1 a STATE bug: the counter does not match the list after you tick a task
+       2 a VALIDATION gap: blank tasks can be added
+       3 a NAVIGATION problem: one tab never opens its view
+       LIVE CHALLENGE (after fixing): add a "Clear completed" button and explain how the state changes. -->
+  <header class="top">
+    <h1>Tasks</h1>
+    <nav class="tabs" aria-label="Filters">
+      <a href="#/all">All</a>
+      <a href="#/active">Active</a>
+      <a href="#done">Done</a>
+    </nav>
+  </header>
+  <main>
+    <form id="add" class="row card">
+      <label>New task <input id="task" maxlength="60"></label>
+      <button type="submit">Add</button>
+    </form>
+    <p id="count" role="status"></p>
+    <ul id="list" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

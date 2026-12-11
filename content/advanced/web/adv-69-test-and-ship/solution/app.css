@@ -1,0 +1,2 @@
+/* Bug 3 fixed: white-space: nowrap made long names push the page sideways on phones. */
+.member-name { overflow-wrap: anywhere; min-width: 0; }

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>100 notes: search, sort, pages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Notes library</h1></header>
+  <main>
+    <div class="row card">
+      <label>Search <input id="search" type="search" placeholder="e.g. maths"></label>
+      <label>Sort
+        <select id="sort">
+          <option value="newest">Newest first</option>
+          <option value="title">Title A–Z</option>
+          <option value="priority">Priority, then date</option>
+        </select>
+      </label>
+    </div>
+    <p id="status" class="muted" role="status"></p>
+    <ul id="list" class="list"></ul>
+    <nav class="row" aria-label="Pages">
+      <button type="button" id="prev" class="secondary">← Previous</button>
+      <span id="page-info"></span>
+      <button type="button" id="next" class="secondary">Next →</button>
+    </nav>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

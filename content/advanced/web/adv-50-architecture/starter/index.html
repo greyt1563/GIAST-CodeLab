@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Habit Tracker (scaffold)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>Habit Tracker</h1></header>
+  <main>
+    <!-- Architecture (read ARCHITECTURE.txt):
+         storage.js = DATA layer · habits.js = LOGIC layer · ui.js = INTERFACE layer · main.js = connects them -->
+    <form id="add" class="row card">
+      <label>New habit <input id="habit-name" maxlength="40" required></label>
+      <button type="submit">Add</button>
+    </form>
+    <p id="summary" class="muted" role="status"></p>
+    <ul id="habit-list" class="list"></ul>
+  </main>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

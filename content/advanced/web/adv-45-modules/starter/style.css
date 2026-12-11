@@ -1,0 +1,4 @@
+body { font-family: system-ui, sans-serif; background: #f4f6fb; margin: 0; color: #1d2433; }
+.quiz { max-width: 520px; margin: 24px auto; background: white; padding: 16px 24px; border-radius: 12px; }
+.choices { display: grid; gap: 8px; }
+.choices button { font: inherit; padding: 8px 12px; text-align: left; border-radius: 8px; border: 2px solid #c9cfe0; background: white; cursor: pointer; }

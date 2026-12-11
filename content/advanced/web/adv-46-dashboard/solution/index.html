@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><h1>School shop dashboard</h1><p>Sample data in <code>sales.json</code> (made up for practice).</p></header>
+  <main>
+    <label>Month <select id="month"><option value="">All</option><option>Jan</option><option>Feb</option><option>Mar</option></select></label>
+    <section class="cards" id="cards" aria-label="Key numbers"></section>
+    <section class="panel">
+      <h2>Sales by category</h2>
+      <div id="bars" class="bars"></div>
+    </section>
+    <section class="panel">
+      <h2>All sales</h2>
+      <table id="table"><thead><tr><th scope="col">Month</th><th scope="col">Category</th><th scope="col">Amount ($)</th></tr></thead><tbody></tbody></table>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

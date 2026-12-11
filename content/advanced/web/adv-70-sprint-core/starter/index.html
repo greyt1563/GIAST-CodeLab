@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My product</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- PRODUCT TEMPLATE: rename everything for YOUR product (see BRIEF.txt).
+       It already has the pattern from this module: state → render(), save/load with a version,
+       validation with a message, and an empty state. -->
+  <header class="top"><h1>My product</h1></header>
+  <main>
+    <form id="add" class="row card" novalidate>
+      <label>Item <input id="item" maxlength="80"></label>
+      <button type="submit">Add</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <p id="summary" class="muted" role="status"></p>
+    <ul id="list" class="list"></ul>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
