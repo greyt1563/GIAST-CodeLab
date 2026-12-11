@@ -12,3 +12,254 @@ Running 14 tests using 1 worker
   x   9 tests\e2e\learning.spec.ts:116:3 › layout at 390×844: no sideways scrolling, usable menu, On this page bar below the header (2.0m)
   x  10 tests\e2e\learning.spec.ts:116:3 › layout at 430×932: no sideways scrolling, usable menu, On this page bar below the header (2.0m)
   x  11 tests\e2e\learning.spec.ts:116:3 › layout at 768×1024: no sideways scrolling, usable menu, On this page bar below the header (2.0m)
+  x  12 tests\e2e\learning.spec.ts:116:3 › layout at 1024×768: no sideways scrolling, usable menu, On this page bar below the header (2.0m)
+  x  13 tests\e2e\learning.spec.ts:116:3 › layout at 1366×768: no sideways scrolling, usable menu, On this page bar below the header (0ms)
+  -  14 tests\e2e\learning.spec.ts:116:3 › layout at 1920×1080: no sideways scrolling, usable menu, On this page bar below the header
+
+
+  1) tests\e2e\learning.spec.ts:35:1 › Run This puts a lesson example into the Python Lab on the page and runs it 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('py-status')
+    Expected: "Python ready"
+    Timeout: 90000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('py-status') with timeout 90000ms
+      - waiting for getByTestId('py-status')
+
+
+      35 | test('Run This puts a lesson example into the Python Lab on the page and runs it', async ({ page }) => {
+      36 |   await page.goto('/courses/foundation/modules/grade-1-computer-explorer/week-05');
+    > 37 |   await expect(page.getByTestId('py-status')).toHaveText('Python ready', { timeout: 90_000 });
+         |                                               ^
+      38 |   await page.locator('#examples').getByRole('button', { name: /Run This/ }).first().click();
+      39 |   const dialog = page.getByRole('alertdialog');
+      40 |   if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button', { name: /Replace and run/ }).click();
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:37:47
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-Run-This-puts-a-l-1f708-Lab-on-the-page-and-runs-it\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-Run-This-puts-a-l-1f708-Lab-on-the-page-and-runs-it\error-context.md
+
+  2) tests\e2e\learning.spec.ts:46:1 › Python Lab: examples above the editor, a second Run button and line wrapping 
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /Finished in/
+    Received string:  "Which times table? "
+
+    Call Log:
+    - Timeout 30000ms exceeded while waiting on the predicate
+
+      54 |   const dialog = page.getByRole('alertdialog');
+      55 |   if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button', { name: /Replace and run/ }).click();
+    > 56 |   await expect.poll(() => page.getByTestId('py-console').innerText(), { timeout: 30_000 }).toMatch(/Finished in/);
+         |                                                                                            ^
+      57 |   await expect(page.getByTestId('py-run-bottom')).toBeVisible();
+      58 |   await expect(page.locator('.py-editor .cm-lineWrapping')).toHaveCount(1);
+      59 | });
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:56:92
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-Python-Lab-exampl-36dc9-un-button-and-line-wrapping\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-Python-Lab-exampl-36dc9-un-button-and-line-wrapping\error-context.md
+
+  3) tests\e2e\learning.spec.ts:82:1 › My Work: Download All My Work gives a valid ZIP with a manifest 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('py-save')
+    Expected pattern: /Saved/
+    Received string:  "Not saved yet"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('py-save') with timeout 10000ms
+      - waiting for getByTestId('py-save')
+        23 × locator resolved to <span class="py-save" data-testid="py-save">Not saved yet</span>
+           - unexpected value "Not saved yet"
+
+
+      85 |   await page.getByTestId('py-run').click();
+      86 |   await expect.poll(() => page.getByTestId('py-console').innerText(), { timeout: 30_000 }).toMatch(/Finished in/);
+    > 87 |   await expect(page.getByTestId('py-save')).toContainText(/Saved/, { timeout: 10_000 });
+         |                                             ^
+      88 |   await page.goto('/my-work');
+      89 |   await expect(page.getByTestId('save-warning')).toHaveCount(1);
+      90 |   await expect(page.getByTestId('tab-python')).toContainText('Python (1)');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:87:45
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-My-Work-Download--c0dae-a-valid-ZIP-with-a-manifest\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-My-Work-Download--c0dae-a-valid-ZIP-with-a-manifest\error-context.md
+
+  4) tests\e2e\learning.spec.ts:116:3 › layout at 320×568: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('#try')
+
+
+      138 |     await page.locator('#try').scrollIntoViewIfNeeded();
+      139 |     await page.mouse.wheel(0, 400);
+    > 140 |     const header = (await page.locator('.site-header').boundingBox())!;
+          |                                ^
+      141 |     const toc = (await page.locator('.lesson-toc').boundingBox())!;
+      142 |     expect(toc.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+      143 |     // Buttons in the lesson are at least 44 px tall.
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:140:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-320×568-89496-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-320×568-89496-s-page-bar-below-the-header\error-context.md
+
+  5) tests\e2e\learning.spec.ts:116:3 › layout at 375×667: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('#try')
+
+
+      138 |     await page.locator('#try').scrollIntoViewIfNeeded();
+      139 |     await page.mouse.wheel(0, 400);
+    > 140 |     const header = (await page.locator('.site-header').boundingBox())!;
+          |                                ^
+      141 |     const toc = (await page.locator('.lesson-toc').boundingBox())!;
+      142 |     expect(toc.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+      143 |     // Buttons in the lesson are at least 44 px tall.
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:140:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-375×667-94be4-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-375×667-94be4-s-page-bar-below-the-header\error-context.md
+
+  6) tests\e2e\learning.spec.ts:116:3 › layout at 390×844: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('#try')
+
+
+      138 |     await page.locator('#try').scrollIntoViewIfNeeded();
+      139 |     await page.mouse.wheel(0, 400);
+    > 140 |     const header = (await page.locator('.site-header').boundingBox())!;
+          |                                ^
+      141 |     const toc = (await page.locator('.lesson-toc').boundingBox())!;
+      142 |     expect(toc.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+      143 |     // Buttons in the lesson are at least 44 px tall.
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:140:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-390×844-310d7-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-390×844-310d7-s-page-bar-below-the-header\error-context.md
+
+  7) tests\e2e\learning.spec.ts:116:3 › layout at 430×932: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('#try')
+
+
+      138 |     await page.locator('#try').scrollIntoViewIfNeeded();
+      139 |     await page.mouse.wheel(0, 400);
+    > 140 |     const header = (await page.locator('.site-header').boundingBox())!;
+          |                                ^
+      141 |     const toc = (await page.locator('.lesson-toc').boundingBox())!;
+      142 |     expect(toc.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+      143 |     // Buttons in the lesson are at least 44 px tall.
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:140:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-430×932-64890-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-430×932-64890-s-page-bar-below-the-header\error-context.md
+
+  8) tests\e2e\learning.spec.ts:116:3 › layout at 768×1024: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('#try')
+
+
+      138 |     await page.locator('#try').scrollIntoViewIfNeeded();
+      139 |     await page.mouse.wheel(0, 400);
+    > 140 |     const header = (await page.locator('.site-header').boundingBox())!;
+          |                                ^
+      141 |     const toc = (await page.locator('.lesson-toc').boundingBox())!;
+      142 |     expect(toc.y).toBeGreaterThanOrEqual(header.y + header.height - 1);
+      143 |     // Buttons in the lesson are at least 44 px tall.
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:140:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-768×102-0d62d-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-768×102-0d62d-s-page-bar-below-the-header\error-context.md
+
+  9) tests\e2e\learning.spec.ts:116:3 › layout at 1024×768: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 120000ms exceeded.
+    Call log:
+      - waiting for locator('#try')
+
+
+      138 |       await expect(menu).toBeHidden();
+      139 |       await expect(page.locator('#main-nav')).toBeVisible();
+    > 140 |     }
+          |      ^
+      141 |     await page.screenshot({ path: join(SHOTS, `home-${w}x${h}.png`) });
+      142 |
+      143 |     await page.goto('/courses/foundation/modules/grade-1-digital-explorer/week-03');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:140:32
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-1024×76-70e6c-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-1024×76-70e6c-s-page-bar-below-the-header\error-context.md
+
+  10) tests\e2e\learning.spec.ts:116:3 › layout at 1366×768: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  10 failed
+    tests\e2e\learning.spec.ts:35:1 › Run This puts a lesson example into the Python Lab on the page and runs it 
+    tests\e2e\learning.spec.ts:46:1 › Python Lab: examples above the editor, a second Run button and line wrapping 
+    tests\e2e\learning.spec.ts:82:1 › My Work: Download All My Work gives a valid ZIP with a manifest 
+    tests\e2e\learning.spec.ts:116:3 › layout at 320×568: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:116:3 › layout at 375×667: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:116:3 › layout at 390×844: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:116:3 › layout at 430×932: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:116:3 › layout at 768×1024: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:116:3 › layout at 1024×768: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:116:3 › layout at 1366×768: no sideways scrolling, usable menu, On this page bar below the header 
+  1 did not run
+  3 passed (14.9m)

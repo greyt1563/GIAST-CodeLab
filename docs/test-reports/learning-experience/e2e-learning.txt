@@ -1,0 +1,259 @@
+
+Running 14 tests using 1 worker
+
+  ok  1 tests\e2e\learning.spec.ts:16:1 › finish a lesson: Completed ✓ stays after reload and shows on the module and home pages (1.8s)
+  ok  2 tests\e2e\learning.spec.ts:35:1 › Run This puts a lesson example into the Python Lab on the page and runs it (4.6s)
+  ok  3 tests\e2e\learning.spec.ts:46:1 › Python Lab: examples above the editor, a second Run button and line wrapping (4.5s)
+  ok  4 tests\e2e\learning.spec.ts:65:1 › Web Lab shows a loading state, then the preview; a second Run button sits under the console (1.0s)
+  ok  5 tests\e2e\learning.spec.ts:75:1 › Scratch shows a loading state that clears when the editor is ready (5.6s)
+  ok  6 tests\e2e\learning.spec.ts:84:1 › My Work: Download All My Work gives a valid ZIP with a manifest (5.7s)
+  x   7 tests\e2e\learning.spec.ts:121:3 › layout at 320×568: no sideways scrolling, usable menu, On this page bar below the header (1.5s)
+  x   8 tests\e2e\learning.spec.ts:121:3 › layout at 375×667: no sideways scrolling, usable menu, On this page bar below the header (2.3s)
+  x   9 tests\e2e\learning.spec.ts:121:3 › layout at 390×844: no sideways scrolling, usable menu, On this page bar below the header (2.3s)
+  x  10 tests\e2e\learning.spec.ts:121:3 › layout at 430×932: no sideways scrolling, usable menu, On this page bar below the header (2.3s)
+  x  11 tests\e2e\learning.spec.ts:121:3 › layout at 768×1024: no sideways scrolling, usable menu, On this page bar below the header (2.5s)
+  x  12 tests\e2e\learning.spec.ts:121:3 › layout at 1024×768: no sideways scrolling, usable menu, On this page bar below the header (2.1s)
+  x  13 tests\e2e\learning.spec.ts:121:3 › layout at 1366×768: no sideways scrolling, usable menu, On this page bar below the header (2.4s)
+  x  14 tests\e2e\learning.spec.ts:121:3 › layout at 1920×1080: no sideways scrolling, usable menu, On this page bar below the header (2.2s)
+
+
+  1) tests\e2e\learning.spec.ts:121:3 › layout at 320×568: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-320×568-89496-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-320×568-89496-s-page-bar-below-the-header\error-context.md
+
+  2) tests\e2e\learning.spec.ts:121:3 › layout at 375×667: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-375×667-94be4-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-375×667-94be4-s-page-bar-below-the-header\error-context.md
+
+  3) tests\e2e\learning.spec.ts:121:3 › layout at 390×844: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-390×844-310d7-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-390×844-310d7-s-page-bar-below-the-header\error-context.md
+
+  4) tests\e2e\learning.spec.ts:121:3 › layout at 430×932: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-430×932-64890-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-430×932-64890-s-page-bar-below-the-header\error-context.md
+
+  5) tests\e2e\learning.spec.ts:121:3 › layout at 768×1024: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-768×102-0d62d-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-768×102-0d62d-s-page-bar-below-the-header\error-context.md
+
+  6) tests\e2e\learning.spec.ts:121:3 › layout at 1024×768: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-1024×76-70e6c-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-1024×76-70e6c-s-page-bar-below-the-header\error-context.md
+
+  7) tests\e2e\learning.spec.ts:121:3 › layout at 1366×768: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-1366×76-81138-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-1366×76-81138-s-page-bar-below-the-header\error-context.md
+
+  8) tests\e2e\learning.spec.ts:121:3 › layout at 1920×1080: no sideways scrolling, usable menu, On this page bar below the header 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "print(\"Hello World\")",
+    +   "print('Hello World')",
+    +   "say [Hello World]",
+    + ]
+
+      150 |     // Buttons in the lesson are at least 44 px tall.
+      151 |     const small = await page.$$eval('.lesson-section button:not([disabled])', (bs) => bs.filter((b) => (b as HTMLElement).offsetParent && b.getBoundingClientRect().height < 43.5).map((b) => b.textContent));
+    > 152 |     expect(small).toEqual([]);
+          |                   ^
+      153 |     await page.screenshot({ path: join(SHOTS, `lesson-${w}x${h}.png`) });
+      154 |
+      155 |     await page.goto('/my-work');
+        at C:\Users\guddu\Codes\Giast Codelab\tests\e2e\learning.spec.ts:152:19
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\learning-layout-at-1920×10-788a0-s-page-bar-below-the-header\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\learning-layout-at-1920×10-788a0-s-page-bar-below-the-header\error-context.md
+
+  8 failed
+    tests\e2e\learning.spec.ts:121:3 › layout at 320×568: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 375×667: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 390×844: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 430×932: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 768×1024: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 1024×768: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 1366×768: no sideways scrolling, usable menu, On this page bar below the header 
+    tests\e2e\learning.spec.ts:121:3 › layout at 1920×1080: no sideways scrolling, usable menu, On this page bar below the header 
+  6 passed (56.6s)
