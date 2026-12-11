@@ -32,7 +32,7 @@ describe('child view of every lesson', () => {
     expect(text).toMatch(/Python Lab/);
     expect(text).toMatch(/Run/);
     // The teacher section still has the PDF's Colab plan.
-    expect(l.session?.liveCoding?.steps.join(' ')).toMatch(/colab/i);
+    expect((l.session?.liveCoding?.steps ?? []).join(' ')).toMatch(/colab/i);
   });
 
   it('Foundation Week 1 says what the child makes, not a calculation result', () => {
