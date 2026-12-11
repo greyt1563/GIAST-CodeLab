@@ -1,6 +1,6 @@
 {
   "name": "giast-codelab",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "description": "Giast CodeLab - browser-based coding practice for GIAST Logic Bloom, Young Innovators and Foundation Program students",
   "license": "AGPL-3.0-only",

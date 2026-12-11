@@ -19,8 +19,8 @@ export function crc32(bytes: Uint8Array): number {
   return (c ^ 0xffffffff) >>> 0;
 }
 
-/** Build a .zip archive from text files. Names may contain folders ("js/app.js"). */
-export function makeZip(files: { name: string; content: string }[], date = new Date()): Uint8Array<ArrayBuffer> {
+/** Build a .zip archive from text or binary files. Names may contain folders ("js/app.js"). */
+export function makeZip(files: { name: string; content: string | Uint8Array }[], date = new Date()): Uint8Array<ArrayBuffer> {
   const enc = new TextEncoder();
   const dosTime = ((date.getHours() & 31) << 11) | ((date.getMinutes() & 63) << 5) | (Math.floor(date.getSeconds() / 2) & 31);
   const dosDate = (((date.getFullYear() - 1980) & 127) << 9) | (((date.getMonth() + 1) & 15) << 5) | (date.getDate() & 31);
@@ -29,7 +29,7 @@ export function makeZip(files: { name: string; content: string }[], date = new D
   let offset = 0;
   for (const f of files) {
     const name = enc.encode(f.name);
-    const data = enc.encode(f.content);
+    const data = typeof f.content === 'string' ? enc.encode(f.content) : f.content;
     const crc = crc32(data);
     const local = new Uint8Array(30 + name.length + data.length);
     const lv = new DataView(local.buffer);

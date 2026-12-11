@@ -19,6 +19,7 @@ import {
   emptyLearner,
   LEARNER_KEY,
   localDate,
+  mergeLearners,
   migrateLegacy,
   parseLearner,
   programRun,
@@ -189,3 +190,8 @@ export function saveCriteria(lessonId: string, ticks: number[]): void {
 }
 
 export const isComplete = (s: LearnerState, lessonId: string) => !!s.completions[lessonId];
+
+/** Merge a validated learner record (from a backup) into this device's record. Nothing is removed. */
+export function mergeLearnerFromBackup(other: LearnerState): void {
+  update((s) => mergeLearners(s, other));
+}

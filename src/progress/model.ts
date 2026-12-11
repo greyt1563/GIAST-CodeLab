@@ -390,3 +390,32 @@ export function continueTarget(lessonIds: string[], completed: (id: string) => b
   }
   return { kind: lessonIds.some(completed) ? 'next' : 'start', lessonId: firstOpen };
 }
+
+/**
+ * Merge a learner record from a backup into the current one without losing
+ * anything from either: completions keep the earliest date, stars and badges
+ * keep the best, the points ledger is a union by event id (so nothing is paid
+ * twice), practice days are a union, last lessons keep the most recent.
+ */
+export function mergeLearners(a: LearnerState, b: LearnerState): LearnerState {
+  const completions = { ...b.completions, ...a.completions };
+  for (const [id, c] of Object.entries(b.completions)) if (a.completions[id] && c.at < a.completions[id].at) completions[id] = c;
+  const stars = { ...a.stars };
+  for (const [id, n] of Object.entries(b.stars)) stars[id] = Math.max(stars[id] ?? 0, n);
+  const badges = { ...b.badges, ...a.badges };
+  const lastLesson = { ...a.lastLesson };
+  for (const [c, v] of Object.entries(b.lastLesson)) if (!lastLesson[c] || v.at > lastLesson[c].at) lastLesson[c] = v;
+  const criteria = { ...a.criteria };
+  for (const [id, t] of Object.entries(b.criteria)) criteria[id] = [...new Set([...(criteria[id] ?? []), ...t])].sort((x, y) => x - y);
+  return {
+    ...a,
+    completions,
+    stars,
+    ledger: { ...b.ledger, ...a.ledger },
+    badges,
+    practiceDays: normaliseDays([...a.practiceDays, ...b.practiceDays]),
+    lastLesson,
+    criteria,
+    migratedAt: a.migratedAt ?? b.migratedAt,
+  };
+}
