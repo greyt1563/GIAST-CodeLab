@@ -35,7 +35,10 @@ export function CompletionPanel({ lesson, progress, next, nextWeek }: { lesson: 
   const [justFinished, setJustFinished] = useState(false);
   const missing = PARTS.filter((p) => progress[p.part] !== 'complete');
   const points = Object.entries(state.ledger)
-    .filter(([id]) => id.split(':').includes(lesson.id))
+    .filter(([id]) => {
+      const rest = id.slice(id.indexOf(':') + 1);
+      return !id.startsWith('badge:') && !id.startsWith('module:') && (rest === lesson.id || rest.startsWith(`${lesson.id}/`));
+    })
     .reduce((n, [, e]) => n + e.points, 0);
   const badgesHere = BADGES.filter((b) => state.badges[b.id]?.lessonId === lesson.id);
   const upcoming = nextBadge(state);

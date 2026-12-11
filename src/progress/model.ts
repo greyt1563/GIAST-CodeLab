@@ -273,7 +273,7 @@ export type ModuleIndex = Record<string, string[]>;
 export function codeHasLoop(code: string, language: 'python' | 'javascript' | 'html' | 'scratch'): boolean {
   const src = code.replace(/#.*$/gm, '').replace(/\/\/.*$/gm, '');
   if (language === 'python') return /^\s*(for\s+.+\s+in\s+.+|while\s+.+):/m.test(src);
-  if (language === 'javascript' || language === 'html') return /\b(for\s*\(|while\s*\(|\.forEach\s*\(|\.map\s*\()/.test(src);
+  if (language === 'javascript' || language === 'html') return /(\bfor\s*\(|\bwhile\s*\(|\.forEach\s*\(|\.map\s*\()/.test(src);
   return false;
 }
 

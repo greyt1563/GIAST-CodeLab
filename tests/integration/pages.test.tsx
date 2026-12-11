@@ -32,8 +32,11 @@ describe('pages', () => {
 
   it('module page shows lessons in order', () => {
     at('/courses/logic-bloom/modules/code-explorers');
-    const links = screen.getAllByRole('link').filter((a) => /\/week-0\d$/.test(a.getAttribute('href') ?? ''));
+    const links = screen.getAllByRole('link').filter((a) => a.closest('.lesson-list') && /\/week-0\d$/.test(a.getAttribute('href') ?? ''));
     expect(links.map((a) => a.getAttribute('href')?.slice(-2))).toEqual(['01', '02', '03', '04', '05', '06']);
+    // One primary action: Start Learning opens the first lesson.
+    expect(screen.getByTestId('continue-learning')).toHaveAttribute('href', expect.stringMatching(/week-01$/));
+    expect(screen.getByTestId('continue-learning')).toHaveTextContent(/Start Learning/);
   });
 
   it('lesson page shows every section, breadcrumbs and navigation', () => {
@@ -76,9 +79,13 @@ describe('pages', () => {
     await kvSet('progress/logic-bloom/week-01', { check: 'complete' });
     at('/my-work');
     expect(await screen.findByText(/Meet Scratch/)).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /clear all/i }));
+    expect(screen.getByTestId('tab-scratch')).toHaveTextContent('Scratch (1)');
+    // Two steps: open the panel (it lists what will go), then confirm in a dialog.
+    await user.click(screen.getByTestId('delete-all-start'));
+    expect(screen.getByTestId('delete-all-panel')).toHaveTextContent(/1 Scratch project/);
+    await user.click(screen.getByTestId('delete-all-continue'));
     const dialog = await screen.findByRole('alertdialog');
-    await user.click(within(dialog).getByRole('button', { name: /delete|clear|yes/i }));
+    await user.click(within(dialog).getByRole('button', { name: /yes, delete everything/i }));
     await waitFor(() => expect(screen.queryByText(/Meet Scratch/)).not.toBeInTheDocument());
   });
 });
@@ -110,7 +117,7 @@ describe('GIAST Foundation Program pages', () => {
     const months = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
     expect(months).toEqual(expect.arrayContaining([expect.stringMatching(/^Month 5:/), expect.stringMatching(/^Month 8:/)]));
     expect(document.body.textContent).toMatch(/Assessment/);
-    expect(screen.getAllByRole('link').filter((a) => /\/week-\d\d$/.test(a.getAttribute('href') ?? ''))).toHaveLength(16);
+    expect(screen.getAllByRole('link').filter((a) => a.closest('.lesson-list') && /\/week-\d\d$/.test(a.getAttribute('href') ?? ''))).toHaveLength(16);
   });
 
   it('a lesson shows the full session plan, the 120-minute split, its PDF page and a visible adaptation', () => {
