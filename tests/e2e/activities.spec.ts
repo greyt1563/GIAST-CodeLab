@@ -36,11 +36,14 @@ test('simulation draws on the canvas and responds to Start', async ({ page }) =>
   expect(errors).toEqual([]);
 });
 
-test('Python lessons still offer the optional Colab notebook download', async ({ page }) => {
+test('Python lessons still offer the optional Colab notebook download, in For Teachers', async ({ page }) => {
   await page.goto('/courses/young-innovators/modules/visual-python/week-58');
-  const link = page.getByRole('link', { name: /download .*notebook|\.ipynb/i }).first();
+  // The child view has no Colab; teachers find the notebook in the collapsed For Teachers section.
+  await expect(page.locator('.lesson-section').filter({ hasText: /Google Colab/ })).toHaveCount(0);
+  await page.locator('#teachers > summary').click();
+  const link = page.locator('#teachers').getByRole('link', { name: /download .*notebook|\.ipynb/i }).first();
   await expect(link).toHaveAttribute('href', /notebooks\/yi-58-meet-python\.ipynb$/);
-  await expect(page.getByText(/Prefer Google Colab\?/)).toBeVisible();
+  await expect(page.getByText(/Optional: Google Colab notebook/)).toBeVisible();
 });
 
 test('keyboard: skip link moves focus to main content', async ({ page }) => {

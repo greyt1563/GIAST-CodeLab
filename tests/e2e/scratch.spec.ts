@@ -104,8 +104,9 @@ test('Scratch workflow: starter, run/stop, autosave, restore, export, import, de
   await expect(page.getByTestId('save-status')).toContainText('Saved in this browser');
   await page.goto('/my-work');
   await expect(page.getByText(lesson.title).first()).toBeVisible();
-  await page.getByRole('button', { name: /clear all/i }).click();
-  await page.getByRole('alertdialog').getByRole('button', { name: /delete|clear/i }).click();
+  await page.getByTestId('delete-all-start').click();
+  await page.getByTestId('delete-all-continue').click();
+  await page.getByRole('alertdialog').getByRole('button', { name: /yes, delete everything/i }).click();
   await expect(page.getByText(/no saved projects|nothing saved|no projects/i).first()).toBeVisible();
 
   expect(errors.filter((e) => !/favicon/.test(e))).toEqual([]);

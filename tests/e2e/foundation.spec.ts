@@ -52,7 +52,7 @@ for (const group of [0, 1]) {
 
 test('course → grade → month → lesson navigation', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Open Foundation Program' }).click();
+  await page.locator('.course-card h2 a[href="/courses/foundation"]').click();
   await expect(page).toHaveURL(/\/courses\/foundation$/);
   await page.getByRole('link', { name: /^Grade 3:/ }).click();
   await expect(page).toHaveURL(/grade-3-python-beginner$/);

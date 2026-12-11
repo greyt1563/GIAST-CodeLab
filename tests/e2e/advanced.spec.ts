@@ -91,7 +91,7 @@ test('home → Advanced Program → module → lesson, with back/forward and pre
   const errors = watchErrors(page);
   await page.goto('/');
   await expect(page.getByText(/Ages 13.14/).first()).toBeVisible();
-  await page.getByRole('link', { name: /Open .*Advanced Program/ }).first().click();
+  await page.locator('.course-card h2 a[href="/courses/advanced"]').click();
   await expect(page).toHaveURL(/\/courses\/advanced$/);
   await page.locator('a[href$="/modules/module-4-ai-capstone-innovation"]').first().click();
   await expect(page).toHaveURL(/module-4-ai-capstone-innovation$/);

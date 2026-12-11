@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.4.0 — Learning experience: child-first lessons, progress, rewards and My Work backup (11 December 2026)
+
+### Added
+- **Child-first lesson page:** Learn → Try → Make → Quiz → Finish. Teacher material (session plan, timings, notes, the Colab notebook, the original curriculum wording and sources) moved into a collapsed **For Teachers** section. Nothing was removed.
+- **Completion:**
+  - **I Finished This Lesson**, which becomes **Completed ✓**; automatic completion when the activity, debugging task and quiz are done (never just for opening a lesson).
+  - Course and module progress counted from unique lesson ids; **Start Learning** / **Continue Learning** on home, course and module pages.
+  - A versioned learner record with migration from 1.3.0 progress.
+- **Rewards:** 1–3 stars per lesson, points from one table, the First Program, First Loop, First Game and First Project badges (plus Three-Day Streak, Ten Lessons and Module Master), local-date streaks, duplicate-proof payments, and a rewards summary with the next achievement.
+- **Code examples:** formatted, runnable examples for 29 lessons, with line numbers, colours, **Copy Code** and **Run This** (into the lesson's Python Lab or the Python Lab page). Every example runs in real Pyodide in the tests.
+- **Course cards:** "Pick this if…" on each course, an explanation of how Young Innovators and the Foundation Program differ, and one primary button per card.
+- **Mobile menu:** a ☰ Menu button under 900 px, with an active-page indicator.
+- **My Work:**
+  - Scratch, Python and Web tabs with counts, and one save warning.
+  - **Download All My Work** (a ZIP with a manifest, README, the real project files and progress).
+  - **Restore from a backup**, checked first, with no silent overwrites.
+- **Loading states** for Web Lab and Scratch, with an error message and **Try again**; spinners respect reduced motion.
+
+### Changed
+- Grade 3 of the Foundation Program is now called **Developer Tools, OOP + Math Logic**. The PDF name is shown for teachers, and the URL is unchanged.
+- The fourth course is called **NextGen Coders Lab** everywhere (nav, cards, My Work, About, footer).
+- Foundation Week 5 uses the built-in Python Lab; Google Colab is only offered to teachers.
+- Python Lab: the examples are above the editor, child-friendly hints, a second Run button under the output, and line wrapping; Web Lab has a second Run button and line wrapping.
+- Accessibility:
+  - buttons and controls are at least 44×44 px;
+  - quiz numbers no longer overlap the questions;
+  - ordering uses labelled Up and Down buttons and keeps keyboard focus on the moved item;
+  - disabled buttons say why;
+  - success criteria are real checkboxes.
+- The sticky "On this page" bar sits below the header at every size, with a solid background.
+- Week 1's "What you are making" describes the sorted list, not a stray number.
+- "Delete everything" moved to a "Manage data" area and needs two steps.
+
+### Fixed
+- Loop detection for JavaScript `forEach` and `map` calls (found by the new tests).
+
+### Tests
+New:
+
+- `tests/unit/progress-model.test.ts`, `progress-store.test.ts`, `highlight.test.ts`, `backup.test.ts`;
+- `tests/integration/learning.test.tsx`;
+- `tests/curriculum/child-view.test.ts`;
+- `tests/python/code-examples.test.ts`;
+- `tests/e2e/learning.spec.ts`, including layout checks at 8 screen sizes.
+
+Updated the My Work, module-page and course-link tests for the new UI. See `docs/TESTING_REPORT.md`.
+
 ## 1.3.0 — GIAST NextGen Coders Lab Advanced Program (11 December 2026)
 
 ### Added

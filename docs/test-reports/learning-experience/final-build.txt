@@ -1,0 +1,60 @@
+
+> giast-codelab@1.4.0 build
+> npm run assets:copy && npm run licenses && tsc --noEmit -p tsconfig.json && vite build && npm run source:zip
+
+
+> giast-codelab@1.4.0 assets:copy
+> npm run scratch:copy && npm run pyodide:copy
+
+
+> giast-codelab@1.4.0 scratch:copy
+> node scripts/copy-scratch-gui.mjs
+
+Patched 2 webpack public path assignment(s).
+Copied @scratch/scratch-gui@16.0.1 (AGPL-3.0-only) to public/scratch/gui (102.6 MB)
+
+> giast-codelab@1.4.0 pyodide:copy
+> node scripts/copy-pyodide.mjs
+
+Copied Pyodide 314.0.8 (13.5 MB) to public/pyodide/314.0.8/
+
+> giast-codelab@1.4.0 licenses
+> node scripts/license-inventory.mjs
+
+Licence inventory: 552 packages, 11 AGPL, 15 flagged for review.
+[36mvite v8.4.2 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 444 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              2.28 kB │ gzip:   0.94 kB
+dist/assets/python.worker-CLnGqoIc.js       71.53 kB
+dist/assets/index-BrQ7Zc9F.css              45.74 kB │ gzip:  10.17 kB
+dist/assets/PythonWorkspace-B56ryVbg.js     43.39 kB │ gzip:  15.01 kB
+dist/assets/WebLab-Co42Btf2.js             152.68 kB │ gzip:  61.65 kB
+dist/assets/CodeEditor-Bzb52FdU.js         473.61 kB │ gzip: 158.83 kB
+dist/assets/index-DrsYqwHR.js            2,449.31 kB │ gzip: 728.71 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 1500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 3.77s[39m
+[33m[PLUGIN_TIMINGS] JavaScript callbacks ran for 3.5s of the 3.7s build (92%).
+
+  total  %build  calls   avg   max  callback
+   2.9s     78%      1  2.9s  2.9s  plugin vite:prepare-out-dir · renderStart
+      -       -    278     -     -  plugin vite:asset · load
+      -       -      2     -     -  plugin vite:css · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+[39m
+
+> giast-codelab@1.4.0 source:zip
+> node scripts/make-source-archive.mjs
+
+Source archive: 616 files, 2.48 MB -> dist/source/giast-codelab-source.zip

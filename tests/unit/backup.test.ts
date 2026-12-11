@@ -8,7 +8,7 @@ import { listPython, loadPython, savePython } from '../../src/python/files';
 import { applyBackup, BACKUP_FORMAT, buildBackupZip, collectBackup, isBackupKey, readBackup, safeSegment, safeZipPath, type BackupSource } from '../../src/storage/backup';
 import { clearAll, getProject, kvGet, kvSet, putProject } from '../../src/storage/db';
 import { APP_VERSION } from '../../src/version';
-import { loadWeb, saveWeb } from '../../src/weblab/files';
+import { loadWeb } from '../../src/weblab/files';
 
 const ab = (b: Uint8Array) => b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer;
 const sb3 = ab(readFileSync(join(__dirname, '../../public/assets/starters/lb-07-meet-scratch.sb3')));
