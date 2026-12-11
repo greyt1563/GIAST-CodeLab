@@ -9,6 +9,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { StorageNotice } from '../components/StorageNotice';
+import { reportProgramRun } from '../progress/store';
 import { downloadBlob, downloadText } from '../utils/download';
 import { CodeEditor, type CodeEditorHandle } from './CodeEditor';
 import { PythonController, type RuntimeStatus } from './controller';
@@ -34,11 +35,17 @@ export interface PythonWorkspaceProps {
   turtle?: boolean;
   /** Download file name (e.g. my_name.py); defaults to one made from name. */
   fileName?: string;
+  /**
+   * Load an example into the editor and run it ("Run This" and the Examples
+   * gallery). A new id triggers it; if the editor holds the learner's own code,
+   * they are asked before it is replaced.
+   */
+  request?: { id: number; code: string; title: string } | null;
 }
 
 type SaveState = 'loading' | 'saved' | 'unsaved' | 'saving' | 'failed';
 type ConsoleLine = { kind: 'out' | 'err' | 'info' | 'friendly'; text: string };
-type Pending = null | { kind: 'reset' } | { kind: 'solution' } | { kind: 'import'; code: string; name: string };
+type Pending = null | { kind: 'reset' } | { kind: 'solution' } | { kind: 'import'; code: string; name: string } | { kind: 'example'; code: string; title: string };
 
 const AUTOSAVE_MS = 800;
 const MAX_CONSOLE_CHARS = 60_000;
@@ -52,7 +59,9 @@ const STATUS_TEXT: Record<RuntimeStatus, string> = {
   error: 'Python could not start',
 };
 
-export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileName }: PythonWorkspaceProps) {
+export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileName, request }: PythonWorkspaceProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const handledRequest = useRef<number | null>(null);
   const askedRef = useRef(false);
   const editor = useRef<CodeEditorHandle>(null);
   const canvas = useRef<TurtleCanvasHandle>(null);
@@ -224,6 +233,7 @@ export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileNam
     turtleThisRun.current = false;
     const src = editor.current?.getCode() ?? code.current;
     const outcome = await controller.run(src);
+    if (outcome.kind === 'finished' && outcome.result?.ok && src.trim()) reportProgramRun({ code: src, language: 'python', lessonId: slot.includes('/') ? slot : undefined });
     setAsk(null);
     // Keep the Turtle panel only if this program used turtle; a switch to ordinary Python removes it.
     setTurtleUsed(turtleThisRun.current || Boolean(outcome.result && 'turtle' in outcome.result && outcome.result.turtle));
@@ -304,14 +314,34 @@ export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileNam
     }
   };
 
+  /* "Run This" / Examples: load code into the editor (asking first if it would replace the learner's own code) and run it. */
+  const runExample = useCallback(
+    (c: string) => {
+      replaceCode(c);
+      setNotice({ kind: 'info', text: 'The example is in the editor. It is running now.' });
+      void run();
+    },
+    [replaceCode, run],
+  );
+  useEffect(() => {
+    if (!request || initial === null || handledRequest.current === request.id) return;
+    handledRequest.current = request.id;
+    sectionRef.current?.scrollIntoView?.({ block: 'start' });
+    const current = (editor.current?.getCode() ?? code.current).trim();
+    if (!current || current === starter.trim() || current === request.code.trim()) runExample(request.code);
+    else setPending({ kind: 'example', code: request.code, title: request.title });
+  }, [request, initial, starter, runExample]);
+
   const fileBase = safePyName(fileName ?? name).replace(/\.py$/, '');
   const running = status === 'running' || status === 'input' || status === 'app';
+  /** A program is executing or waiting for an answer: Run is disabled so it cannot start twice. */
+  const busy = status === 'running' || status === 'input';
 
   return (
-    <section className={`py-workspace${full ? ' fullscreen' : ''}`} aria-label="Python Lab" data-status={status} data-runs={runs}>
+    <section ref={sectionRef} className={`py-workspace${full ? ' fullscreen' : ''}`} aria-label="Python Lab" data-status={status} data-runs={runs}>
       <div className="py-toolbar" role="toolbar" aria-label="Python Lab controls">
-        <button type="button" className="btn run" onClick={() => void run()} disabled={initial === null} aria-keyshortcuts="Control+Enter Meta+Enter">
-          ▶ Run
+        <button type="button" className="btn run" onClick={() => void run()} disabled={initial === null || busy} aria-keyshortcuts="Control+Enter Meta+Enter" data-testid="py-run">
+          {busy ? '⏳ Running…' : '▶ Run'}
         </button>
         <button type="button" className="btn stop" onClick={stop} disabled={!running}>
           ■ Stop
@@ -358,10 +388,15 @@ export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileNam
       <div className="py-grid">
         <div className="py-code">
           <h3 className="py-pane-title" id={`${slot}-code-h`}>
-            Code <span className="small">(Ctrl+Enter runs · Tab indents · Esc then Tab leaves the editor)</span>
+            Code
           </h3>
+          <p className="py-hint" id={`${slot}-hint`}>
+            Type your code and press <strong>▶ Run</strong>. Need help? Choose an example or look at the steps above.
+          </p>
           {initial === null ? (
-            <p className="hint">Loading your code…</p>
+            <div className="loading-box py-editor-placeholder" role="status">
+              <span className="spinner" aria-hidden="true" /> Loading your code…
+            </div>
           ) : (
             <CodeEditor ref={editor} initialCode={initial} onChange={onChange} onRun={() => void run()} label={`Python code for ${name}`} errorLine={errorLine} />
           )}
@@ -465,8 +500,32 @@ export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileNam
               <span className="small">Press Enter to send. ■ Stop cancels the program.</span>
             </form>
           )}
+          <div className="py-run-again">
+            <button type="button" className="btn run" onClick={() => void run()} disabled={initial === null || busy} aria-label={busy ? 'Running…' : 'Run the program again'} data-testid="py-run-bottom">
+              {busy ? '⏳ Running…' : '▶ Run again'}
+            </button>
+            {running && (
+              <button type="button" className="btn stop" onClick={stop}>
+                ■ Stop
+              </button>
+            )}
+          </div>
         </div>
       </div>
+      <details className="py-help">
+        <summary>Keyboard shortcuts</summary>
+        <ul>
+          <li>
+            <kbd>Ctrl</kbd> + <kbd>Enter</kbd> (or <kbd>⌘</kbd> + <kbd>Enter</kbd> on a Mac) runs your code while you are typing in the editor.
+          </li>
+          <li>
+            <kbd>Tab</kbd> indents a line inside the editor.
+          </li>
+          <li>
+            To leave the editor with the keyboard, press <kbd>Esc</kbd> and then <kbd>Tab</kbd>.
+          </li>
+        </ul>
+      </details>
       {solution && (
         <details className="py-solution">
           <summary>Show a possible solution (try on your own first!)</summary>
@@ -481,13 +540,23 @@ export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileNam
       <StorageNotice file=".py" />
       <ConfirmDialog
         open={pending !== null}
-        title={pending?.kind === 'import' ? `Open ${pending.name}?` : pending?.kind === 'solution' ? 'Use the solution?' : 'Reset to the starter code?'}
+        title={
+          pending?.kind === 'import'
+            ? `Open ${pending.name}?`
+            : pending?.kind === 'solution'
+              ? 'Use the solution?'
+              : pending?.kind === 'example'
+                ? `Run the example “${pending.title}”?`
+                : 'Reset to the starter code?'
+        }
         message={
           pending?.kind === 'import'
             ? 'This replaces the code in the editor. Download a .py copy first if you want to keep it.'
-            : 'This replaces your code in the editor. Download a .py copy first if you want to keep it.'
+            : pending?.kind === 'example'
+              ? 'The example will replace the code that is in the editor now. Press ⬇ Download .py first if you want to keep your code.'
+              : 'This replaces your code in the editor. Download a .py copy first if you want to keep it.'
         }
-        confirmLabel={pending?.kind === 'import' ? 'Open file' : pending?.kind === 'solution' ? 'Use solution' : 'Reset'}
+        confirmLabel={pending?.kind === 'import' ? 'Open file' : pending?.kind === 'solution' ? 'Use solution' : pending?.kind === 'example' ? 'Replace and run' : 'Reset'}
         danger
         onCancel={() => setPending(null)}
         onConfirm={() => {
@@ -497,7 +566,8 @@ export function PythonWorkspace({ slot, name, starter, solution, onUsed, fileNam
           if (p.kind === 'import') {
             replaceCode(p.code);
             setNotice({ kind: 'info', text: `Opened ${p.name}.` });
-          } else if (p.kind === 'solution' && solution) replaceCode(solution);
+          } else if (p.kind === 'example') runExample(p.code);
+          else if (p.kind === 'solution' && solution) replaceCode(solution);
           else replaceCode(starter);
         }}
       />

@@ -6,6 +6,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { StorageNotice } from '../components/StorageNotice';
+import { LoadingState } from '../components/LoadingState';
+import { reportProgramRun } from '../progress/store';
 import { deleteProject, getProject, putProject } from '../storage/db';
 import { Sb3Error, safeFileName, validateSb3 } from '../storage/sb3';
 import { assetUrl, downloadBlob } from '../utils/download';
@@ -24,6 +26,8 @@ interface Props {
 type Pending = null | { kind: 'reset' | 'new' | 'delete' } | { kind: 'import'; data: ArrayBuffer; name: string };
 
 const AUTOSAVE_DELAY = 1500;
+/** If the editor has not said "ready" by then, show an error with Try again instead of an endless spinner. */
+const READY_TIMEOUT_MS = 60_000;
 
 export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -38,6 +42,8 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
   const [pending, setPending] = useState<Pending>(null);
   const [full, setFull] = useState(false);
   const [busy, setBusy] = useState(false);
+  /** Bumped by "Try again" to load a fresh editor iframe. */
+  const [attempt, setAttempt] = useState(0);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const fileInput = useRef<HTMLInputElement>(null);
   const dirty = useRef(false);
@@ -102,6 +108,7 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
     const bridge = new ScratchBridge(frame, (ev) => {
       if (ev.type === 'ready') {
         setReady(true);
+        setLoadError(null);
         loadInitial();
       } else if (ev.type === 'changed') {
         dirty.current = true;
@@ -111,12 +118,17 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
         saveTimer.current = setTimeout(() => void saveNow(), AUTOSAVE_DELAY);
       } else if (ev.type === 'run-state') {
         setRunning(ev.running);
-        if (ev.running) onUsed?.();
+        if (ev.running) {
+          onUsed?.();
+          reportProgramRun({ language: 'scratch', lessonId });
+        }
       } else if (ev.type === 'error') {
         setLoadError(ev.message);
       }
     });
     bridgeRef.current = bridge;
+    setLoadError(null);
+    const readyTimer = setTimeout(() => setLoadError((e) => e ?? 'The Scratch editor is taking too long to start. Check your internet connection and try again.'), READY_TIMEOUT_MS);
     const onHide = () => {
       if (dirty.current) void saveNow();
     };
@@ -125,14 +137,15 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
     return () => {
       if (dirty.current) void saveNow();
       clearTimeout(saveTimer.current);
+      clearTimeout(readyTimer);
       document.removeEventListener('visibilitychange', onHide);
       window.removeEventListener('pagehide', onHide);
       bridge.dispose();
       bridgeRef.current = null;
     };
-    // The iframe is recreated (key) when the lesson changes.
+    // The iframe is recreated (key) when the lesson changes or after "Try again".
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lessonId]);
+  }, [lessonId, attempt]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setFull(false);
@@ -265,10 +278,30 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
           </button>
         </div>
       )}
-      {loadError && <div className="scratch-message msg-error" role="alert">The Scratch editor could not start: {loadError}</div>}
-      <div className="scratch-frame-wrap">
-        {!ready && !loadError && <div className="scratch-loading">Loading the Scratch editor… (this can take a few seconds the first time)</div>}
-        <iframe key={lessonId} ref={frameRef} title="Scratch 3 editor" src={assetUrl('scratch/editor.html')} className="scratch-frame" allow="autoplay" />
+      <div className="scratch-frame-wrap" data-ready={ready ? 'true' : 'false'}>
+        {(!ready || loadError) && (
+          <LoadingState
+            overlay
+            label="Loading the Scratch editor…"
+            detail="This can take a few seconds the first time."
+            error={loadError ? `The Scratch editor could not start: ${loadError}` : null}
+            onRetry={() => {
+              setReady(false);
+              setLoadError(null);
+              setAttempt((a) => a + 1);
+            }}
+            minHeight="100%"
+            testId="scratch-loading"
+          />
+        )}
+        <iframe
+          key={`${lessonId}#${attempt}`}
+          ref={frameRef}
+          title="Scratch 3 editor"
+          src={assetUrl('scratch/editor.html')}
+          className={`scratch-frame${ready ? '' : ' not-ready'}`}
+          allow="autoplay"
+        />
       </div>
       <StorageNotice compact />
       <ConfirmDialog open={!!c} title={c?.title ?? ''} message={c?.message ?? ''} confirmLabel={c?.label} danger={c?.danger} onConfirm={onConfirm} onCancel={() => setPending(null)} />

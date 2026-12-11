@@ -19,6 +19,8 @@ export interface ModuleMeta {
   sourcePage: number;
   /** Set when the module description was changed from the PDF wording because of an approved change. */
   approvedChange?: string;
+  /** The name printed in the source PDF, when CodeLab shows a clearer name (the slug and URLs keep the old name). */
+  pdfName?: string;
   /** Foundation Program: months inside the grade. */
   months?: ModuleMonth[];
 }
@@ -35,6 +37,10 @@ export interface CourseMeta {
   sourcePdf: string;
   unitLabel?: 'Module' | 'Grade';
   facts?: string[];
+  /** "Pick this if…" lines for course cards, grounded in the curriculum. */
+  pickThis: string[];
+  /** How this course differs from the course nearest to it. */
+  difference?: string;
   modules: ModuleMeta[];
 }
 
@@ -56,6 +62,10 @@ export const LOGIC_BLOOM: CourseMeta = {
   ],
   colour: 'bloom',
   sourcePdf: 'Logic_Bloom_Curriculum_GIAST.pdf',
+  pickThis: [
+    'Pick this if you are about 7 and new to computers.',
+    'You will learn by playing logic games and arrow puzzles, then make stories, games, art and music with Scratch blocks. No typing of code.',
+  ],
   modules: [
     {
       number: 1,
@@ -152,6 +162,12 @@ export const YOUNG_INNOVATORS: CourseMeta = {
   ],
   colour: 'innovators',
   sourcePdf: 'Young_Innovators_Curriculum_GIAST.pdf',
+  pickThis: [
+    'Pick this if you are 8 or 9 and like making things with Scratch blocks.',
+    'You will design games, digital art, simulations and inventions, learn how AI works, and try your first typed Python near the end (Weeks 58–63).',
+  ],
+  difference:
+    'Young Innovators is mostly Scratch (block coding) with a short Python taster at the end. The Foundation Program is for older children (10–12) and teaches typed Python from the very first coding lesson.',
   modules: [
     {
       number: 1,
@@ -295,6 +311,12 @@ export const FOUNDATION: CourseMeta = {
   sourcePdf: 'Foundation_Program_Presentation.pdf',
   unitLabel: 'Grade',
   facts: ['16 months', '64 weekly sessions', '2-hour live class each week', 'Python', 'No coding experience needed'],
+  pickThis: [
+    'Pick this if you are 10 to 12 and have not written code before.',
+    'You will start with how computers work, then type real Python step by step: variables, decisions, loops, functions, classes, app windows and games.',
+  ],
+  difference:
+    'The Foundation Program teaches typed Python from Week 5 and does not use Scratch. If you are 8 or 9, or want to build with Scratch blocks first, Young Innovators is the better start.',
   modules: [
     {
       number: 1,
@@ -337,7 +359,8 @@ export const FOUNDATION: CourseMeta = {
     {
       number: 3,
       slug: 'grade-3-python-beginner',
-      name: 'Python Beginner + Math Logic',
+      name: 'Developer Tools, OOP + Math Logic',
+      pdfName: 'Python Beginner + Math Logic',
       theme: 'Real developer tools and object-oriented thinking',
       description:
         'Students step up to real developer tools and object-oriented thinking, the foundation professional programmers use every day: VS Code, modules and pip, Git and GitHub, classes and objects, an OOP quiz project, and math formulas turned into calculators and converters.',
@@ -385,7 +408,7 @@ export const FOUNDATION: CourseMeta = {
  */
 export const ADVANCED: CourseMeta = {
   id: 'advanced',
-  name: 'GIAST NextGen Coders Lab — Advanced Program',
+  name: 'NextGen Coders Lab',
   tagline: 'Python → Web → Apps → AI',
   age: 'Ages 13–14',
   durationWeeks: 96,
@@ -401,7 +424,11 @@ export const ADVANCED: CourseMeta = {
   ],
   colour: 'advanced',
   sourcePdf: 'GIAST NextGen Coders Lab Advanced Program Age 13 -14.pdf',
-  facts: ['24 months', '4 modules × 6 months', '96 weekly sessions', 'Python → Web → Apps → AI', 'Foundation-level Python expected'],
+  facts: ['Advanced Program', '24 months', '4 modules × 6 months', '96 weekly sessions', 'Python → Web → Apps → AI', 'Foundation-level Python expected'],
+  pickThis: [
+    'Pick this if you are 13 or 14 and already know Python basics (variables, loops and functions, as in the Foundation Program).',
+    'You will build bigger Python programs, websites and apps, then work with data and machine learning and finish with a capstone project.',
+  ],
   modules: [
     {
       number: 1,

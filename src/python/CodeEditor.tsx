@@ -2,6 +2,8 @@
  * Python code editor (CodeMirror 6, bundled and self-hosted by Vite).
  * Tab indents inside the editor; press Esc then Tab to move focus out.
  * Ctrl+Enter / Cmd+Enter runs the code, only while the editor has focus.
+ * Long lines wrap inside the editor (indentation is kept on the wrapped part),
+ * so nothing is hidden past the right edge on small screens.
  */
 import { indentWithTab } from '@codemirror/commands';
 import { python } from '@codemirror/lang-python';
@@ -29,6 +31,8 @@ interface Props {
   tabSize?: number;
   /** data-testid of the editor box. */
   testId?: string;
+  /** Wrap long lines (default true). */
+  wrap?: boolean;
 }
 
 const theme = EditorView.theme({
@@ -40,6 +44,7 @@ const theme = EditorView.theme({
   '.cm-activeLine': { backgroundColor: '#f5f7ff' },
   '.cm-activeLineGutter': { backgroundColor: '#e6e9fb' },
   '.cm-error-line': { backgroundColor: '#fdecea' },
+  '&.cm-lineWrapping .cm-line, .cm-lineWrapping .cm-line': { wordBreak: 'break-word' },
 });
 
 /** Highlights the line a Python error points at. Cleared when the code changes. */
@@ -58,7 +63,7 @@ const errorLineField = StateField.define<DecorationSet>({
   provide: (f) => EditorView.decorations.from(f),
 });
 
-export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEditor({ initialCode, onChange, onRun, label, errorLine, language, tabSize = 4, testId = 'python-editor' }, ref) {
+export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEditor({ initialCode, onChange, onRun, label, errorLine, language, tabSize = 4, testId = 'python-editor', wrap = true }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
   const handlers = useRef({ onChange, onRun });
@@ -78,6 +83,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEdito
           basicSetup,
           language ?? python(),
           EditorState.tabSize.of(tabSize),
+          ...(wrap ? [EditorView.lineWrapping] : []),
           theme,
           errorLineField,
           EditorView.contentAttributes.of({ 'aria-label': label, spellcheck: 'false', autocapitalize: 'off', autocorrect: 'off' }),

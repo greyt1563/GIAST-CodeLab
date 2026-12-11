@@ -62,6 +62,8 @@ export const lessons: FoundationLessonContent[] = [
       q('Typing 4 + 4 on a calculator and seeing 8 is…', ['input → process → output', 'output → input → process', 'only output'], 0),
     ]),
     extension: 'Think-Pair-Share: is the internet hardware or software? (Hint: it is both: cables and computers, plus the programs that send data.)',
+    expected:
+      'A sorted list of 10 things from your home (5 hardware and 5 software), each labelled I (input), P (process) or O (output) where it fits, plus the Input → Process → Output steps for opening a video game in the right order.',
   },
   {
     week: 2,
@@ -225,17 +227,17 @@ print("My name is Ana and I just ran Python!")
     platform: 'python',
     activityLabel: 'Python Lab (Colab-style cells) + find the missing quote',
     adaptation: COLAB_ADAPTATION,
-    hook: 'Today you write and run real Python. No install needed: the Python Lab below works like a Google Colab cell.',
+    hook: 'Today you write and run real Python. No install and no account needed: you use the Python Lab on this page.',
     explain: [
       'Python is beginner-friendly: it reads almost like English and is used by NASA, Google and game studios.',
-      'A cell (or the editor) is where you type code. Press Run and the result appears right below it.',
+      'The editor in the Python Lab is where you type code. Press the green ▶ Run button and the result appears in the Output box.',
       'print("…") shows a message. The text must be inside quotation marks.',
       'If you forget a quotation mark, Python shows a SyntaxError. Errors are normal: they are clues!',
     ],
     vocab: {
       print: 'A Python command that shows a message.',
       String: 'Text inside quotation marks, like "Hello".',
-      Cell: 'A box where you type and run code (in Colab or a notebook).',
+      Editor: 'The box in the Python Lab where you type your code.',
       SyntaxError: 'An error that means the code is not written correctly.',
     },
     handsOn: {
@@ -266,7 +268,7 @@ print("My favourite hobby is drawing.")
     },
     check: quiz([
       q('Which line prints correctly?', ['print("Hi")', 'print(Hi)', 'Print "Hi"'], 0),
-      q('Where does the output of a cell appear?', ['Directly below it', 'In your email', 'On the keyboard'], 0),
+      q('Where does the output of your program appear?', ['In the Output box of the Python Lab', 'In your email', 'On the keyboard'], 0),
       q('An error message means…', ['Something needs fixing: read it for clues', 'The computer is broken', 'You must start again'], 0),
     ]),
     extension: 'Print a small picture made of symbols, e.g. print("( ^_^ )") or a row of stars with print("* * * * *").',

@@ -17,6 +17,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { WebFile } from '../courses/types';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { StorageNotice } from '../components/StorageNotice';
+import { LoadingState } from '../components/LoadingState';
+import { reportProgramRun } from '../progress/store';
 import { CodeEditor, type CodeEditorHandle } from '../python/CodeEditor';
 import { assetUrl, downloadBlob } from '../utils/download';
 import { clearStore, deleteWeb, fileLanguage, filesSize, loadStore, loadWeb, saveStore, saveWeb, WEB_MAX_BYTES } from './files';
@@ -81,6 +83,8 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
   const [showSolution, setShowSolution] = useState(false);
   const [newName, setNewName] = useState('');
   const [hasData, setHasData] = useState(false);
+  /** The preview frame for the current run: starting, ready, or failed to start. */
+  const [preview, setPreview] = useState<'starting' | 'ready' | 'failed'>('starting');
   /** Bumped when files are replaced from outside the editor, so the editor reloads. */
   const [ver, setVer] = useState(0);
   const fileBase = fileBaseOf(name);
@@ -156,9 +160,12 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
       setLogs([]);
       setErrorAt(null);
       setFrameKey((k) => k + 1);
-      if (byUser) onUsed?.();
+      if (byUser) {
+        onUsed?.();
+        reportProgramRun({ code: filesRef.current.map((f) => f.content).join('\n'), language: 'javascript', lessonId: slot.includes('/') ? slot : undefined });
+      }
     },
-    [onUsed],
+    [onUsed, slot],
   );
 
   // A new iframe loads for every run; post the files once its runner says it is ready.
@@ -166,9 +173,8 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
     if (!frameKey) return;
     const runId = ++runIdRef.current;
     window.clearTimeout(readyTimer.current);
-    readyTimer.current = window.setTimeout(() => {
-      setNotice({ kind: 'error', text: 'The preview did not start. Reload the page and press ▶ Run again.' });
-    }, 8000);
+    setPreview('starting');
+    readyTimer.current = window.setTimeout(() => setPreview('failed'), 8000);
     const onMessage = (e: MessageEvent) => {
       const win = frame.current?.contentWindow;
       if (!win || e.source !== win) return;
@@ -176,6 +182,7 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
       if (!d || d.source !== 'codelab-weblab') return;
       if (d.type === 'ready') {
         window.clearTimeout(readyTimer.current);
+        setPreview('ready');
         win.postMessage({ type: 'run', runId, files: filesRef.current, store: storeRef.current }, '*');
         return;
       }
@@ -289,7 +296,7 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
     }
   };
 
-  if (!files) return <p className="py-loading">Loading Web Lab…</p>;
+  if (!files) return <LoadingState label="Loading Web Lab…" detail="Opening your saved files." minHeight={560} testId="web-loading" />;
   const current = files.find((f) => f.name === active) ?? files[0];
   const dialog = {
     reset: { title: 'Start again?', message: 'This puts back the starter files and clears the data your page saved. Your changes will be lost unless you downloaded them.', label: 'Reset files', danger: true },
@@ -388,6 +395,16 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
             </div>
           </div>
           <div className="web-preview-wrap">
+            {frameKey > 0 && preview !== 'ready' && (
+              <LoadingState
+                overlay
+                label="Starting the preview…"
+                error={preview === 'failed' ? 'The preview did not start.' : null}
+                onRetry={() => run(false)}
+                minHeight={320}
+                testId="web-preview-loading"
+              />
+            )}
             {frameKey > 0 && (
               <iframe
                 key={frameKey}
@@ -423,6 +440,11 @@ export function WebLab({ slot, name, starter, solution, mockApi, onUsed }: WebLa
                 </div>
               ))
             )}
+          </div>
+          <div className="py-run-again">
+            <button type="button" className="btn run" onClick={() => run(true)} aria-label="Run the page again" data-testid="web-run-bottom">
+              ▶ Run again
+            </button>
           </div>
         </div>
       </div>

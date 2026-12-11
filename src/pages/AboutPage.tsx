@@ -10,7 +10,7 @@ export function AboutPage() {
       <p>
         GIAST CodeLab is the online practice space for four GIAST courses: <Link to="/courses/logic-bloom">Logic Bloom</Link> (age 7, 39 weeks),{' '}
         <Link to="/courses/young-innovators">Young Innovators</Link> (ages 8–9, 69 weeks), the <Link to="/courses/foundation">GIAST Foundation Program</Link> (ages 10–12, 64 weeks of Python in 4 grades) and the{' '}
-        <Link to="/courses/advanced">GIAST NextGen Coders Lab — Advanced Program</Link> (ages 13–14, 96 weeks: Python, web, apps and AI). Every week of each course has its own lesson page with an explanation, key words, a guided demo, hands-on activities, a challenge, a debugging task and a quick check.
+        <Link to="/courses/advanced">NextGen Coders Lab</Link> (the Advanced Program, ages 13–14, 96 weeks: Python, web, apps and AI). Every week of each course has its own lesson page in four steps: Learn, Try, Make and Quiz, with the teacher’s session plan in a “For Teachers” section.
       </p>
       <h2>How to use it</h2>
       <ol>
@@ -54,7 +54,7 @@ export function AboutPage() {
       </ul>
       <h2 id="web-lab">Web Lab</h2>
       <p>
-        <Link to="/web-lab">Web Lab</Link> is where Advanced Program students build web pages and apps with HTML, CSS and JavaScript. Your files are shown in tabs, the preview updates as you type, and the console shows your <code>console.log()</code> messages and errors.
+        <Link to="/web-lab">Web Lab</Link> is where NextGen Coders Lab students build web pages and apps with HTML, CSS and JavaScript. Your files are shown in tabs, the preview updates as you type, and the console shows your <code>console.log()</code> messages and errors.
       </p>
       <ul>
         <li>The preview runs in a locked-down frame (a sandbox): your page cannot see GIAST CodeLab, your other lessons or anything else on this device, and it cannot open pop-ups or downloads.</li>

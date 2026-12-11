@@ -1,5 +1,6 @@
-/** Web Lab inside an Advanced Program lesson. The editor and preview load lazily. */
+/** Web Lab inside a NextGen Coders Lab lesson. The editor and preview load lazily. */
 import { lazy, Suspense } from 'react';
+import { LoadingState } from '../components/LoadingState';
 import { getCourse } from '../courses';
 import type { Lesson, WebEnvironment } from '../courses/types';
 
@@ -13,10 +14,7 @@ export function WebLabPanel({ lesson, env, onUsed }: { lesson: Lesson; env: WebE
           <li key={s}>{s}</li>
         ))}
       </ol>
-      <p className="expected">
-        <strong>What you should see:</strong> {env.expected}
-      </p>
-      <Suspense fallback={<p className="py-loading">Loading Web Lab…</p>}>
+      <Suspense fallback={<LoadingState label="Loading Web Lab…" detail="The editor and preview appear in a moment." minHeight={560} testId="web-loading" />}>
         <WebLab
           slot={lesson.id}
           name={`${getCourse(lesson.course)?.name ?? 'GIAST'} Week ${lesson.week} ${lesson.title}`}

@@ -10,6 +10,7 @@ import fpSource from '../../content/source/foundation.pdf-extract.json';
 import advSource from '../../content/source/advanced.pdf-extract.json';
 import { ADVANCED_CONTENT } from '../../content/advanced';
 import { COURSE_META, type CourseMeta } from '../../content/courses';
+import { CODE_EXAMPLES } from '../../content/code-examples';
 import type {
   AdvancedLessonContent,
   AdvancedSession,
@@ -96,6 +97,7 @@ function buildLesson(meta: CourseMeta, src: SourceWeek, content: LessonContent):
     check: content.check,
     extension: o.extension ?? content.extension ?? src.extension,
     expected: content.expected,
+    expectedKind: 'made',
     nextWeek: o.nextWeek ?? src.nextWeek,
     helperTip: {
       misconception: o.misconception ?? src.misconception,
@@ -219,6 +221,7 @@ function foundationLesson(meta: CourseMeta, src: FoundationSourceWeek, content: 
           ? `Practice problems from the session plan: ${src.practiceProblems.join('; ')}.`
           : 'Show your work to someone at home, explain how it works, and note one thing you would improve next.'),
     expected: content.expected ?? src.liveCoding?.expectedOutput ?? src.learningOutcome ?? src.intro,
+    expectedKind: content.expected ? 'made' : 'output',
     nextWeek: next ? `Week ${next.week}: ${tidyTitle(next.title)}` : undefined,
     helperTip: {},
     platform: content.platform,
@@ -344,6 +347,7 @@ function advancedLesson(meta: CourseMeta, src: AdvancedSourceWeek, content: Adva
     check: content.check,
     extension,
     expected: src.liveCoding?.expectedOutput || src.learningOutcome,
+    expectedKind: src.liveCoding?.expectedOutput ? 'made' : 'outcome',
     nextWeek: next ? `Week ${next.week}: ${tidyTitle(next.title)}` : undefined,
     helperTip: {},
     platform: content.platform,
@@ -384,8 +388,9 @@ function buildCourse(meta: CourseMeta): Course {
     weekEnd: m.weekEnd,
     sourcePage: m.sourcePage,
     approvedChange: m.approvedChange,
+    pdfName: m.pdfName,
     months: m.months,
-    lessons: lessons.filter((l) => l.moduleSlug === m.slug),
+    lessons: lessons.filter((l) => l.moduleSlug === m.slug).map((l) => (CODE_EXAMPLES[l.id] ? { ...l, codeExamples: CODE_EXAMPLES[l.id] } : l)),
   }));
   return {
     id: meta.id,
@@ -399,6 +404,8 @@ function buildCourse(meta: CourseMeta): Course {
     sourcePdf: meta.sourcePdf,
     unitLabel: meta.unitLabel,
     facts: meta.facts,
+    pickThis: meta.pickThis,
+    difference: meta.difference,
     modules,
   };
 }

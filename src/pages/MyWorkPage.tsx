@@ -156,7 +156,7 @@ export function MyWorkPage() {
       <h2>Saved Web Lab projects</h2>
       {webFiles && webFiles.length === 0 && (
         <p>
-          No saved web projects yet. Use <Link to="/web-lab">Web Lab</Link> or an Advanced Program web lesson.
+          No saved web projects yet. Use <Link to="/web-lab">Web Lab</Link> or a NextGen Coders Lab web lesson.
         </p>
       )}
       {webFiles && webFiles.length > 0 && (

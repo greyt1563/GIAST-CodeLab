@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react';
+import { LoadingState } from '../components/LoadingState';
 import { Link } from 'react-router-dom';
 import { BrandLogo } from '../components/BrandLogo';
 import { useTitle } from '../hooks/useTitle';
@@ -70,7 +71,7 @@ button.addEventListener('click', () => {
   },
 ];
 
-/** Web playground (HTML, CSS and JavaScript). The Advanced Program lessons open their own Web Lab. */
+/** Web playground (HTML, CSS and JavaScript). NextGen Coders Lab lessons open their own Web Lab. */
 export function WebLabPage() {
   useTitle('Web Lab');
   return (
@@ -85,10 +86,10 @@ export function WebLabPage() {
           websites or your CodeLab data, and nothing is uploaded. Practice data comes from a labelled mock API at <code>https://api.example.com/</code>.
         </p>
         <p className="hint">
-          The <Link to="/courses/advanced">Advanced Program</Link> uses Web Lab in Modules 2–4. See <Link to="/about#web-lab">what Web Lab can and cannot do</Link>.
+          <Link to="/courses/advanced">NextGen Coders Lab</Link> uses Web Lab in Modules 2–4. See <Link to="/about#web-lab">what Web Lab can and cannot do</Link>.
         </p>
       </header>
-      <Suspense fallback={<p className="py-loading">Loading Web Lab…</p>}>
+      <Suspense fallback={<LoadingState label="Loading Web Lab…" detail="The editor and preview appear in a moment." minHeight={560} testId="web-loading" />}>
         <WebLab slot="lab" name="Web Lab playground" starter={WEB_PLAYGROUND} mockApi />
       </Suspense>
     </article>

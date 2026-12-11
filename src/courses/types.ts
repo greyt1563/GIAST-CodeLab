@@ -123,6 +123,38 @@ export interface WebEnvironment {
 export type LessonEnvironment = ScratchEnvironment | ColabEnvironment | PythonEnvironment | WebEnvironment;
 
 /** Student-facing content written for GIAST CodeLab, keyed by course + week. */
+/** A code example shown as a formatted code block with Copy Code and Run This (content/code-examples.ts). */
+export interface CodeExample {
+  title: string;
+  language: 'python' | 'html' | 'css' | 'javascript';
+  code: string;
+  /** Answers to type when the example asks with input(). */
+  sampleInputs?: string[];
+  /** A short note shown under the example. */
+  note?: string;
+  /** Uses the CodeLab Browser GUI (tkinter). */
+  gui?: boolean;
+}
+
+/**
+ * Child-facing wording for a lesson, used instead of the PDF/teacher wording
+ * in the default (child) view. The original wording stays in "For Teachers".
+ * Keyed by lesson id in content/child-view.ts.
+ */
+export interface ChildOverride {
+  hook?: string;
+  objectives?: string[];
+  explain?: string[];
+  vocab?: Record<string, string>;
+  guided?: { intro?: string; steps: string[] };
+  challengeTask?: string;
+  challengeSteps?: string[];
+  criteria?: string[];
+  debugIntro?: string;
+  extension?: string;
+  expected?: string;
+}
+
 export interface LessonContent {
   week: number;
   platform: LessonPlatform;
@@ -311,6 +343,10 @@ export interface Lesson {
   session?: FoundationSession;
   /** Advanced Program only: the session plan from the PDF. */
   advanced?: AdvancedSession;
+  /** "made" when expected describes what the child makes; "output" when it is the demo's output. */
+  expectedKind?: 'made' | 'output' | 'outcome';
+  /** Formatted code examples (content/code-examples.ts). */
+  codeExamples?: CodeExample[];
 }
 
 export interface Module {
@@ -326,6 +362,8 @@ export interface Module {
   weekEnd: number;
   sourcePage: number;
   approvedChange?: string;
+  /** The name printed in the source PDF, when CodeLab shows a clearer name. */
+  pdfName?: string;
   /** Foundation Program: the months inside this grade. */
   months?: ModuleMonth[];
   lessons: Lesson[];
@@ -348,6 +386,10 @@ export interface Course {
   outcomes: string[];
   colour: 'bloom' | 'innovators' | 'foundation' | 'advanced';
   sourcePdf: string;
+  /** Short "Pick this if…" guidance shown on course cards. */
+  pickThis?: string[];
+  /** How this course differs from the nearest other course. */
+  difference?: string;
   /** What a top-level unit is called: "Module" (default) or "Grade" (Foundation Program). */
   unitLabel?: 'Module' | 'Grade';
   /** Extra facts shown on the course card, e.g. "16 months", "Python", "Complete beginners". */
