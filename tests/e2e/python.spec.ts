@@ -91,7 +91,8 @@ test.describe('Python Lab', () => {
     await page.getByRole('button', { name: '▶ Run' }).click();
     await expect(page.locator('.py-workspace')).toHaveAttribute('data-status', 'running');
     await page.waitForTimeout(500);
-    await page.getByRole('button', { name: '■ Stop' }).click();
+    // A second Stop sits under the Output; use the toolbar one.
+    await page.getByRole('toolbar', { name: 'Python Lab controls' }).getByRole('button', { name: '■ Stop' }).click();
     await expect.poll(() => consoleText(page)).toMatch(/You stopped the program/);
     await waitReady(page);
     await setCode(page, 'for i in range(10**6):\n    print("flood", i)\n');
@@ -216,7 +217,9 @@ test.describe('Python Lab: Turtle panel only for turtle programs, large Output',
     const out = await consoleBox(page);
     const ed = (await page.locator('.py-editor').boundingBox())!;
     expect(out.height).toBeGreaterThan(400);
-    expect(out.y + out.height).toBeGreaterThan(ed.y + ed.height - 30);
+    // Output plus the "Run again" row under it fills the column beside the editor.
+    const again = (await page.locator('.py-run-again').first().boundingBox())!;
+    expect(again.y + again.height).toBeGreaterThan(ed.y + ed.height - 30);
 
     await setCode(page, 'name = input("Enter your name: ")\nprint("Hello", name)\n');
     await page.getByRole('button', { name: '▶ Run' }).click();

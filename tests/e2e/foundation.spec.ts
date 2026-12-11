@@ -58,6 +58,8 @@ test('course → grade → month → lesson navigation', async ({ page }) => {
   await expect(page).toHaveURL(/grade-3-python-beginner$/);
   await expect(page.getByRole('heading', { level: 3, name: /^Month 9:/ })).toBeVisible();
   await page.locator('a[href$="/week-35"]').click();
+  // The adaptation note is teacher material, inside the collapsed For Teachers section.
+  await page.locator('#teachers > summary').click();
   await expect(page.getByRole('note', { name: 'Browser adaptation' })).toContainText(/simulation/i);
   await page.locator('a[rel="next"]').click();
   await expect(page).toHaveURL(/week-36$/);

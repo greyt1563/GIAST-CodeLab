@@ -107,7 +107,7 @@ test('Scratch workflow: starter, run/stop, autosave, restore, export, import, de
   await page.getByTestId('delete-all-start').click();
   await page.getByTestId('delete-all-continue').click();
   await page.getByRole('alertdialog').getByRole('button', { name: /yes, delete everything/i }).click();
-  await expect(page.getByText(/no saved projects|nothing saved|no projects/i).first()).toBeVisible();
+  await expect(page.getByText(/no saved (scratch )?projects|nothing saved|no projects/i).first()).toBeVisible();
 
   expect(errors.filter((e) => !/favicon/.test(e))).toEqual([]);
 });

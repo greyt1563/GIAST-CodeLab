@@ -32,7 +32,8 @@ for (const group of [0, 1, 2, 3]) {
       await page.goto(l.path);
       await expect(page.getByRole('heading', { level: 1 }), l.path).toContainText(l.title);
       await expect(page.locator('[data-activity-type]').first()).toBeVisible();
-      for (const id of ['hook', 'objectives', 'hands-on', 'challenge', 'debug', 'check', 'expected']) {
+      // "What you are making" (#expected) is left out when it would only repeat an objective, so it is not required here.
+      for (const id of ['learn', 'hook', 'objectives', 'try', 'hands-on', 'debug', 'make', 'challenge', 'check', 'finish', 'teachers']) {
         await expect(page.locator(`#${id}`), `${l.path} #${id}`).toHaveCount(1);
       }
     }
