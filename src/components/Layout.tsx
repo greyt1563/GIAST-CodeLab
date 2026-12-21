@@ -6,9 +6,34 @@ export function Layout() {
   const { pathname } = useLocation();
   const firstRender = useRef(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [coursesOpen, setCoursesOpen] = useState(false);
+  const coursesRef = useRef<HTMLDivElement>(null);
+  const inCourses = pathname.startsWith('/courses');
   const headerRef = useRef<HTMLElement>(null);
   // Close the mobile menu after navigating, and with Escape.
-  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    setMenuOpen(false);
+    setCoursesOpen(false);
+  }, [pathname]);
+  // Close the Courses list with Escape or a click outside it.
+  useEffect(() => {
+    if (!coursesOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setCoursesOpen(false);
+        document.getElementById('courses-button')?.focus();
+      }
+    };
+    const onClick = (e: MouseEvent) => {
+      if (!coursesRef.current?.contains(e.target as Node)) setCoursesOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('mousedown', onClick);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.removeEventListener('mousedown', onClick);
+    };
+  }, [coursesOpen]);
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -63,10 +88,32 @@ export function Layout() {
           <span aria-hidden="true">{menuOpen ? '✕' : '☰'}</span> Menu
         </button>
         <nav aria-label="Main" id="main-nav" className={menuOpen ? 'open' : ''}>
-          <NavLink to="/courses/logic-bloom">Logic Bloom</NavLink>
-          <NavLink to="/courses/young-innovators">Young Innovators</NavLink>
-          <NavLink to="/courses/foundation">Foundation</NavLink>
-          <NavLink to="/courses/advanced">NextGen Coders Lab</NavLink>
+          <div className={`nav-group${coursesOpen ? ' open' : ''}`} ref={coursesRef}>
+            <button
+              type="button"
+              id="courses-button"
+              className={`nav-group-button${inCourses ? ' active' : ''}`}
+              aria-expanded={coursesOpen}
+              aria-controls="courses-menu"
+              onClick={() => setCoursesOpen((o) => !o)}
+            >
+              Courses <span aria-hidden="true">▾</span>
+            </button>
+            <div className="nav-group-items" id="courses-menu">
+              <NavLink to="/courses/logic-bloom">
+                Logic Bloom <small>Age 7</small>
+              </NavLink>
+              <NavLink to="/courses/young-innovators">
+                Young Innovators <small>Ages 8–9</small>
+              </NavLink>
+              <NavLink to="/courses/foundation">
+                Foundation <small>Ages 10–12</small>
+              </NavLink>
+              <NavLink to="/courses/advanced">
+                NextGen Coders Lab <small>Ages 13–14</small>
+              </NavLink>
+            </div>
+          </div>
           <NavLink to="/python-lab">Python Lab</NavLink>
           <NavLink to="/web-lab">Web Lab</NavLink>
           <NavLink to="/my-work">My Work</NavLink>

@@ -115,7 +115,7 @@ describe('completion and progress', () => {
       expect(within(card as HTMLElement).getByText(/Start Learning/)).toBeInTheDocument();
       expect(within(card as HTMLElement).getByRole('heading', { name: /Pick this if/ })).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('link', { name: 'NextGen Coders Lab' }).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByRole('link', { name: /NextGen Coders Lab/ }).length).toBeGreaterThanOrEqual(2);
   });
 });
 

@@ -6,5 +6,5 @@ export function StatusBadge({ status, stars }: { status?: 'not-started' | 'in-pr
         ✓ Completed{stars ? <span aria-label={`${stars} of 3 stars`}> {'★'.repeat(stars)}</span> : null}
       </span>
     );
-  return <span className="status-badge in-progress">◐ In progress</span>;
+  return <span className="status-badge in-progress">In progress</span>;
 }

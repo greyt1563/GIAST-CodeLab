@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import { COURSES, coursePath } from '../courses';
-import { BrandLogo } from '../components/BrandLogo';
 import { useTitle } from '../hooks/useTitle';
 import { ContinueButton, ContinueLearningList, courseLessonIds, ProgressBar } from '../progress/CourseProgress';
 import { RewardSummary } from '../progress/RewardSummary';
@@ -13,13 +12,27 @@ export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
   return (
     <div className="page home">
       <section className="hero">
-        {!coursesOnly && <BrandLogo height={96} className="hero-logo" />}
-        {coursesOnly ? <h1>Courses</h1> : <h1>Welcome to GIAST CodeLab</h1>}
+        {coursesOnly ? <h1>Courses</h1> : <h1>Learn to code, one week at a time</h1>}
         <p className="lead">
           {coursesOnly
             ? `GIAST CodeLab has ${['no', 'one', 'two', 'three', 'four', 'five', 'six'][COURSES.length] ?? COURSES.length} courses. Choose yours to see its modules (or grades) and weekly lessons.`
-            : 'Practise coding, logic and creative computing, week by week, with your GIAST course. No login needed: just pick your course and start.'}
+            : 'Practise coding, logic and creative computing with your GIAST course. No login needed: pick your age, then start your next lesson.'}
         </p>
+        {!coursesOnly && (
+          <nav className="age-picker" aria-label="Find your course by age">
+            <span className="age-picker-label">How old are you?</span>
+            <ul>
+              {COURSES.map((c) => (
+                <li key={c.id}>
+                  <a href={`#course-${c.id}`} className={`age-chip theme-${c.colour}`}>
+                    <strong>{c.age.replace(/^Ages? /, '')}</strong>
+                    <span>{c.name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </section>
       {!coursesOnly && anyProgress && (
         <>
@@ -30,7 +43,7 @@ export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
       {!coursesOnly && <h2 className="cards-title">Choose your course</h2>}
       <div className="course-cards">
         {COURSES.map((c) => (
-          <article key={c.id} className={`course-card theme-${c.colour}`}>
+          <article key={c.id} id={`course-${c.id}`} className={`course-card theme-${c.colour}`}>
             <h2>
               <Link to={coursePath(c.id)}>{c.name}</Link>
             </h2>
@@ -67,6 +80,7 @@ export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
           </article>
         ))}
       </div>
+      {!coursesOnly && <h2 className="cards-title">Everything works in your browser</h2>}
       {!coursesOnly && <section className="info-strip">
         <div>
           <h3>🧩 Real coding</h3>

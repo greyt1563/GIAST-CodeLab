@@ -1,7 +1,6 @@
 import { lazy, Suspense } from 'react';
 import { LoadingState } from '../components/LoadingState';
 import { Link } from 'react-router-dom';
-import { BrandLogo } from '../components/BrandLogo';
 import { useTitle } from '../hooks/useTitle';
 import type { WebFile } from '../courses/types';
 
@@ -77,7 +76,6 @@ export function WebLabPage() {
   return (
     <article className="page web-lab-page theme-advanced">
       <header className="python-lab-head">
-        <BrandLogo height={48} />
         <h1>
           <span aria-hidden="true">🌐</span> Web Lab
         </h1>

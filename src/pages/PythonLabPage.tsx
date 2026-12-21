@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { PLAYGROUND_STARTER } from '../../content/young-innovators/python-starters';
 import { PYTHON_LAB_EXAMPLES } from '../../content/python-lab-examples';
-import { BrandLogo } from '../components/BrandLogo';
 import { LoadingState } from '../components/LoadingState';
 import { useTitle } from '../hooks/useTitle';
 
@@ -28,7 +27,6 @@ export function PythonLabPage() {
   return (
     <article className="page python-lab theme-innovators">
       <header className="python-lab-head">
-        <BrandLogo height={48} />
         <h1>
           <span aria-hidden="true">🐍</span> Python Lab
         </h1>
