@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { PLAYGROUND_STARTER } from '../../content/young-innovators/python-starters';
 import { PYTHON_LAB_EXAMPLES } from '../../content/python-lab-examples';
 import { LoadingState } from '../components/LoadingState';
+import { Icon } from '../components/Icon';
 import { useTitle } from '../hooks/useTitle';
 
 const PythonWorkspace = lazy(() => import('../python/PythonWorkspace'));
@@ -28,7 +29,7 @@ export function PythonLabPage() {
     <article className="page python-lab theme-innovators">
       <header className="python-lab-head">
         <h1>
-          <span aria-hidden="true">🐍</span> Python Lab
+          <Icon name="code" size={34} /> Python Lab
         </h1>
         <p>
           Write Python, press the green <strong>▶ Run</strong> button and see what happens. Your code runs <strong>inside this browser</strong>: nothing is uploaded, and no account or install is needed.

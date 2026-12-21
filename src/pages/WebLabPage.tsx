@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { LoadingState } from '../components/LoadingState';
 import { Link } from 'react-router-dom';
+import { Icon } from '../components/Icon';
 import { useTitle } from '../hooks/useTitle';
 import type { WebFile } from '../courses/types';
 
@@ -77,7 +78,7 @@ export function WebLabPage() {
     <article className="page web-lab-page theme-advanced">
       <header className="python-lab-head">
         <h1>
-          <span aria-hidden="true">🌐</span> Web Lab
+          <Icon name="globe" size={34} /> Web Lab
         </h1>
         <p>
           Build web pages with HTML, CSS and JavaScript and see them straight away. Your page runs in a <strong>locked-down preview</strong> inside this browser: it cannot reach the internet, other
