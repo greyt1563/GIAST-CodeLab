@@ -6,12 +6,19 @@
 - **Scratch Lab** (`/scratch-lab`, in the header): the Scratch workspace from the lessons on its own page, for free projects. It has its own autosaved project, listed in My Work and included in backups.
 - **Python Lab notebook** (`/python-lab`): code cells in the style of Jupyter. Each cell has its own Run button with its output, turtle drawing or app window under it, and later cells can use what earlier cells made. Stop and the 5-second limit keep the variables in browsers that allow it. Saved programs open as the first cell. Lessons keep their one-program Python Lab.
 
+- **New GIAST logo** everywhere: header, footer, browser and phone icons, and the link-sharing image. The high-resolution original is kept in `docs/brand/`.
+- **Home:** a "How old are you?" picker that jumps to the right course, and "How a week works" with a real lesson screenshot.
+- **Courses menu** in the header, with each course's age.
+
 ### Changed
 - The header stays on one row on 1280 px laptops.
+- **Design refresh:** brand colour now the royal blue from the logo; one-colour icons; shorter, same-shape course cards; compact "Everything works in your browser" list; plain-text lesson label with a week meter and a **For Teachers** link in the lesson header.
+- **Readable Run and Stop buttons** (contrast 5.4:1 and 5.6:1, was 2.4:1 and 3.4:1) in lessons, Python Lab, Web Lab and Scratch Lab.
 - **About** is no longer in the header. The page is unchanged and linked from the footer.
 
 ### Fixed
 - Course cards no longer make the home and Courses pages scroll sideways on phones.
+- Arrow-grid lessons and Web Lab code fit 320 px phones; Web Lab's file-delete buttons are 44 px tap targets; Python Lab example cards have no stray bullets.
 
 ## 1.4.0 — Learning experience: child-first lessons, progress, rewards and My Work backup (11 December 2026)
 

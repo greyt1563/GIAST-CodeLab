@@ -106,16 +106,16 @@ describe('completion and progress', () => {
     expect(getLearner().state.stars[LB2.id]).toBe(3);
   });
 
-  it('each course card has one primary Start Learning button and Pick this if…', () => {
+  it('each course card has one primary Start Learning button and its age; Pick this if… is on the course page', () => {
     at('/courses');
     const cards = document.querySelectorAll('.course-card');
     expect(cards).toHaveLength(4);
     for (const card of cards) {
       expect(card.querySelectorAll('.btn.primary')).toHaveLength(1);
       expect(within(card as HTMLElement).getByText(/Start Learning/)).toBeInTheDocument();
-      expect(within(card as HTMLElement).getByRole('heading', { name: /Pick this if/ })).toBeInTheDocument();
+      expect(within(card as HTMLElement).getByText(/Ages? \d/)).toBeInTheDocument();
     }
-    expect(screen.getAllByRole('link', { name: 'NextGen Coders Lab' }).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getAllByRole('link', { name: /NextGen Coders Lab/ }).length).toBeGreaterThanOrEqual(2);
   });
 });
 

@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NOTEBOOK_STARTER, PYTHON_LAB_EXAMPLES } from '../../content/python-lab-examples';
-import { BrandLogo } from '../components/BrandLogo';
 import { LoadingState } from '../components/LoadingState';
+import { Icon } from '../components/Icon';
 import { useTitle } from '../hooks/useTitle';
 
 const PythonNotebook = lazy(() => import('../python/PythonNotebook'));
@@ -27,9 +27,8 @@ export function PythonLabPage() {
   return (
     <article className="page python-lab theme-innovators">
       <header className="python-lab-head">
-        <BrandLogo height={48} />
         <h1>
-          <span aria-hidden="true">🐍</span> Python Lab
+          <Icon name="code" size={34} /> Python Lab
         </h1>
         <p>
           Write Python in a <strong>cell</strong>, press its green <strong>▶ Run</strong> button and see the result right under it. Then add another cell: it can use everything the cells before it made. Your code runs <strong>inside this browser</strong>: nothing is uploaded, and no account or install is needed.

@@ -8,6 +8,7 @@
  * followed by a collapsed "For Teachers" section with the session plan,
  * timings, teaching notes and source references (nothing is removed).
  */
+import { Icon } from '../components/Icon';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ActivityRenderer } from '../activities/ActivityRenderer';
@@ -154,11 +155,19 @@ export function LessonPage() {
         ]}
       />
       <header className="lesson-head">
-        <p className="kicker">
-          {course.name} · {unit} {mod.number}
-          {month ? ` · Month ${month}` : ''} · Week {lesson.week} of {course.durationWeeks} · {PLATFORM_LABEL[lesson.platform]}
-        </p>
+        <div className="lesson-head-top">
+          <p className="kicker">
+            {course.name} · {unit} {mod.number}
+            {month ? ` · Month ${month}` : ''} · Week {lesson.week} of {course.durationWeeks} · {PLATFORM_LABEL[lesson.platform]}
+          </p>
+          <a href="#teachers" className="head-teachers">
+            <Icon name="teacher" size={18} /> For Teachers
+          </a>
+        </div>
         <h1>{lesson.title}</h1>
+        <div className="week-meter" aria-hidden="true">
+          <span style={{ width: `${Math.round((lesson.week / course.durationWeeks) * 100)}%` }} />
+        </div>
         <p className="lesson-progress" data-testid="lesson-status">
           {completed ? (
             <>

@@ -18,7 +18,7 @@ test('every lesson URL returns 200 on a direct request (deep link)', async ({ re
 });
 
 test('static pages and an unknown URL', async ({ page }) => {
-  for (const [path, h1] of [['/', /Giast CodeLab|coding/i], ['/courses', /courses/i], ['/my-work', /my work/i], ['/privacy', /privacy/i], ['/source', /source code/i], ['/source/', /source code/i], ['/about', /about/i], ['/scratch-lab', /scratch lab/i], ['/no-such-page', /not found|can.t find/i]] as const) {
+  for (const [path, h1] of [['/', /Giast CodeLab|coding|learn to code/i], ['/courses', /courses/i], ['/my-work', /my work/i], ['/privacy', /privacy/i], ['/source', /source code/i], ['/source/', /source code/i], ['/about', /about/i], ['/scratch-lab', /scratch lab/i], ['/no-such-page', /not found|can.t find/i]] as const) {
     await page.goto(path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(h1);
   }
