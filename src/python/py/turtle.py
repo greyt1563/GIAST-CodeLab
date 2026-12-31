@@ -786,3 +786,30 @@ def _reset_module():
     _colormode = 1.0
     _WORLD_W, _WORLD_H = 800, 600
     _emit({"c": "reset", "w": _WORLD_W, "h": _WORLD_H})
+
+
+def _begin_cell(fresh):
+    """
+    Called by Python Lab before every notebook cell. fresh: start a new drawing;
+    otherwise the cell adds to the drawing (and turtles) of the cells before it.
+    Turtles made earlier keep working after a fresh start, so ids are never reused.
+    """
+    global _count, _ids
+    if fresh:
+        ids = _ids
+        _reset_module()
+        _ids = ids
+    else:
+        _queue.clear()
+        _count = 1  # the value right after a reset, so _drawn() and the command limit count this cell only
+
+
+_CELL_STATE = ("_screen", "_pen", "_colormode", "_WORLD_W", "_WORLD_H", "_ids")
+
+
+def _get_state():
+    return {name: globals()[name] for name in _CELL_STATE}
+
+
+def _set_state(state):
+    globals().update({name: state[name] for name in _CELL_STATE})

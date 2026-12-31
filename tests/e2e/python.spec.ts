@@ -8,6 +8,8 @@ import { watchErrors } from './helpers';
  */
 
 const READY = 90_000;
+/** Any lesson with a Python Lab of its own; the /python-lab page is a notebook (notebook.spec.ts). */
+const LESSON = '/courses/young-innovators/modules/visual-python/week-58';
 
 async function waitReady(page: Page) {
   await expect(page.getByTestId('py-status')).toHaveText('Python ready', { timeout: READY });
@@ -36,8 +38,8 @@ test.describe('Python Lab', () => {
     const errors = watchErrors(page);
     const requests: { url: string; method: string; body: string | null }[] = [];
     page.on('request', (r) => requests.push({ url: r.url(), method: r.method(), body: r.postData() }));
-    await page.goto('/python-lab');
-    await expect(page.getByRole('heading', { name: /Python Lab/ })).toBeVisible();
+    await page.goto(LESSON);
+    await expect(page.getByRole('heading', { name: /Code it in Python Lab/ })).toBeVisible();
     await waitReady(page);
     await setCode(page, 'import turtle\nprint("Hello, GIAST!")\nt = turtle.Turtle()\nfor i in range(4):\n    t.forward(100)\n    t.right(90)\nprint(t.position())\n');
     await run(page);
@@ -53,7 +55,7 @@ test.describe('Python Lab', () => {
   });
 
   test('shows tracebacks with line numbers and child-friendly help', async ({ page }) => {
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     for (const [code, type, help] of [
       ['x = 1\nprint(y)\n', /NameError: name 'y' is not defined/, /does not know the name "y" on line 2/],
@@ -71,7 +73,7 @@ test.describe('Python Lab', () => {
   });
 
   test('timeout stops an infinite loop, then a fresh Python works (recovery)', async ({ page }) => {
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     await setCode(page, 'while True:\n    pass\n');
     const started = Date.now();
@@ -85,7 +87,7 @@ test.describe('Python Lab', () => {
   });
 
   test('Stop ends a running program immediately; output floods are cut', async ({ page }) => {
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     await setCode(page, 'import time\nwhile True:\n    time.sleep(0.01)\n');
     await page.getByRole('button', { name: '▶ Run' }).click();
@@ -102,7 +104,7 @@ test.describe('Python Lab', () => {
   });
 
   test('autosaves, restores after reload, resets to starter, exports and imports .py', async ({ page }, testInfo) => {
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     await setCode(page, 'print("saved code 123")\n');
     await expect(page.getByTestId('py-save')).toHaveText(/Saved in this browser/, { timeout: 10_000 });
@@ -114,7 +116,7 @@ test.describe('Python Lab', () => {
     const dl = page.waitForEvent('download');
     await page.getByRole('button', { name: /Download \.py/ }).click();
     const file = await dl;
-    expect(file.suggestedFilename()).toBe('python-lab-playground.py');
+    expect(file.suggestedFilename()).toMatch(/\.py$/);
     const path = testInfo.outputPath('export.py');
     await file.saveAs(path);
     const { readFileSync, writeFileSync } = await import('node:fs');
@@ -140,11 +142,11 @@ test.describe('Python Lab', () => {
     // Reset to starter
     await page.getByRole('button', { name: /Reset to starter/ }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Reset' }).click();
-    await expect(page.locator('.py-editor .cm-content')).toContainText('Python Lab playground');
+    await expect(page.locator('.py-editor .cm-content')).toContainText('Week 58');
   });
 
   test('Ctrl+Enter runs only from inside the editor; Tab indents inside the editor', async ({ page }) => {
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     await setCode(page, 'if True:');
     await page.keyboard.press('Enter');
@@ -203,7 +205,7 @@ test.describe('Python Lab: Turtle panel only for turtle programs, large Output',
 
   test('1-2. ordinary and input() programs: no Turtle panel or toggle, large Output', async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     await expect(toggle(page)).toHaveCount(0); // nothing before a run either
     await expect(page.getByTestId('turtle-canvas')).toHaveCount(0);
@@ -234,7 +236,7 @@ test.describe('Python Lab: Turtle panel only for turtle programs, large Output',
 
   test('3-5. turtle toggle: collapsed by default, drawing kept when hidden, removed for ordinary Python', async ({ page }) => {
     const errors = watchErrors(page);
-    await page.goto('/python-lab');
+    await page.goto(LESSON);
     await waitReady(page);
     await setCode(page, 'import turtle\nturtle.forward(100)\n');
     await run(page);

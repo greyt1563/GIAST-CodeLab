@@ -13,6 +13,8 @@ export interface PyodideLike {
   setStdout(options: { write: (buffer: Uint8Array) => number }): void;
   setStderr(options: { write: (buffer: Uint8Array) => number }): void;
   setStdin?(options: { stdin: () => string | null }): void;
+  /** Lets the page stop Python with a KeyboardInterrupt by writing 2 into the buffer. */
+  setInterruptBuffer?(buffer: Int32Array): void;
   runPython(code: string, options?: { filename?: string }): unknown;
   globals: { get(name: string): unknown };
 }
@@ -164,10 +166,11 @@ export function setupSession(py: PyodideLike, post: (msg: WorkerToMain) => void,
 
   return {
     run(code: string, options: RunOptions = {}): RunResult {
-      clearTimers();
+      // Notebook cells keep an app window from an earlier cell running (tkinter cancels its own timers).
+      if (!options.cell) clearTimers();
       resetCounters();
       skip = Math.max(0, options.skipChars ?? 0);
-      const raw = runFn(code, JSON.stringify({ answers: options.answers ?? [], seed: options.seed ?? null }));
+      const raw = runFn(code, JSON.stringify({ answers: options.answers ?? [], seed: options.seed ?? null, cell: options.cell ?? null, run: options.run ?? null }));
       skip = 0;
       const result = JSON.parse(raw) as RunResult;
       if (!('gui' in result && result.gui)) clearTimers();

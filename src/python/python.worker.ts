@@ -79,6 +79,7 @@ self.onmessage = async (event: MessageEvent<MainToWorker>) => {
         inputMode: shared ? 'shared' : 'replay',
         readInput: shared ? makeReader(msg.inputBuffer as SharedArrayBuffer) : undefined,
       });
+      if (msg.interruptBuffer) py.setInterruptBuffer?.(new Int32Array(msg.interruptBuffer));
       harden();
       post({ type: 'ready', loadMs: Math.round(performance.now() - started), version: py.version });
     } catch (err) {

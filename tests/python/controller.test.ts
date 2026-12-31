@@ -164,6 +164,62 @@ describe('PythonController', () => {
   });
 });
 
+describe('PythonController for a notebook', () => {
+  function makeNotebook(inputMode: 'shared' | 'replay', behaviours: ('ok' | 'hang' | 'flood')[]) {
+    let lost = 0;
+    let i = 0;
+    const c = new PythonController(
+      { onMemoryLost: () => lost++ },
+      { createWorker: () => new FakeWorker(behaviours[Math.min(i++, behaviours.length - 1)]), indexURL: 'http://x/', timeoutMs: 1000, inputMode, notebook: true },
+    );
+    return { c, lost: () => lost };
+  }
+  const flagOf = (w: FakeWorker) => new Int32Array((w.sent[0] as { interruptBuffer: SharedArrayBuffer }).interruptBuffer);
+
+  it('Stop interrupts Python and keeps the worker, so the variables survive', async () => {
+    const { c, lost } = makeNotebook('shared', ['hang']);
+    const p = c.run('while True: pass', { cell: 1, run: 1 });
+    await new Promise((r) => setTimeout(r, 5));
+    c.stop();
+    const w = FakeWorker.all[0];
+    expect(flagOf(w)[0]).toBe(2);
+    w.emit({ type: 'done', id: (w.sent.at(-1) as { id: number }).id, ms: 1, result: { ok: false, type: 'KeyboardInterrupt', message: '', line: 1, traceback: '' } });
+    expect((await p).kind).toBe('stopped');
+    expect(w.terminated).toBe(false);
+    expect(flagOf(w)[0]).toBe(0);
+    expect(lost()).toBe(0);
+    c.dispose();
+  });
+
+  it('a cell that ignores the interrupt is terminated, and the page is told the variables are gone', async () => {
+    vi.useFakeTimers();
+    try {
+      const { c, lost } = makeNotebook('shared', ['hang', 'ok']);
+      const p = c.run('x', { cell: 1, run: 1 });
+      await vi.advanceTimersByTimeAsync(1001); // time limit
+      expect(FakeWorker.all[0].terminated).toBe(false);
+      await vi.advanceTimersByTimeAsync(1501); // grace period
+      expect((await p).kind).toBe('timeout');
+      expect(FakeWorker.all[0].terminated).toBe(true);
+      expect(lost()).toBe(1);
+      c.dispose();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('without shared memory Stop restarts Python; cells are sent with their id', async () => {
+    const { c, lost } = makeNotebook('replay', ['hang', 'ok']);
+    const p = c.run('x', { cell: 7, run: 3 });
+    await new Promise((r) => setTimeout(r, 5));
+    expect(FakeWorker.all[0].sent.at(-1)).toMatchObject({ type: 'run', options: { cell: 7, run: 3, answers: [] } });
+    c.stop();
+    expect((await p).kind).toBe('stopped');
+    expect(lost()).toBe(1);
+    c.dispose();
+  });
+});
+
 describe('Turtle scene validation', () => {
   it('rejects malformed or hostile commands', () => {
     const s = emptyScene();

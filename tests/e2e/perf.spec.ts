@@ -16,7 +16,7 @@ test('Python Lab first-load and restart time', async ({ page, browserName }) => 
   const coldMs = Date.now() - t0;
   const t1 = Date.now();
   await page.getByRole('button', { name: 'Restart Python' }).click();
-  await expect(page.getByTestId('py-console')).toContainText('Python restarted', { timeout: 60_000 });
+  await expect(page.locator('.py-notice')).toContainText('Python restarted', { timeout: 60_000 });
   const restartMs = Date.now() - t1;
   const total = Object.values(bytes).reduce((a, b) => a + b, 0);
   const result = { browserName, baseURL: page.url(), coldMs, restartMs, transferredBytesPythonPage: total, files: bytes };

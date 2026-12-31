@@ -22,6 +22,8 @@ interface Props {
   initialCode: string;
   onChange(code: string): void;
   onRun(): void;
+  /** Shift+Enter (notebook cells: run and go to the next cell). A new line when omitted. */
+  onRunNext?(): void;
   label: string;
   /** Line to highlight after an error (1-based). */
   errorLine?: number | null;
@@ -63,11 +65,11 @@ const errorLineField = StateField.define<DecorationSet>({
   provide: (f) => EditorView.decorations.from(f),
 });
 
-export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEditor({ initialCode, onChange, onRun, label, errorLine, language, tabSize = 4, testId = 'python-editor', wrap = true }, ref) {
+export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEditor({ initialCode, onChange, onRun, onRunNext, label, errorLine, language, tabSize = 4, testId = 'python-editor', wrap = true }, ref) {
   const host = useRef<HTMLDivElement>(null);
   const view = useRef<EditorView | null>(null);
-  const handlers = useRef({ onChange, onRun });
-  handlers.current = { onChange, onRun };
+  const handlers = useRef({ onChange, onRun, onRunNext });
+  handlers.current = { onChange, onRun, onRunNext };
 
   useEffect(() => {
     if (!host.current) return;
@@ -78,6 +80,7 @@ export const CodeEditor = forwardRef<CodeEditorHandle, Props>(function CodeEdito
         extensions: [
           keymap.of([
             { key: 'Mod-Enter', preventDefault: true, run: () => (handlers.current.onRun(), true) },
+            { key: 'Shift-Enter', run: () => (handlers.current.onRunNext ? (handlers.current.onRunNext(), true) : false) },
             indentWithTab,
           ]),
           basicSetup,

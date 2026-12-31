@@ -40,6 +40,15 @@ export function emptyScene(): Scene {
   return { worldW: 800, worldH: 600, bg: 'white', title: '', items: [], turtles: new Map(), commandCount: 0 };
 }
 
+/** A copy that can be drawn on without changing the original (a notebook cell continuing an earlier cell's drawing). */
+export function cloneScene(scene: Scene): Scene {
+  return {
+    ...scene,
+    items: scene.items.map((i) => ({ ...i })),
+    turtles: new Map([...scene.turtles].map(([id, t]) => [id, { ...t }])),
+  };
+}
+
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 const isStr = (v: unknown, max = 200): v is string => typeof v === 'string' && v.length <= max;
 // Colours are produced by turtle.py as CSS names or #hex; anything else is rejected.

@@ -80,9 +80,17 @@ class _State:
         self.dialogs = []
         self.open = False
         self.dirty = False
+        self.run = 0  # the notebook cell run that opened the window (0 = ordinary program)
 
 
 _state = _State()
+_run = 0  # the notebook cell run in progress (0 = ordinary program)
+
+
+def _begin_cell(run):
+    """Called before every notebook cell: windows stay open, so later cells can add widgets to them."""
+    global _run
+    _run = run
 
 
 def _reset():
@@ -435,6 +443,8 @@ class Tk(Misc):
     _type = "tk"
 
     def __init__(self, screenName=None, baseName=None, className="Tk", useTk=True, sync=False, use=None):
+        if _run and _state.root is not None and _state.run != _run:
+            _reset()  # notebook: a new window replaces the one an earlier cell opened
         if _state.root is not None and not _state.root._destroyed:
             raise TclError("Only one tk.Tk() window can be open in the CodeLab Browser GUI. Use tk.Frame for extra areas.")
         self.master = None
@@ -447,6 +457,7 @@ class Tk(Misc):
         self._id = _new_id(self)
         _state.root = self
         _state.open = True
+        _state.run = _run
         _mark()
 
     def title(self, string=None):
@@ -998,7 +1009,7 @@ def _snapshot():
         return _json.dumps({"open": False})
     widgets = [w._json() for w in _state.widgets.values() if not w._destroyed]
     dialogs = _state.dialogs[-5:]
-    return _json.dumps({"open": _is_open(), "root": root._id, "widgets": widgets, "dialogs": dialogs},
+    return _json.dumps({"open": _is_open(), "root": root._id, "run": _state.run, "widgets": widgets, "dialogs": dialogs},
                        separators=(",", ":"), default=str)
 
 

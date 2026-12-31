@@ -84,7 +84,7 @@ test('Week 6: input() asks questions and the answers reach the program', async (
 });
 
 test('input() also works in replay mode (no SharedArrayBuffer)', async ({ page }) => {
-  await page.goto('/python-lab');
+  await page.goto('/courses/young-innovators/modules/visual-python/week-58');
   await page.evaluate(() => localStorage.setItem('giast:python-input', 'replay'));
   await page.reload();
   await waitReady(page);
@@ -108,7 +108,7 @@ test('the page is cross-origin isolated so input() can use the fast shared mode'
 
 test('CodeLab Browser GUI: a Tkinter-style form works and unsupported options give a clear error', async ({ page }) => {
   const errors = watchErrors(page);
-  await page.goto('/python-lab');
+  await page.goto('/courses/young-innovators/modules/visual-python/week-58');
   await waitReady(page);
   await setCode(
     page,

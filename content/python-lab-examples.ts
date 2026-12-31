@@ -1,5 +1,5 @@
 /**
- * Examples shown above the editor on the Python Lab page. Each one runs in the
+ * Examples shown above the cells on the Python Lab page. Each one runs in the
  * built-in Python Lab (tests/python/code-examples.test.ts runs them all).
  */
 import type { CodeExample } from '../src/courses/types';
@@ -9,6 +9,31 @@ export interface LabExample extends CodeExample {
   icon: string;
   description: string;
 }
+
+/** The cells a new Python Lab notebook starts with. Each one uses what the cells above it made. */
+export const NOTEBOOK_STARTER = `# %%
+# Cell 1: press the green Run button on this cell.
+name = "Ana"
+age = 10
+print("Hello, my name is", name)
+
+# %%
+# Cell 2: Python remembers name and age from Cell 1.
+next_year = age + 1
+print("Next year", name, "will be", next_year)
+
+# %%
+# Cell 3: draw one coloured petal for every year.
+import turtle
+
+colors = ["red", "orange", "gold", "green", "blue", "purple"]
+t = turtle.Turtle()
+t.speed(5)
+for i in range(next_year):
+    t.pencolor(colors[i % 6])
+    t.circle(80)
+    t.right(360 / next_year)
+`;
 
 export const PYTHON_LAB_EXAMPLES: LabExample[] = [
   {

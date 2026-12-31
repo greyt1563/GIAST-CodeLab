@@ -2,9 +2,27 @@
 
 Python Lab is GIAST CodeLab's Python editor and runner. It is an **interpreter**, not a compiler: students type real Python 3 and it runs inside their own browser. There is no Python install, no account and no server.
 
-- Optional playground: `/python-lab` (linked in the header).
+- Optional playground: `/python-lab` (linked in the header), a **notebook** of code cells (see [Notebook](#notebook-python-lab)).
 - Curriculum: the **GIAST Foundation Program** (Python from Week 3 to Week 64, see [`FOUNDATION_PROGRAM.md`](FOUNDATION_PROGRAM.md)) and Young Innovators Module 8, Weeks 58–63 (`/courses/young-innovators/modules/visual-python/week-58` … `week-63`). Each lesson opens Python Lab with its own starter program.
 - Logic Bloom has no Python lessons and its sequence is unchanged. Young Innovators Weeks 26–34 stay on Scratch Pen.
+
+## Notebook (`/python-lab`)
+
+The playground works like a Jupyter notebook (`src/python/PythonNotebook.tsx`); lessons keep one program per page (`PythonWorkspace.tsx`).
+
+- **Cells:** each has its own **▶ Run** button and its output, turtle drawing and app window right under it. Cells can be added anywhere, moved, and deleted (with Undo). **Run all** goes from top to bottom and stops at the first problem.
+- **Shared Python:** all cells use one namespace, so a later cell can use the variables, functions, imports and turtles of cells that ran before it. The number in brackets, `[3]`, is the running order; `[ ]` means the current Python has not run the cell.
+- **Last line:** if it is only an expression (`total`), its value is shown without `print()`; end it with `;` to hide it.
+- **Errors** name cells by their place on the page (`File "Cell 1", line 2`). A `NameError` for something made in a cell that has not run yet says which cell to run first.
+- **Stop and the 5-second limit** interrupt Python (`KeyboardInterrupt` through Pyodide's interrupt buffer), so variables are kept. If that does not work within 1.5 s, or the browser has no shared memory (Safari), Python restarts and the page says that the cells must run again.
+- **`input()` in replay mode** runs the cell again for every answer; the harness first puts back the variables from before the cell, so nothing counts twice.
+- **Turtle:** a cell with `import turtle` starts a new drawing. A cell without it, or one that uses a turtle made in an earlier cell, continues the drawing in its own picture. The drawing is open by default here.
+- **App windows:** one at a time. Other cells can run while it is open and may add widgets to it; a new `tk.Tk()` in another cell replaces it.
+- **Examples and Run This** go into a cell of their own and never replace the learner's code.
+- **Saving:** the cells are stored as one `.py` program under the same key as before (`python:code:lab`), separated by `# %%` lines (the format used by VS Code and Jupyter tools). Code saved before the notebook opens as one cell. Outputs are not saved.
+- **Keys:** Ctrl/Cmd+Enter runs the cell; Shift+Enter runs it and goes to the next one.
+
+Tests: `tests/unit/notebook.test.ts`, `tests/python/notebook-runtime.test.ts` (real Pyodide), `tests/python/controller.test.ts`, `tests/e2e/notebook.spec.ts` (Chrome).
 
 ## Runtime
 

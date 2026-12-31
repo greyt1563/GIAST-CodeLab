@@ -765,3 +765,23 @@ a.btn[data-testid='continue-learning'] { flex-direction: column; align-items: fl
 .restore-mode input { width: 20px; height: 20px; }
 /* Find-the-bug line buttons are touch targets too. */
 .code-lines .line-btn { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; }
+
+/* Python Lab notebook: cells, each with its output right under the code. */
+.nb-cells { padding: 12px; }
+.nb-cell { border: 1px solid var(--line); border-left: 5px solid var(--line); border-radius: 12px; padding: 10px; background: #fff; scroll-margin-top: 90px; }
+.nb-cell:focus-within, .nb-cell.active { border-left-color: var(--accent); }
+.nb-cell-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.nb-cell-title { font-size: 1rem; margin: 0; }
+.nb-count { font-family: ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace; font-weight: 700; color: var(--ink-soft); white-space: pre; }
+.nb-cell-tools { display: flex; gap: 6px; margin-left: auto; }
+.nb-cell .py-editor, .py-workspace.fullscreen .nb-cell .py-editor { flex: none; height: auto; min-height: 0; }
+.nb-cell .cm-content { min-height: 74px; }
+.nb-output { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.nb-cell .py-console { flex: none; height: auto; min-height: 44px; max-height: 420px; }
+.nb-cell .py-console:empty { display: none; }
+.nb-cell .py-turtle { margin-bottom: 0; }
+.nb-cell .py-input { border: 1px solid var(--line); border-radius: 10px; }
+.nb-cell .py-gui { padding: 0; }
+.py-line.value { color: #9fd0ff; }
+.nb-add { display: flex; justify-content: center; padding: 6px 0; }
+.nb-add.last { padding-top: 12px; }

@@ -1,8 +1,12 @@
 /**
  * Main-thread controller for the Python Lab worker: start, run with a time
  * limit, answer input(), drive a CodeLab Browser GUI app, stop, reset, and
- * recover after a crash. Stopping always terminates the worker (the only way
- * to halt a busy WebAssembly thread) and starts a fresh one.
+ * recover after a crash. Stopping a lesson program terminates the worker and
+ * starts a fresh one.
+ *
+ * With the "notebook" option the worker keeps the learner's variables between
+ * runs, so stopping first asks Python to interrupt itself (KeyboardInterrupt,
+ * needs shared memory) and only terminates the worker if that does not help.
  *
  * input() works in one of two ways:
  *  - "shared": the page is cross-origin isolated, so the worker can wait on a
@@ -17,6 +21,7 @@ import {
   INPUT_HEADER_BYTES,
   INPUT_MAX_CHARS,
   INPUT_STATE_ANSWERED,
+  INPUT_STATE_CANCELLED,
   type GuiEvent,
   type MainToWorker,
   type RunOptions,
@@ -51,6 +56,8 @@ export interface ControllerEvents {
   onInputRequest?(prompt: string): void;
   /** The GUI window closed (by the program, the Close button or Stop). */
   onAppClosed?(reason: 'closed' | StopReason): void;
+  /** Notebook only: Python had to be restarted, so the variables of all cells are gone. */
+  onMemoryLost?(): void;
   onReady?(info: { loadMs: number; version: string }): void;
 }
 
@@ -66,6 +73,8 @@ export const MIN_TIMEOUT_MS = 1_000;
 export const MAX_TIMEOUT_MS = 30_000;
 /** Most input() answers one run may use in replay mode. */
 export const MAX_REPLAY_ANSWERS = 200;
+/** Notebook: how long Python gets to stop by itself before the worker is terminated. */
+export const INTERRUPT_GRACE_MS = 1_500;
 
 export function clampTimeout(ms: number | undefined): number {
   if (typeof ms !== 'number' || !Number.isFinite(ms)) return DEFAULT_TIMEOUT_MS;
@@ -92,15 +101,24 @@ export function detectInputMode(): InputMode {
   return g.crossOriginIsolated === true && typeof g.SharedArrayBuffer === 'function' ? 'shared' : 'replay';
 }
 
+/** Notebook: which cell runs, and the run number shown beside it. */
+export interface CellRun {
+  cell: number;
+  run: number;
+}
+
 interface Pending {
   id: number;
   started: number;
   timer: ReturnType<typeof setTimeout> | undefined;
+  /** Notebook: Python was asked to interrupt itself, for this reason. */
+  interrupting?: StopReason;
   resolve(outcome: RunOutcome): void;
 }
 
 interface Logical {
   code: string;
+  cell?: CellRun;
   answers: string[];
   shown: number;
   seed: number;
@@ -118,7 +136,9 @@ export class PythonController {
   private logical: Logical | null = null;
   private waitingReplay = false;
   private inputBuffer: SharedArrayBuffer | null = null;
+  private interruptFlag: Int32Array | null = null;
   private appOpen = false;
+  private closeTimer: ReturnType<typeof setTimeout> | undefined;
   private cbTimer: ReturnType<typeof setTimeout> | undefined;
   private nextId = 1;
   private disposed = false;
@@ -127,7 +147,7 @@ export class PythonController {
 
   constructor(
     private events: ControllerEvents,
-    private opts: { createWorker?: () => WorkerLike; indexURL?: string; timeoutMs?: number; outputLimit?: number; inputMode?: InputMode } = {},
+    private opts: { createWorker?: () => WorkerLike; indexURL?: string; timeoutMs?: number; outputLimit?: number; inputMode?: InputMode; notebook?: boolean } = {},
   ) {
     this.timeoutMs = clampTimeout(opts.timeoutMs);
     this.inputMode = opts.inputMode ?? detectInputMode();
@@ -173,9 +193,11 @@ export class PythonController {
       this.fail(`The Python worker crashed: ${ev.message || 'unknown error'}`);
     };
     this.inputBuffer = null;
+    this.interruptFlag = null;
     if (this.inputMode === 'shared' && typeof SharedArrayBuffer === 'function') {
       try {
         this.inputBuffer = new SharedArrayBuffer(INPUT_BUFFER_BYTES);
+        if (this.opts.notebook) this.interruptFlag = new Int32Array(new SharedArrayBuffer(4));
       } catch {
         this.inputBuffer = null;
       }
@@ -185,6 +207,7 @@ export class PythonController {
       indexURL: this.opts.indexURL ?? defaultIndexUrl(),
       outputLimit: this.opts.outputLimit ?? 50_000,
       ...(this.inputBuffer ? { inputBuffer: this.inputBuffer } : {}),
+      ...(this.interruptFlag ? { interruptBuffer: this.interruptFlag.buffer as SharedArrayBuffer } : {}),
     });
     return this.readyPromise;
   }
@@ -193,6 +216,7 @@ export class PythonController {
     const p = this.pending;
     this.readyReject?.(new Error(message));
     this.killWorker();
+    this.memoryLost();
     if (p) {
       clearTimeout(p.timer);
       this.pending = null;
@@ -233,6 +257,7 @@ export class PythonController {
         if (typeof msg.json === 'string') this.events.onGui?.(msg.json);
         break;
       case 'input-request':
+        if (this.pending?.interrupting) break; // being stopped: do not ask
         // Shared mode: the worker is asleep until we answer, so pause the time limit.
         if (this.pending) {
           clearTimeout(this.pending.timer);
@@ -250,7 +275,8 @@ export class PythonController {
         this.cbTimer = undefined;
         if (this.appOpen && !msg.open) {
           this.appOpen = false;
-          this.setStatus('ready');
+          clearTimeout(this.closeTimer);
+          if (!this.pending) this.setStatus('ready');
           this.events.onAppClosed?.('closed');
         }
         break;
@@ -274,25 +300,44 @@ export class PythonController {
         if (gui) {
           this.appOpen = true;
           this.setStatus('app');
-        } else this.setStatus('ready');
+        } else {
+          this.setStatus('ready');
+          if (this.appOpen) {
+            // Notebook: this cell closed the window that an earlier cell opened.
+            this.appOpen = false;
+            this.events.onAppClosed?.('closed');
+          }
+        }
+        if (p.interrupting) {
+          if (this.interruptFlag) Atomics.store(this.interruptFlag, 0, 0);
+          p.resolve({ kind: p.interrupting, result: r, ms: Date.now() - p.started, gui });
+          break;
+        }
         p.resolve({ kind: 'finished', result: r, ms: msg.ms, gui });
         break;
       }
     }
   }
 
-  /** Run a program. Resolves when it finishes, times out or is stopped (a GUI app keeps running after that). */
-  async run(code: string): Promise<RunOutcome> {
-    if (this.pending || this.waitingReplay || this.appOpen) this.interrupt('stopped');
+  /**
+   * Run a program, or (notebook) one cell, which shares its variables with the
+   * cells before it. Resolves when it finishes, times out or is stopped (a GUI
+   * app keeps running after that).
+   */
+  async run(code: string, cell?: CellRun): Promise<RunOutcome> {
+    if (this.opts.notebook) {
+      // One cell at a time; an app window from an earlier cell stays open.
+      if (this.pending || this.waitingReplay) return { kind: 'stopped', ms: 0 };
+    } else if (this.pending || this.waitingReplay || this.appOpen) this.interrupt('stopped');
     try {
       await this.start();
     } catch (err) {
       this.events.onStderr?.(`${err instanceof Error ? err.message : String(err)}\n`);
       return { kind: 'crashed', ms: 0 };
     }
-    if (this.inputMode === 'shared') return this.runOnce(code);
+    if (this.inputMode === 'shared') return this.runOnce(code, cell);
     return new Promise<RunOutcome>((resolve) => {
-      this.logical = { code, answers: [], shown: 0, seed: Math.floor(Math.random() * 2 ** 31), started: Date.now(), resolve };
+      this.logical = { code, cell, answers: [], shown: 0, seed: Math.floor(Math.random() * 2 ** 31), started: Date.now(), resolve };
       void this.replayStep();
     });
   }
@@ -300,7 +345,7 @@ export class PythonController {
   private async replayStep() {
     const l = this.logical;
     if (!l) return;
-    const outcome = await this.runOnce(l.code, { answers: l.answers, skipChars: l.shown, seed: l.seed });
+    const outcome = await this.runOnce(l.code, { ...l.cell, answers: l.answers, skipChars: l.shown, seed: l.seed });
     if (this.waitingReplay) return; // waiting for provideInput()
     if (this.logical === l) {
       this.logical = null;
@@ -364,8 +409,25 @@ export class PythonController {
     this.worker.postMessage({ type: 'gui-input', widget, value: String(value).slice(0, 10_000) });
   }
 
-  /** Stop the running program or app (if any) by terminating the worker, then start a fresh one. */
+  /**
+   * Stop the running program or app (if any): terminate the worker and start a
+   * fresh one. A notebook keeps its variables whenever the browser allows it.
+   */
   stop(): void {
+    if (this.opts.notebook && !this.pending) {
+      if (this.waitingReplay) {
+        // Python is not running: it already ended at input().
+        this.finishLogicalIfWaiting('stopped');
+        this.setStatus(this.appOpen ? 'app' : 'ready');
+        return;
+      }
+      if (this.appOpen) {
+        this.sendGuiEvent({ kind: 'close' });
+        clearTimeout(this.closeTimer);
+        this.closeTimer = setTimeout(() => this.appOpen && this.interrupt('stopped'), INTERRUPT_GRACE_MS);
+        return;
+      }
+    }
     if (this.pending || this.waitingReplay || this.appOpen || this.status === 'input') this.interrupt('stopped');
   }
 
@@ -379,16 +441,35 @@ export class PythonController {
   private closeApp(reason: StopReason) {
     clearTimeout(this.cbTimer);
     this.cbTimer = undefined;
+    clearTimeout(this.closeTimer);
     if (this.appOpen) {
       this.appOpen = false;
       this.events.onAppClosed?.(reason);
     }
   }
 
+  /** Notebook: every cell must run again after this. */
+  private memoryLost() {
+    if (this.opts.notebook) this.events.onMemoryLost?.();
+  }
+
   private interrupt(reason: StopReason) {
     const p = this.pending;
+    if (p && this.interruptFlag && !p.interrupting) {
+      p.interrupting = reason;
+      clearTimeout(p.timer);
+      Atomics.store(this.interruptFlag, 0, 2);
+      if (this.status === 'input' && this.inputBuffer) {
+        const state = new Int32Array(this.inputBuffer, 0, 2);
+        Atomics.store(state, 0, INPUT_STATE_CANCELLED);
+        Atomics.notify(state, 0);
+      }
+      p.timer = setTimeout(() => this.interrupt(reason), INTERRUPT_GRACE_MS);
+      return;
+    }
     this.pending = null;
     this.killWorker();
+    this.memoryLost();
     if (p) {
       clearTimeout(p.timer);
       p.resolve({ kind: reason, ms: Date.now() - p.started });
@@ -433,6 +514,7 @@ export class PythonController {
     this.logical = null;
     this.waitingReplay = false;
     clearTimeout(this.cbTimer);
+    clearTimeout(this.closeTimer);
     this.appOpen = false;
     this.killWorker();
   }

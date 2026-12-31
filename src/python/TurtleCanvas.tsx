@@ -14,14 +14,16 @@ interface Props {
   scene: Scene;
   grid: boolean;
   label: string;
+  /** Items already drawn by earlier notebook cells: shown at once, without animation. */
+  alreadyDrawn?: number;
 }
 
 const reducedMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-export const TurtleCanvas = forwardRef<TurtleCanvasHandle, Props>(function TurtleCanvas({ scene, grid, label }, ref) {
+export const TurtleCanvas = forwardRef<TurtleCanvasHandle, Props>(function TurtleCanvas({ scene, grid, label, alreadyDrawn = 0 }, ref) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
-  const shown = useRef(0);
+  const shown = useRef(alreadyDrawn);
   const raf = useRef<number | null>(null);
   const size = useRef({ w: 400, h: 300, dpr: 1 });
   const gridRef = useRef(grid);

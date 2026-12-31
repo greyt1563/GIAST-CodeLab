@@ -43,23 +43,22 @@ test('Run This puts a lesson example into the Python Lab on the page and runs it
   await expect(page.locator('.lesson-section').filter({ hasText: /Colab/ })).toHaveCount(0);
 });
 
-test('Python Lab: examples above the editor, a second Run button and line wrapping', async ({ page }) => {
+test('Python Lab: examples above the cells; an example runs in a cell of its own', async ({ page }) => {
   await page.goto('/python-lab');
   const examples = page.locator('.lab-examples');
-  const editor = page.locator('.py-editor');
+  const editor = page.locator('.py-editor').first();
   await expect(examples).toBeVisible();
   await expect(page.getByTestId('py-status')).toHaveText('Python ready', { timeout: 90_000 });
   expect((await examples.boundingBox())!.y).toBeLessThan((await editor.boundingBox())!.y);
+  const cells = await page.getByTestId('nb-cell').count();
   await page.getByTestId('lab-example-times-table').click();
-  const dialog = page.getByRole('alertdialog');
-  if (await dialog.isVisible().catch(() => false)) await dialog.getByRole('button', { name: /Replace and run/ }).click();
+  await expect(page.getByTestId('nb-cell')).toHaveCount(cells + 1);
   // The example asks which times table; answer it like a learner would.
   await expect(page.getByTestId('py-input')).toBeVisible({ timeout: 30_000 });
   await page.getByTestId('py-input').fill('7');
   await page.getByTestId('py-input').press('Enter');
   await expect.poll(() => page.getByTestId('py-console').innerText(), { timeout: 30_000 }).toMatch(/7 x 10 = 70|7 × 10 = 70|70/);
-  await expect(page.getByTestId('py-run-bottom')).toBeVisible();
-  await expect(page.locator('.py-editor .cm-lineWrapping')).toHaveCount(1);
+  await expect(page.locator('.py-editor .cm-lineWrapping')).toHaveCount(cells + 1);
 });
 
 test('Web Lab shows a loading state, then the preview; a second Run button sits under the console', async ({ page }) => {
@@ -84,7 +83,7 @@ test('Scratch shows a loading state that clears when the editor is ready', async
 test('My Work: Download All My Work gives a valid ZIP with a manifest', async ({ page }) => {
   await page.goto('/python-lab');
   await expect(page.getByTestId('py-status')).toHaveText('Python ready', { timeout: 90_000 });
-  const editor = page.locator('.py-editor .cm-content');
+  const editor = page.locator('.py-editor .cm-content').first();
   await editor.click();
   await page.keyboard.press('ControlOrMeta+a');
   await page.keyboard.press('Delete');

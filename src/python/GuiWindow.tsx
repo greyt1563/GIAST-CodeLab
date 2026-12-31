@@ -71,6 +71,8 @@ export interface GuiWidget {
 export interface GuiSnapshot {
   open: boolean;
   root?: number;
+  /** Notebook: the run number of the cell that opened the window (0 for a lesson program). */
+  run?: number;
   widgets?: GuiWidget[];
   dialogs?: { kind: 'info' | 'warning' | 'error'; title: string; message: string }[];
 }

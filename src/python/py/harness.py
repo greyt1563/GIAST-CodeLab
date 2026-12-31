@@ -7,9 +7,16 @@ input() asks the page for an answer through the worker bridge:
 * "replay" mode (other browsers): when no answer is queued the program stops
   with a special signal, the page asks the student, and the program runs again
   from the start with the answers so far (random is seeded so it repeats).
+
+A lesson program runs in a fresh namespace every time. The Python Lab notebook
+passes a "cell" option instead: its cells share one namespace, so a cell can
+use the variables, functions and turtles of the cells that ran before it.
 """
 
+import ast as _ast
+
 import builtins as _builtins
+import copy as _copy
 import json as _json
 import sys as _sys
 import traceback as _traceback
@@ -18,6 +25,11 @@ import _giast_bridge as _bridge
 
 _FILENAME = "main.py"
 _MAX_INPUT = 2000
+_MAX_VALUE = 10_000
+
+# The file name of the code that is running, and of all student code that can appear in a traceback.
+_current_file = _FILENAME
+_student_files = {_FILENAME}
 
 
 class _GiastNeedInput(BaseException):
@@ -87,17 +99,17 @@ def _tracking_import(name, globals=None, locals=None, fromlist=(), level=0):
 
 
 def _line_of(exc):
-    if isinstance(exc, SyntaxError) and exc.filename == _FILENAME:
+    if isinstance(exc, SyntaxError) and exc.filename == _current_file:
         return exc.lineno
     line = None
     for frame in _traceback.extract_tb(exc.__traceback__):
-        if frame.filename == _FILENAME:
+        if frame.filename == _current_file:
             line = frame.lineno
     return line
 
 
 def _format(exc):
-    frames = [f for f in _traceback.extract_tb(exc.__traceback__) if f.filename == _FILENAME]
+    frames = [f for f in _traceback.extract_tb(exc.__traceback__) if f.filename in _student_files]
     parts = []
     if frames:
         parts.append("Traceback (most recent call last):\n")
@@ -142,27 +154,122 @@ def _flush_all(result):
     return result
 
 
+def _new_namespace():
+    return {"__name__": "__main__", "__builtins__": _builtins, "__file__": _FILENAME}
+
+
+# ---------------------------------------------------------------- notebook cells
+_cells_namespace = _new_namespace()
+_before_cell = None  # replay mode: a copy of the namespace from before the cell, for running it again
+
+
+def _starts_new_drawing(tree):
+    """
+    A cell that imports turtle starts a new drawing, so running it again does not
+    draw on top of the old picture. A cell that works with a turtle made in an
+    earlier cell always adds to the drawing, even if it repeats the import.
+    """
+    import turtle
+
+    imports = any(
+        (isinstance(node, _ast.Import) and any(a.name == "turtle" for a in node.names))
+        or (isinstance(node, _ast.ImportFrom) and node.module == "turtle")
+        for node in tree.body
+    )
+    if not imports:
+        return False
+    names = [n for n in _ast.walk(tree) if isinstance(n, _ast.Name)]
+    made_here = {n.id for n in names if isinstance(n.ctx, _ast.Store)}
+    return not any(isinstance(_cells_namespace.get(n.id), turtle.Turtle) for n in names if n.id not in made_here)
+
+
+def _copy_state(state):
+    """Copy the learner's data (lists, dictionaries, objects). Things that cannot be copied are shared."""
+    memo = {}
+
+    def copy_value(value):
+        nonlocal memo
+        if type(value).__module__.split(".")[0] == "tkinter":
+            return value
+        trial = dict(memo)
+        try:
+            copied = _copy.deepcopy(value, trial)
+        except Exception:  # noqa: BLE001 - modules, generators, open files ...
+            return value
+        memo = trial
+        return copied
+
+    return [{key: copy_value(value) for key, value in part.items()} for part in state]
+
+
+def _prepare_replay(first):
+    """Replay mode runs a cell again for every answer: put back what the cell changed the time before."""
+    global _before_cell
+    import turtle
+
+    if first:
+        _before_cell = _copy_state([_cells_namespace, turtle._get_state()])
+    elif _before_cell is not None:
+        names, drawing = _copy_state(_before_cell)
+        _cells_namespace.clear()
+        _cells_namespace.update(names)
+        turtle._set_state(drawing)
+
+
+def _run_cell(code, result):
+    """Run one cell. Like Jupyter, a last line that is just a value (e.g. "total") shows that value."""
+    import turtle
+
+    # Until the cell is known to start a new drawing, count its commands as an addition.
+    turtle._begin_cell(False)
+    tree = _ast.parse(code, _current_file)
+    if _starts_new_drawing(tree):
+        turtle._begin_cell(True)
+    last = tree.body.pop() if tree.body and isinstance(tree.body[-1], _ast.Expr) else None
+    exec(compile(tree, _current_file, "exec"), _cells_namespace)
+    if last is not None:
+        value = eval(compile(_ast.Expression(last.value), _current_file, "eval"), _cells_namespace)
+        if value is not None and not code.rstrip().endswith(";"):
+            result["value"] = repr(value)[:_MAX_VALUE]
+
+
 def _giast_run(code, options_json="{}"):
     import turtle
 
-    global _answers, _turtle_used
+    global _answers, _turtle_used, _current_file
     _turtle_used = False
     opts = _json.loads(options_json or "{}")
     _answers = [str(a) for a in opts.get("answers", [])]
+    cell = opts.get("cell")
+    if cell and _bridge.input_mode() == "replay":
+        _prepare_replay(first=not _answers)
     if opts.get("seed") is not None:
         import random
 
         random.seed(int(opts["seed"]))
-    turtle._reset_module()
-    tk = _tk()
-    if tk is not None:
-        tk._reset()
-    namespace = {"__name__": "__main__", "__builtins__": _builtins, "__file__": _FILENAME}
+    if cell:
+        # The page shows "<cell-3>" as the number the cell has on the page.
+        _current_file = f"<cell-{int(cell)}>"
+        _student_files.add(_current_file)
+        try:
+            import tkinter
+
+            tkinter._begin_cell(int(opts.get("run") or 1))
+        except Exception:  # noqa: BLE001 - a session without the CodeLab Browser GUI
+            pass
+    else:
+        _current_file = _FILENAME
+        turtle._reset_module()
+        tk = _tk()
+        if tk is not None:
+            tk._reset()
     result = {"ok": True}
     _builtins.__import__ = _tracking_import
     try:
-        compiled = compile(code, _FILENAME, "exec")
-        exec(compiled, namespace)
+        if cell:
+            _run_cell(code, result)
+        else:
+            exec(compile(code, _FILENAME, "exec"), _new_namespace())
     except SystemExit:
         pass
     except _GiastNeedInput as need:

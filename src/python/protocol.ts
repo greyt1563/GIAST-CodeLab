@@ -2,6 +2,8 @@
 
 export interface RunOk {
   ok: true;
+  /** Notebook cells only: the value of a last line that is just an expression, as Python shows it. */
+  value?: string;
   /** True when the program opened a CodeLab browser GUI window (tkinter-style) that is still open. */
   gui?: boolean;
   /** True when the program used the turtle module (imported it or drew with it). */
@@ -40,6 +42,13 @@ export interface RunOptions {
   skipChars?: number;
   /** Seed for the random module so a replay makes the same choices. */
   seed?: number;
+  /**
+   * Notebook: the id of the cell. Cells share their variables; without it a
+   * program runs on its own. Tracebacks name the cell "<cell-ID>".
+   */
+  cell?: number;
+  /** Notebook: the run number of the cell (1, 2, 3 …), reported back with the app window it opens. */
+  run?: number;
 }
 
 /** A GUI event from the page to the running program. */
@@ -51,7 +60,7 @@ export type GuiEvent =
   | { kind: 'close' };
 
 export type MainToWorker =
-  | { type: 'init'; indexURL: string; outputLimit: number; inputBuffer?: SharedArrayBuffer }
+  | { type: 'init'; indexURL: string; outputLimit: number; inputBuffer?: SharedArrayBuffer; interruptBuffer?: SharedArrayBuffer }
   | { type: 'run'; id: number; code: string; options?: RunOptions }
   | { type: 'gui-input'; widget: number; value: string }
   | { type: 'gui-event'; event: GuiEvent };
@@ -76,4 +85,5 @@ export const INPUT_BUFFER_BYTES = 64 * 1024;
 export const INPUT_HEADER_BYTES = 8; // Int32 state + Int32 byte length
 export const INPUT_STATE_WAITING = 0;
 export const INPUT_STATE_ANSWERED = 1;
+export const INPUT_STATE_CANCELLED = 2;
 export const INPUT_MAX_CHARS = 2_000;
