@@ -687,7 +687,7 @@ input[type='text'], input[type='number'], select { min-height: 44px; }
 
 /* Python Lab and Web Lab */
 .lab-examples { margin: 12px 0; }
-.example-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.example-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .example-card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; text-align: left; font: inherit; padding: 10px 12px; min-height: 64px; border: 2px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; color: var(--ink); }
 .example-card:hover { border-color: var(--accent); }
 .example-icon { grid-row: span 2; font-size: 1.6rem; align-self: center; }

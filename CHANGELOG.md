@@ -4,6 +4,7 @@
 
 ### Added
 - **Scratch Lab** (`/scratch-lab`, in the header): the Scratch workspace from the lessons on its own page, for free projects. It has its own autosaved project, listed in My Work and included in backups.
+- **Python Lab notebook** (`/python-lab`): code cells in the style of Jupyter. Each cell has its own Run button with its output, turtle drawing or app window under it, and later cells can use what earlier cells made. Stop and the 5-second limit keep the variables in browsers that allow it. Saved programs open as the first cell. Lessons keep their one-program Python Lab.
 
 ### Changed
 - The header stays on one row on 1280 px laptops.
