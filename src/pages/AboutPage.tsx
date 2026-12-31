@@ -26,7 +26,7 @@ export function AboutPage() {
       </p>
       <h2>Scratch</h2>
       <p>
-        The coding workspace is the Scratch 3.0 editor, made by the Scratch Foundation and released under the AGPL-3.0 licence. Scratch is a project of the Scratch Foundation, in collaboration with the Lifelong Kindergarten Group at the MIT Media Lab. It is available for free at{' '}
+        The coding workspace in lessons and in <Link to="/scratch-lab">Scratch Lab</Link> is the Scratch 3.0 editor, made by the Scratch Foundation and released under the AGPL-3.0 licence. Scratch is a project of the Scratch Foundation, in collaboration with the Lifelong Kindergarten Group at the MIT Media Lab. It is available for free at{' '}
         <a href="https://scratch.mit.edu" rel="noopener noreferrer">
           https://scratch.mit.edu
         </a>

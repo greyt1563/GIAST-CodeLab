@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **Scratch Lab** (`/scratch-lab`, in the header): the Scratch workspace from the lessons on its own page, for free projects. It has its own autosaved project, listed in My Work and included in backups.
+
+### Changed
+- The header stays on one row on 1280 px laptops.
+- **About** is no longer in the header. The page is unchanged and linked from the footer.
+
+### Fixed
+- Course cards no longer make the home and Courses pages scroll sideways on phones.
+
 ## 1.4.0 — Learning experience: child-first lessons, progress, rewards and My Work backup (11 December 2026)
 
 ### Added

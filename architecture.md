@@ -54,6 +54,7 @@ React Router (`src/app/routes.tsx`), `BrowserRouter` with `basename = import.met
 | `/courses/:courseId` | Course overview with modules and progress |
 | `/courses/:courseId/modules/:moduleSlug` | Module (or Foundation Grade) overview with its weeks, grouped by month for the Foundation Program |
 | `/courses/:courseId/modules/:moduleSlug/week-NN` | Lesson |
+| `/scratch-lab` | Scratch Lab playground: the lesson's Scratch workspace without a lesson, saved in its own slot (`lab`) |
 | `/python-lab` | Python Lab playground (optional; not part of any course sequence) |
 | `/my-work`, `/privacy`, `/about`, `/source` | Utility pages |
 | `*` | Not found (also used when a week is requested under the wrong module) |

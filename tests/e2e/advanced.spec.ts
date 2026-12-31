@@ -176,7 +176,7 @@ test('Web Lab keeps the page’s saved data after Run and reload, and can clear 
   await expect(lab.getByRole('button', { name: 'Clear saved page data' })).toBeVisible({ timeout: 10_000 });
   await page.reload();
   await page.getByTestId('web-lab').getByRole('button', { name: '▶ Run' }).click();
-  await expect.poll(async () => page.frames().find((x) => x.url().includes('/sandbox/runner.html'))?.evaluate(() => localStorage.getItem('e2e-check')), { timeout: 15_000 }).toBe('kept');
+  await expect.poll(async () => page.frames().find((x) => x.url().includes('/sandbox/runner.html'))?.evaluate(() => localStorage.getItem('e2e-check')).catch(() => null), { timeout: 15_000 }).toBe('kept');
   await page.getByRole('button', { name: 'Clear saved page data' }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Clear data' }).click();
   await expect(page.getByRole('button', { name: 'Clear saved page data' })).toHaveCount(0);

@@ -112,6 +112,38 @@ test('Scratch workflow: starter, run/stop, autosave, restore, export, import, de
   expect(errors.filter((e) => !/favicon/.test(e))).toEqual([]);
 });
 
+test('Scratch Lab: opens from the header, saves its own project and leaves lesson projects alone', async ({ page }) => {
+  test.setTimeout(180_000);
+  const errors = watchErrors(page);
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Scratch Lab' }).click();
+  await expect(page).toHaveURL(/\/scratch-lab$/);
+  await expect(page.getByRole('button', { name: /Download \.sb3/ })).toBeEnabled({ timeout: 90_000 });
+  await expect(page.locator('.scratch-message')).toContainText('new Scratch project is ready');
+  await expect(page.getByRole('button', { name: /Reset to starter/ })).toHaveCount(0);
+
+  await page.waitForTimeout(1500); // editor-host ignores change events just after a load
+  await page.frame({ url: /editor\.html/ })!.evaluate(() => {
+    const vm = (window as unknown as { giastScratch: { vm: any } }).giastScratch.vm;
+    vm.runtime.getTargetForStage().createVariable('giast-lab-id', 'lab score', '');
+    vm.runtime.emitProjectChanged();
+  });
+  await expect(page.getByTestId('save-status')).toContainText('Saved in this browser', { timeout: 15_000 });
+  await page.reload();
+  await expect(page.locator('.scratch-message')).toContainText('Welcome back', { timeout: 90_000 });
+  expect((await vmInfo(page)).vars).toContain('lab score');
+
+  // The Week 7 lesson still opens its own starter project.
+  await openWorkspace(page);
+  await expect(page.locator('.scratch-message')).toContainText('starter project');
+  expect((await vmInfo(page)).vars).not.toContain('lab score');
+
+  await page.goto('/my-work');
+  await page.getByRole('link', { name: 'Scratch Lab project' }).click();
+  await expect(page).toHaveURL(/\/scratch-lab$/);
+  expect(errors).toEqual([]);
+});
+
 test('every starter project loads in the real Scratch VM, runs and re-exports', async ({ page }) => {
   test.setTimeout(300_000);
   const errors = watchErrors(page);

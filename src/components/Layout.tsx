@@ -67,10 +67,10 @@ export function Layout() {
           <NavLink to="/courses/young-innovators">Young Innovators</NavLink>
           <NavLink to="/courses/foundation">Foundation</NavLink>
           <NavLink to="/courses/advanced">NextGen Coders Lab</NavLink>
+          <NavLink to="/scratch-lab">Scratch Lab</NavLink>
           <NavLink to="/python-lab">Python Lab</NavLink>
           <NavLink to="/web-lab">Web Lab</NavLink>
           <NavLink to="/my-work">My Work</NavLink>
-          <NavLink to="/about">About</NavLink>
         </nav>
       </header>
       <main id="main" tabIndex={-1}>

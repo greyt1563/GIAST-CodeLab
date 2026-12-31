@@ -73,6 +73,20 @@ describe('pages', () => {
     expect(document.body.textContent).toMatch(/track/i);
   });
 
+  it('the header has Scratch Lab and no About; About stays in the footer', () => {
+    at('/');
+    const nav = within(screen.getByRole('navigation', { name: 'Main' }));
+    expect(nav.getByRole('link', { name: 'Scratch Lab' })).toHaveAttribute('href', '/scratch-lab');
+    expect(nav.queryByRole('link', { name: /About/ })).not.toBeInTheDocument();
+    expect(within(screen.getByRole('contentinfo')).getByRole('link', { name: /About/ })).toHaveAttribute('href', '/about');
+  });
+
+  it('My Work links a Scratch Lab project back to Scratch Lab', async () => {
+    await putProject({ lessonId: 'lab', name: 'Scratch Lab project', data: new ArrayBuffer(10), size: 10, updatedAt: Date.now() });
+    at('/my-work');
+    expect(await screen.findByRole('link', { name: 'Scratch Lab project' })).toHaveAttribute('href', '/scratch-lab');
+  });
+
   it('My Work lists saved projects and clears everything after confirmation', async () => {
     const user = userEvent.setup();
     await putProject({ lessonId: 'logic-bloom/week-07', name: 'Meet Scratch', data: new ArrayBuffer(10), size: 10, updatedAt: Date.now() });

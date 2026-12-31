@@ -10,6 +10,7 @@ import { MyWorkPage } from '../pages/MyWorkPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { PrivacyPage } from '../pages/PrivacyPage';
 import { PythonLabPage } from '../pages/PythonLabPage';
+import { ScratchLabPage } from '../pages/ScratchLabPage';
 import { SourcePage } from '../pages/SourcePage';
 import { WebLabPage } from '../pages/WebLabPage';
 
@@ -22,6 +23,7 @@ export function AppRoutes() {
         <Route path="courses/:courseId" element={<CoursePage />} />
         <Route path="courses/:courseId/modules/:moduleSlug" element={<ModulePage />} />
         <Route path="courses/:courseId/modules/:moduleSlug/:weekSlug" element={<LessonPage />} />
+        <Route path="scratch-lab" element={<ScratchLabPage />} />
         <Route path="python-lab" element={<PythonLabPage />} />
         <Route path="web-lab" element={<WebLabPage />} />
         <Route path="my-work" element={<MyWorkPage />} />

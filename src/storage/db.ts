@@ -1,7 +1,7 @@
 /**
  * Tiny IndexedDB wrapper. Everything stays in this browser on this device.
  * Database "giast-codelab":
- *   - projects: one Scratch project per lesson, key = lessonId
+ *   - projects: one Scratch project per lesson, key = lessonId ('lab' for the Scratch Lab page)
  *   - kv:       activity answers, notes and lesson progress, key = string
  */
 export const DB_NAME = 'giast-codelab';

@@ -120,6 +120,17 @@ describe('restore', () => {
     expect((await listPython()).length).toBe(2);
   });
 
+  it('restores a Scratch Lab project (slot "lab") as well as lesson projects', async () => {
+    const src = source();
+    src.projects.push({ lessonId: 'lab', name: 'Scratch Lab project', data: sb3, size: sb3.byteLength, updatedAt: 5 });
+    const r = await readBackup(toAb(buildBackupZip(src, APP_VERSION, NOW).zip), none);
+    if (!r.ok) throw new Error(r.error);
+    expect(r.plan.skipped).toEqual([]);
+    await applyBackup(r.plan, 'keep', () => undefined);
+    expect((await getProject('lab'))?.name).toBe('Scratch Lab project');
+    expect((await getProject('logic-bloom/week-07'))?.name).toBe('Meet Scratch');
+  });
+
   it('rejects files that are not CodeLab backups', async () => {
     const bad = async (files: Record<string, string>) => {
       const z = new JSZip();

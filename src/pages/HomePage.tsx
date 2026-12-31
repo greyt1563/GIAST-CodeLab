@@ -69,8 +69,10 @@ export function HomePage({ coursesOnly = false }: { coursesOnly?: boolean }) {
       </div>
       {!coursesOnly && <section className="info-strip">
         <div>
-          <h3>🧩 Real coding</h3>
-          <p>Build projects in the real Scratch 3.0 editor, right in the lesson.</p>
+          <h3>🧩 Scratch Lab</h3>
+          <p>
+            Build projects in the real Scratch 3.0 editor, in your lesson or on its own page. <Link to="/scratch-lab">Open Scratch Lab</Link>
+          </p>
         </div>
         <div>
           <h3>🐍 Python Lab</h3>

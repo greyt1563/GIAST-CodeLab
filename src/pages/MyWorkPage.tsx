@@ -21,9 +21,11 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 type Tab = 'scratch' | 'python' | 'web';
 type Confirm = null | { kind: 'one' | 'py' | 'web'; id: string; name: string } | { kind: 'all' };
 
-function where(slot: string, lab: '/python-lab' | '/web-lab' | null) {
+const LAB_NAMES = { '/scratch-lab': 'Scratch Lab', '/python-lab': 'Python Lab', '/web-lab': 'Web Lab' } as const;
+
+function where(slot: string, lab: keyof typeof LAB_NAMES) {
   const lesson = ALL_LESSONS.find((l) => l.id === slot);
-  return lesson ? { to: lessonPath(lesson), label: `Week ${lesson.week}: ${lesson.title}` } : slot === 'lab' && lab ? { to: lab, label: lab === '/python-lab' ? 'Python Lab' : 'Web Lab' } : null;
+  return lesson ? { to: lessonPath(lesson), label: `Week ${lesson.week}: ${lesson.title}` } : slot === 'lab' ? { to: lab, label: LAB_NAMES[lab] } : null;
 }
 
 export function MyWorkPage() {
@@ -273,7 +275,7 @@ export function MyWorkPage() {
 
         <div role="tabpanel" id="panel-scratch" aria-labelledby="tab-scratch" hidden={tab !== 'scratch'}>
           {projects === null && !error && <p>Loading…</p>}
-          {projects && projects.length === 0 && <p>No saved Scratch projects yet. Open a lesson with a Scratch workspace: your work saves here automatically.</p>}
+          {projects && projects.length === 0 && <p>No saved Scratch projects yet. Use <Link to="/scratch-lab">Scratch Lab</Link> or a lesson with a Scratch workspace: your work saves here automatically.</p>}
           {projects && projects.length > 0 && (
             <table className="data-table projects-table">
               <thead>
@@ -286,7 +288,7 @@ export function MyWorkPage() {
               </thead>
               <tbody>
                 {projects.map((p) => {
-                  const w = where(p.lessonId, null);
+                  const w = where(p.lessonId, '/scratch-lab');
                   return (
                     <tr key={p.lessonId}>
                       <th scope="row">{w ? <Link to={w.to}>{p.name}</Link> : p.name}</th>

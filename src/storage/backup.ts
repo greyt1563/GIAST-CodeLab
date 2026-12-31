@@ -36,7 +36,7 @@ export type ItemKind = 'scratch' | 'python' | 'web';
 
 export interface ManifestItem {
   kind: ItemKind;
-  /** Where the project belongs: a lesson id, or "lab" for the Python Lab / Web Lab playground. */
+  /** Where the project belongs: a lesson id, or "lab" for the Scratch Lab / Python Lab / Web Lab playground. */
   slot: string;
   name: string;
   updatedAt: number;
@@ -80,7 +80,7 @@ const COURSE_KEY = /^(logic-bloom|young-innovators|foundation|advanced)\//;
 export const isBackupKey = (k: string) => k.startsWith('progress/') || COURSE_KEY.test(k);
 
 const LESSON_IDS = new Set(ALL_LESSONS.map((l) => l.id));
-const validSlot = (kind: ItemKind, slot: string) => LESSON_IDS.has(slot) || (slot === 'lab' && kind !== 'scratch');
+const validSlot = (slot: string) => LESSON_IDS.has(slot) || slot === 'lab';
 
 /** A file or folder name that is safe on every system and cannot climb out of its folder. */
 export function safeSegment(name: string, fallback = 'project'): string {
@@ -265,7 +265,7 @@ export async function readBackup(data: ArrayBuffer, existing: ExistingWork): Pro
       skipped.push(`${label}: it has an unsafe file path.`);
       continue;
     }
-    if (!validSlot(it.kind, it.slot)) {
+    if (!validSlot(it.slot)) {
       skipped.push(`${label}: it belongs to a lesson that this version of CodeLab does not have.`);
       continue;
     }
@@ -356,7 +356,7 @@ export async function readBackup(data: ArrayBuffer, existing: ExistingWork): Pro
           if (isBackupKey(k) && v !== undefined) kv[k] = v;
           else dropped++;
         }
-        for (const [slot, v] of Object.entries(d.webStore ?? {})) if (validSlot('web', slot)) webStore[slot] = v;
+        for (const [slot, v] of Object.entries(d.webStore ?? {})) if (validSlot(slot)) webStore[slot] = v;
         if (dropped) skipped.push(`${dropped} saved value(s) that are not CodeLab answers or progress.`);
       } catch {
         skipped.push('Progress and answers: the data file is damaged.');

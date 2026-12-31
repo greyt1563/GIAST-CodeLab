@@ -31,7 +31,7 @@ data/progress.json          { learner, kv, webStore }
 }
 ```
 
-- `slot` is the lesson id the project belongs to, or `lab` for the Python Lab or Web Lab playground.
+- `slot` is the lesson id the project belongs to, or `lab` for the Scratch Lab, Python Lab or Web Lab playground.
 
 ## What is included and excluded
 

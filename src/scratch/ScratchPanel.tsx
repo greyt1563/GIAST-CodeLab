@@ -1,5 +1,5 @@
 /**
- * The Scratch 3 workspace for a lesson: the real Scratch GUI (scratch-gui +
+ * The Scratch 3 workspace for a lesson, or for the Scratch Lab page: the real Scratch GUI (scratch-gui +
  * scratch-vm) in a same-origin iframe, with autosave to IndexedDB, restore,
  * reset to starter, new project, .sb3 import (validated) and export, delete.
  */
@@ -12,6 +12,9 @@ import { deleteProject, getProject, putProject } from '../storage/db';
 import { Sb3Error, safeFileName, validateSb3 } from '../storage/sb3';
 import { assetUrl, downloadBlob } from '../utils/download';
 import { ScratchBridge } from './bridge';
+
+/** Storage slot of the Scratch Lab playground (lesson ids always contain a "/"). */
+export const SCRATCH_LAB_SLOT = 'lab';
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'failed';
 
@@ -30,6 +33,7 @@ const AUTOSAVE_DELAY = 1500;
 const READY_TIMEOUT_MS = 60_000;
 
 export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
+  const inLab = lessonId === SCRATCH_LAB_SLOT;
   const frameRef = useRef<HTMLIFrameElement>(null);
   const bridgeRef = useRef<ScratchBridge | null>(null);
   const [ready, setReady] = useState(false);
@@ -120,7 +124,7 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
         setRunning(ev.running);
         if (ev.running) {
           onUsed?.();
-          reportProgramRun({ language: 'scratch', lessonId });
+          reportProgramRun({ language: 'scratch', lessonId: inLab ? undefined : lessonId });
         }
       } else if (ev.type === 'error') {
         setLoadError(ev.message);
@@ -190,7 +194,7 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
         dirty.current = false;
         setSave('idle');
         setSavedAt(null);
-        setMessage({ kind: 'info', text: 'The saved copy in this browser was deleted. The starter project is loaded again.' });
+        setMessage({ kind: 'info', text: `The saved copy in this browser was deleted. ${inLab ? 'A new project' : 'The starter project'} is loaded${inLab ? '' : ' again'}.` });
       } catch (e) {
         setMessage({ kind: 'error', text: `Could not delete: ${(e as Error).message}` });
       }
@@ -228,8 +232,8 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
   const confirmText: Record<string, { title: string; message: string; label: string; danger?: boolean }> = {
     reset: { title: 'Reset to the starter project?', message: 'This replaces your current project with the lesson’s starter project. Download your project first if you want to keep it.', label: 'Reset' },
     new: { title: 'Start a new, empty project?', message: 'This replaces your current project with a new Scratch project. Download your project first if you want to keep it.', label: 'Start new' },
-    import: { title: 'Replace your project with the imported file?', message: 'Your current project for this lesson will be replaced by the file you chose.', label: 'Replace' },
-    delete: { title: 'Delete the saved copy?', message: 'This deletes the copy of this lesson’s project saved in this browser. It cannot be undone.', label: 'Delete', danger: true },
+    import: { title: 'Replace your project with the imported file?', message: `Your current ${inLab ? 'Scratch Lab project' : 'project for this lesson'} will be replaced by the file you chose.`, label: 'Replace' },
+    delete: { title: 'Delete the saved copy?', message: `This deletes the copy of ${inLab ? 'your Scratch Lab' : 'this lesson’s'} project saved in this browser. It cannot be undone.`, label: 'Delete', danger: true },
   };
   const c = pending ? confirmText[pending.kind] : null;
 
@@ -243,9 +247,11 @@ export function ScratchPanel({ lessonId, lessonName, starter, onUsed }: Props) {
           ⏹ Stop
         </button>
         <span className="sep" aria-hidden="true" />
-        <button type="button" className="btn" onClick={() => setPending({ kind: 'reset' })} disabled={!ready || busy}>
-          ↺ Reset to starter
-        </button>
+        {!inLab && (
+          <button type="button" className="btn" onClick={() => setPending({ kind: 'reset' })} disabled={!ready || busy}>
+            ↺ Reset to starter
+          </button>
+        )}
         <button type="button" className="btn" onClick={() => setPending({ kind: 'new' })} disabled={!ready || busy}>
           ✚ New project
         </button>
